@@ -1,32 +1,32 @@
 services:
-  br-postgres-general:
+  sl-postgres-general:
     build:
       context: .
       dockerfile: ./postgres/postgres-general.Dockerfile
     ports:
       - "5432:5432"
     volumes:
-      - br-postgres-general:/var/lib/postgresql/data
+      - sl-postgres-general:/var/lib/postgresql/data
     env_file:
-      - ./pt-general/.env
+      - ./sl-general/.env
     networks:
       - app-network
 
-  # pt-general:
+  # sl-general:
   #   build:
-  #     context: ./pt-general
+  #     context: ./sl-general
   #     dockerfile: Dockerfile
-  #   container_name: pt-general
+  #   container_name: sl-general
   #   ports:
   #     - "8000:3000"
   #   env_file:
-  #     - ./pt-general/.env
+  #     - ./sl-general/.env
   #   networks:
   #     - app-network
   #   depends_on:
   #     - postgres-general
 
-  br-grafana:
+  sl-grafana:
     build:
       context: .
       dockerfile: ./grafana/Dockerfile
@@ -49,7 +49,7 @@ services:
       - "host.docker.internal:host-gateway"
 
 volumes:
-  br-postgres-general:
+  sl-postgres-general:
 
 
 networks:

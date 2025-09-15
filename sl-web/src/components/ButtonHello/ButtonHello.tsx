@@ -7,7 +7,7 @@ export function HelloButton() {
   return (
     <div className={styles.wrapper}>
       <h1 className={styles.title}>
-        Say Hello to Photo tours
+        Say Hello to creative sound lab
       </h1>
       <p className={styles.subtitle}>
         Please, click the button

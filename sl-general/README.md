@@ -1,4 +1,4 @@
-# PT-General Server
+# SL-General Server
 
 This is a Node.js Express server for the PhotoTours application.
 

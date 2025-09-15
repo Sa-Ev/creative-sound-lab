@@ -2,8 +2,8 @@
 
 # Define your services
 services=(
-  "pt-web"
-  "pt-general"
+  "sl-web"
+  "sl-general"
   "grafana"
 )
 

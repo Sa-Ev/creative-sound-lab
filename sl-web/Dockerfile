@@ -2,11 +2,11 @@
 FROM node:22.5.1-alpine AS build
 WORKDIR /app
 RUN apk add --no-cache bash
-COPY pt-web/package.json .
-COPY pt-web/pnpm-lock.yaml .
+COPY sl-web/package.json .
+COPY sl-web/pnpm-lock.yaml .
 RUN npm i -g pnpm@8.15.2
 RUN pnpm install --frozen-lockfile
-COPY pt-web .
+COPY sl-web .
 RUN chmod +x deploy/addSolToBuild.sh
 RUN pnpm run build
 
