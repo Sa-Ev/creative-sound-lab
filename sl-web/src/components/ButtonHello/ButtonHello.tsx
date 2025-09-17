@@ -2,7 +2,7 @@ import styles from "src/components/ButtonHello/ButtonHello.module.scss";
 
 export function HelloButton() {
 
-  const handleClick = () => alert("Hello!");
+  const handleClick = () => alert("Hello, Artur!");
 
   return (
     <div className={styles.wrapper}>
