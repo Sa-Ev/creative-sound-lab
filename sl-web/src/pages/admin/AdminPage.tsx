@@ -1,10 +1,10 @@
 import React from "react";
 
-export function ThankYouPage() {
+export function AdminPage() {
   return (
     <div>
       <h1>
-        ThankYou Page
+        Admin Page
       </h1>
     </div>
   );

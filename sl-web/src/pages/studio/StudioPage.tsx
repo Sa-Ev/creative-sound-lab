@@ -1,6 +1,5 @@
-/* eslint-disable no-restricted-imports */
 import React from "react";
-import styles from "./StudioPage.module.scss";
+import styles from "src/pages/studio/StudioPage.module.scss";
 
 export function StudioPage() {
   return (

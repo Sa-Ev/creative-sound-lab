@@ -1,6 +1,5 @@
-/* eslint-disable no-restricted-imports */
 import React from "react";
-import styles from "./BookingPage.module.scss";
+import styles from "src/pages/booking/BookingPage.module.scss";
 
 export function BookingPage() {
   return (

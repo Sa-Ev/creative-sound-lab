@@ -1,6 +1,5 @@
 import React from "react";
-// eslint-disable-next-line no-restricted-imports
-import styles from "./ImpressumPage.module.scss";
+import styles from "src/pages/impressum/ImpressumPage.module.scss";
 
 export function ImpressumPage() {
   return (

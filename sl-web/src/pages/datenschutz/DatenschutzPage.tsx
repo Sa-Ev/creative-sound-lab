@@ -1,6 +1,5 @@
-/* eslint-disable no-restricted-imports */
 import React from "react";
-import styles from "./DatenschutzPage.module.scss";
+import styles from "src/pages/datenschutz/DatenschutzPage.module.scss";
 
 export function DatenschutzPage() {
   return (
