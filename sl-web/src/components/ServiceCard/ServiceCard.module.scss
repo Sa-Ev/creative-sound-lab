@@ -1,11 +1,11 @@
-@import "src/styles/mixins";
+@use "src/styles/mixins" as mixin;
 
 .card {
-  @include flex-center;
+  @include mixin.flex-center;
 
   flex-direction: column;
-  background-color: #f9f9f9; // временный фон
-  border: 1px solid #ddd; // временный бордер
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
   border-radius: 8px;
   padding: 20px;
   transition: transform 0.2s ease-in-out;
@@ -19,7 +19,7 @@
   font-size: 1.2rem;
   font-weight: bold;
   margin-bottom: 8px;
-  color: #333; // временный текстовый цвет
+  color: #333;
 }
 
 .description {
@@ -31,7 +31,7 @@
 
 .link {
   text-decoration: none;
-  color: #4a90e2; // временный акцент
+  color: #4a90e2;
   font-weight: bold;
 
   &:hover {

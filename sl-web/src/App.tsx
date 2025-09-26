@@ -1,29 +1,27 @@
-import React from "react";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import {Footer} from "src/components/footer/Footer";
 import {Header} from "src/components/header/Header";
+import {AboutPage} from "src/pages/about/AboutPage";
 import {AdminPage} from "src/pages/admin/AdminPage";
 import {ArtistPage} from "src/pages/artist/ArtistPage";
-import {BookingPage} from "src/pages/booking/BookingPage";
+import {BookArtistPage} from "src/pages/bookArtist/BookArtistPage";
 import {ContactsPage} from "src/pages/contacts/ContactsPage";
-import {DatenschutzPage} from "src/pages/datenschutz/DatenschutzPage";
-// 👇 добавленные импорты для подстраниц Dienstleistungen
-import {BookingEventsPage} from "src/pages/dienstleistungen/bookingEvents/BookingEventsPage";
-import {DienstleistungenPage} from "src/pages/dienstleistungen/DienstleistungenPage";
-import {DigitalWebPage} from "src/pages/dienstleistungen/digitalWeb/DigitalWebPage";
-import {ReleaseDistributionPage} from "src/pages/dienstleistungen/releaseDistribution/ReleaseDistributionPage";
-import {SocialMediaPage} from "src/pages/dienstleistungen/socialMedia/SocialMediaPage";
-import {SongWritingPage} from "src/pages/dienstleistungen/songWriting/SongWritingPage";
-import {TonStudioPage} from "src/pages/dienstleistungen/tonStudio/TonStudioPage";
-import {VideoProduktionPage} from "src/pages/dienstleistungen/videoProduktion/VideoProduktionPage";
-import {HomePage} from "src/pages/homepage/HomePage";
-import {ImpressumPage} from "src/pages/impressum/ImpressumPage";
-import {MusicPage} from "src/pages/music/MusicPage";
+import {HomePage} from "src/pages/homepage/Homepage";
+import {LegalNoticePage} from "src/pages/legal/LegalNoticePage";
 import {NotFoundPage} from "src/pages/notfound/NotFoundPage";
+import {PrivacyPolicyPage} from "src/pages/privacy/PrivacyPolicyPage";
+import {ProjectsPage} from "src/pages/projects/ProjectsPage";
 import {ReviewsPage} from "src/pages/reviews/ReviewsPage";
-import {StudioPage} from "src/pages/studio/StudioPage";
+import {BookingEventsPage} from "src/pages/services/bookingEvents/BookingEventsPage";
+import {DigitalWebPage} from "src/pages/services/digitalWeb/DigitalWebPage";
+import {PromotionPage} from "src/pages/services/promotion/PromotionPage";
+import {ReleaseDistributionPage} from "src/pages/services/releaseDistribution/ReleaseDistributionPage";
+import {ServicesPage} from "src/pages/services/ServicesPage";
+import {SongWritingPage} from "src/pages/services/songWriting/SongWritingPage";
+import {TonStudioPage} from "src/pages/services/tonStudio/TonStudioPage";
+import {VideoProductionPage} from "src/pages/services/videoProduсtion/VideoProduсtionPage";
 import {ThankYouPage} from "src/pages/thankyou/ThankYouPage";
-import {WorksPage} from "src/pages/works/WorksPage";
+import {PATHS} from "src/routes/routes";
 
 export function App() {
   return (
@@ -31,91 +29,86 @@ export function App() {
       <Header />
       <Routes>
         <Route
-          path="/"
+          path={PATHS.home}
           element={<HomePage />}
         />
         <Route
-          path="/music"
-          element={<MusicPage />}
+          path={PATHS.about}
+          element={<AboutPage />}
         />
 
         <Route
-          path="/admin"
-          element={<AdminPage />}
+          path={PATHS.services}
+          element={<ServicesPage />}
         />
         <Route
-          path="/artist"
-          element={<ArtistPage />}
-        />
-
-        <Route
-          path="/reviews"
-          element={<ReviewsPage />}
-        />
-        <Route
-          path="/contacts"
-          element={<ContactsPage />}
-        />
-        <Route
-          path="/works"
-          element={<WorksPage />}
-        />
-        <Route
-          path="/booking"
-          element={<BookingPage />}
-        />
-        <Route
-          path="/dienstleistungen"
-          element={<DienstleistungenPage />}
-        />
-        {/* 👇 добавленные маршруты */}
-        <Route
-          path="/dienstleistungen/bookingEvents"
-          element={<BookingEventsPage />}
-        />
-        <Route
-          path="/dienstleistungen/digitalWeb"
-          element={<DigitalWebPage />}
-        />
-        <Route
-          path="/dienstleistungen/releaseDistribution"
-          element={<ReleaseDistributionPage />}
-        />
-        <Route
-          path="/dienstleistungen/socialMedia"
-          element={<SocialMediaPage />}
-        />
-        <Route
-          path="/dienstleistungen/songWriting"
-          element={<SongWritingPage />}
-        />
-        <Route
-          path="/dienstleistungen/tonStudio"
+          path={PATHS.servicesTonStudio}
           element={<TonStudioPage />}
         />
         <Route
-          path="/dienstleistungen/videoProduktion"
-          element={<VideoProduktionPage />}
-        />
-        {/* 👆 конец добавленных маршрутов */}
-        <Route
-          path="/impressum"
-          element={<ImpressumPage />}
+          path={PATHS.servicesVideoProduction}
+          element={<VideoProductionPage />}
         />
         <Route
-          path="/datenschutz"
-          element={<DatenschutzPage />}
+          path={PATHS.servicesDigitalWeb}
+          element={<DigitalWebPage />}
         />
         <Route
-          path="/studio"
-          element={<StudioPage />}
+          path={PATHS.servicesSongWriting}
+          element={<SongWritingPage />}
         />
         <Route
-          path="/thankyou"
+          path={PATHS.servicesBookingEvents}
+          element={<BookingEventsPage />}
+        />
+        <Route
+          path={PATHS.servicesReleaseDistribution}
+          element={<ReleaseDistributionPage />}
+        />
+        <Route
+          path={PATHS.servicesPromotion}
+          element={<PromotionPage />}
+        />
+
+        <Route
+          path={PATHS.bookArtist}
+          element={<BookArtistPage />}
+        />
+        <Route
+          path={PATHS.artist}
+          element={<ArtistPage />}
+        />
+        <Route
+          path={PATHS.contacts}
+          element={<ContactsPage />}
+        />
+        <Route
+          path={PATHS.projects}
+          element={<ProjectsPage />}
+        />
+        <Route
+          path={PATHS.reviews}
+          element={<ReviewsPage />}
+        />
+        <Route
+          path={PATHS.legalNotice}
+          element={<LegalNoticePage />}
+        />
+        <Route
+          path={PATHS.privacy}
+          element={<PrivacyPolicyPage />}
+        />
+        <Route
+          path={PATHS.thankyou}
           element={<ThankYouPage />}
         />
         <Route
-          path="*"
+          path={PATHS.admin}
+          element={<AdminPage />}
+        />
+
+        <Route
+          path={PATHS.notFound}
           element={<NotFoundPage />}
         />
       </Routes>

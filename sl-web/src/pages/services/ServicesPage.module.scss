@@ -1,0 +1,25 @@
+@use "src/styles/mixins" as mixin;
+
+.container {
+  @include mixin.flex-center;
+
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  background-color: #fff;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
