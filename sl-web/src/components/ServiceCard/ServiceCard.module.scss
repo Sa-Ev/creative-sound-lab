@@ -1,0 +1,40 @@
+@import "src/styles/mixins";
+
+.card {
+  @include flex-center;
+
+  flex-direction: column;
+  background-color: #f9f9f9; // временный фон
+  border: 1px solid #ddd; // временный бордер
+  border-radius: 8px;
+  padding: 20px;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333; // временный текстовый цвет
+}
+
+.description {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.link {
+  text-decoration: none;
+  color: #4a90e2; // временный акцент
+  font-weight: bold;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
