@@ -1,7 +1,7 @@
 import React from "react";
 import {NavLink} from "react-router-dom";
 import {Facebook, Instagram, Mail, Youtube} from "lucide-react";
-import logo from "src/assets/icons/SL_logo.png";
+import logo from "src/assets/logos/SL_logo.png";
 import {buildPath} from "src/routes/routes";
 import styles from "src/components/footer/Footer.module.scss";
 
