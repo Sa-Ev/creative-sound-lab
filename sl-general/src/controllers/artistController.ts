@@ -1,81 +1,123 @@
+import {HTTP_STATUS} from 'src/constants/httpStatus';
 import * as artistService from 'src/services/artistService';
-import {RequestHandler} from 'express';
+import {ArtistCreateData, ArtistUpdateData} from 'src/services/artistService';
+import {Request, Response} from 'express';
 
-const HTTP_OK = 200;
-const HTTP_CREATED = 201;
-const HTTP_NO_CONTENT = 204;
-const HTTP_NOT_FOUND = 404;
-const HTTP_SERVER_ERROR = 500;
+export type ArtistWithLinks = {
+  id: number;
+  name: string;
+  photoUrl?: string | null;
+  description?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  links: {
+    id: number;
+    type:
+      | 'WEBSITE'
+      | 'INSTAGRAM'
+      | 'FACEBOOK'
+      | 'YOUTUBE'
+      | 'SPOTIFY'
+      | 'TIKTOK';
+    url: string;
+    artistId: number;
+  }[];
+};
 
-export const getArtists: RequestHandler = async (req, res) => {
+export const getArtists = async (
+  _req: Request,
+  res: Response<ArtistWithLinks[] | string>,
+) => {
   try {
     const artists = await artistService.getAllArtists();
-    res.status(HTTP_OK).json(artists);
+    res.status(HTTP_STATUS.OK).json(artists);
   } catch (err) {
     // eslint-disable-next-line no-console
-    console.error(err);
-    res.status(HTTP_SERVER_ERROR).send('Server error');
+    console.error('getArtists error:', err);
+    res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
 
-export const getArtist: RequestHandler = async (req, res) => {
+export const getArtist = async (
+  req: Request<{ id: string }>,
+  res: Response<ArtistWithLinks | string>,
+) => {
   try {
     const id = Number(req.params.id);
+    if (isNaN(id)) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Invalid ID');
+    }
+
     const artist = await artistService.getArtistById(id);
     if (!artist) {
-      return res.status(HTTP_NOT_FOUND).send('Artist not found');
+      return res.status(HTTP_STATUS.NOT_FOUND).send('Artist not found');
     }
-    res.status(HTTP_OK).json(artist);
+
+    res.status(HTTP_STATUS.OK).json(artist);
   } catch (err) {
     // eslint-disable-next-line no-console
-    console.error(err);
-    res.status(HTTP_SERVER_ERROR).send('Server error');
+    console.error('getArtist error:', err);
+    res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
 
-export const createArtist: RequestHandler = async (req, res) => {
+export const createArtist = async (
+  req: Request<unknown, ArtistWithLinks, ArtistCreateData>,
+  res: Response<ArtistWithLinks | string>,
+) => {
   try {
-    const {name, photoUrl, description, links} = req.body;
-    const artist = await artistService.createArtist({
-      name,
-      photoUrl,
-      description,
-      links,
-    });
-    res.status(HTTP_CREATED).json(artist);
+    if (!req.body?.name) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Name is required');
+    }
+
+    const artist = await artistService.createArtist(req.body);
+    res.status(HTTP_STATUS.CREATED).json(artist);
   } catch (err) {
     // eslint-disable-next-line no-console
-    console.error(err);
-    res.status(HTTP_SERVER_ERROR).send('Server error');
+    console.error('createArtist error:', err);
+    res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
 
-export const updateArtist: RequestHandler = async (req, res) => {
-  try {
-    const id = Number(req.params.id);
-    const {name, photoUrl, description, links} = req.body;
-    const artist = await artistService.updateArtist(id, {
-      name,
-      photoUrl,
-      description,
-      links,
-    });
-    res.status(HTTP_OK).json(artist);
-  } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error(err);
-    res.status(HTTP_SERVER_ERROR).send('Server error');
-  }
-};
-
-export const deleteArtist: RequestHandler = async (req, res) => {
+export const updateArtist = async (
+  req: Request<{ id: string }, ArtistWithLinks, ArtistUpdateData>,
+  res: Response<ArtistWithLinks | string>,
+) => {
   try {
     const id = Number(req.params.id);
+    if (isNaN(id)) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Invalid ID');
+    }
+
+    const artist = await artistService.updateArtist(id, req.body);
+
+    if (!artist) {
+      return res.status(HTTP_STATUS.NOT_FOUND).send('Artist not found');
+    }
+
+    res.status(HTTP_STATUS.OK).json(artist);
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error('updateArtist error:', err);
+    res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
+  }
+};
+
+export const deleteArtist = async (
+  req: Request<{ id: string }>,
+  res: Response<string>,
+) => {
+  try {
+    const id = Number(req.params.id);
+    if (isNaN(id)) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Invalid ID');
+    }
+
     await artistService.deleteArtist(id);
-    res.sendStatus(HTTP_NO_CONTENT);
+    res.sendStatus(HTTP_STATUS.NO_CONTENT);
   } catch (err) {
     // eslint-disable-next-line no-console
-    console.error(err);
-    res.status(HTTP_SERVER_ERROR).send('Server error');
+    console.error('deleteArtist error:', err);
+    res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
