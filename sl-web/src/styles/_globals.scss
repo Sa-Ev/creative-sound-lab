@@ -4,6 +4,22 @@
   box-sizing: border-box;
 }
 
+:root {
+  --font-sans: "Montserrat", system-ui, -apple-system, segoe ui, roboto, arial,
+    sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -12,4 +28,14 @@ a {
 button {
   cursor: pointer;
   font: inherit;
+}
+
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
 }

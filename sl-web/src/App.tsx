@@ -26,93 +26,98 @@ import {PATHS} from "src/routes/routes";
 export function App() {
   return (
     <Router>
-      <Header />
-      <Routes>
-        <Route
-          path={PATHS.home}
-          element={<HomePage />}
-        />
-        <Route
-          path={PATHS.about}
-          element={<AboutPage />}
-        />
+      <div className="app-shell">
+        <Header />
+        <main className="app-main">
+          <Routes>
+            <Route
+              path={PATHS.home}
+              element={<HomePage />}
+            />
+            <Route
+              path={PATHS.about}
+              element={<AboutPage />}
+            />
 
-        <Route
-          path={PATHS.services}
-          element={<ServicesPage />}
-        />
-        <Route
-          path={PATHS.servicesTonStudio}
-          element={<TonStudioPage />}
-        />
-        <Route
-          path={PATHS.servicesVideoProduction}
-          element={<VideoProductionPage />}
-        />
-        <Route
-          path={PATHS.servicesDigitalWeb}
-          element={<DigitalWebPage />}
-        />
-        <Route
-          path={PATHS.servicesSongWriting}
-          element={<SongWritingPage />}
-        />
-        <Route
-          path={PATHS.servicesBookingEvents}
-          element={<BookingEventsPage />}
-        />
-        <Route
-          path={PATHS.servicesReleaseDistribution}
-          element={<ReleaseDistributionPage />}
-        />
-        <Route
-          path={PATHS.servicesPromotion}
-          element={<PromotionPage />}
-        />
+            <Route
+              path={PATHS.services}
+              element={<ServicesPage />}
+            />
+            <Route
+              path={PATHS.servicesTonStudio}
+              element={<TonStudioPage />}
+            />
+            <Route
+              path={PATHS.servicesVideoProduction}
+              element={<VideoProductionPage />}
+            />
+            <Route
+              path={PATHS.servicesDigitalWeb}
+              element={<DigitalWebPage />}
+            />
+            <Route
+              path={PATHS.servicesSongWriting}
+              element={<SongWritingPage />}
+            />
+            <Route
+              path={PATHS.servicesBookingEvents}
+              element={<BookingEventsPage />}
+            />
+            <Route
+              path={PATHS.servicesReleaseDistribution}
+              element={<ReleaseDistributionPage />}
+            />
+            <Route
+              path={PATHS.servicesPromotion}
+              element={<PromotionPage />}
+            />
 
-        <Route
-          path={PATHS.bookArtist}
-          element={<BookArtistPage />}
-        />
-        <Route
-          path={PATHS.artist}
-          element={<ArtistPage />}
-        />
-        <Route
-          path={PATHS.contacts}
-          element={<ContactsPage />}
-        />
-        <Route
-          path={PATHS.projects}
-          element={<ProjectsPage />}
-        />
-        <Route
-          path={PATHS.reviews}
-          element={<ReviewsPage />}
-        />
-        <Route
-          path={PATHS.legalNotice}
-          element={<LegalNoticePage />}
-        />
-        <Route
-          path={PATHS.privacy}
-          element={<PrivacyPolicyPage />}
-        />
-        <Route
-          path={PATHS.thankyou}
-          element={<ThankYouPage />}
-        />
-        <Route
-          path={PATHS.admin}
-          element={<AdminPage />}
-        />
+            <Route
+              path={PATHS.bookArtist}
+              element={<BookArtistPage />}
+            />
+            <Route
+              path={PATHS.artist}
+              element={<ArtistPage />}
+            />
+            <Route
+              path={PATHS.contacts}
+              element={<ContactsPage />}
+            />
+            <Route
+              path={PATHS.projects}
+              element={<ProjectsPage />}
+            />
+            <Route
+              path={PATHS.reviews}
+              element={<ReviewsPage />}
+            />
+            <Route
+              path={PATHS.legalNotice}
+              element={<LegalNoticePage />}
+            />
+            <Route
+              path={PATHS.privacy}
+              element={<PrivacyPolicyPage />}
+            />
+            <Route
+              path={PATHS.thankyou}
+              element={<ThankYouPage />}
+            />
+            <Route
+              path={PATHS.admin}
+              element={<AdminPage />}
+            />
 
-        <Route
-          path={PATHS.notFound}
-          element={<NotFoundPage />}
-        />
-      </Routes>
-      <Footer />
+            <Route
+              path={PATHS.notFound}
+              element={<NotFoundPage />}
+            />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </Router>
   );
 }
+
