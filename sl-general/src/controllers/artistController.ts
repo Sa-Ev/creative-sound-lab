@@ -6,19 +6,12 @@ import {Request, Response} from 'express';
 export type ArtistWithLinks = {
   id: number;
   name: string;
-  photoUrl?: string | null;
+  photoUrl: string;
   description?: string | null;
   createdAt: Date;
   updatedAt: Date;
   links: {
     id: number;
-    type:
-      | 'WEBSITE'
-      | 'INSTAGRAM'
-      | 'FACEBOOK'
-      | 'YOUTUBE'
-      | 'SPOTIFY'
-      | 'TIKTOK';
     url: string;
     artistId: number;
   }[];
@@ -105,7 +98,7 @@ export const updateArtist = async (
 
 export const deleteArtist = async (
   req: Request<{ id: string }>,
-  res: Response<string>,
+  res: Response<{ message: string } | string>,
 ) => {
   try {
     const id = Number(req.params.id);
@@ -114,7 +107,10 @@ export const deleteArtist = async (
     }
 
     await artistService.deleteArtist(id);
-    res.sendStatus(HTTP_STATUS.NO_CONTENT);
+
+    res
+      .status(HTTP_STATUS.OK)
+      .json({message: `Artist with ID ${id} was deleted successfully.`});
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error('deleteArtist error:', err);

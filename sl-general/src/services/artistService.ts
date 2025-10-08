@@ -1,19 +1,14 @@
-import {LinkType, PrismaClient} from 'src/generated/prisma/client';
+import {PrismaClient} from 'src/generated/prisma/client';
 
 const prisma = new PrismaClient();
 
 export interface ArtistLinks {
-  website?: string;
-  instagram?: string;
-  facebook?: string;
-  youtube?: string;
-  spotify?: string;
-  tiktok?: string;
+  urls?: string[];
 }
 
 export interface ArtistCreateData {
   name: string;
-  photoUrl?: string;
+  photoUrl: string;
   description?: string;
   links?: ArtistLinks;
 }
@@ -25,32 +20,43 @@ export interface ArtistUpdateData {
   links?: ArtistLinks;
 }
 
-export const getAllArtists = async () => {
+export type ArtistWithLinks = {
+  id: number;
+  name: string;
+  photoUrl: string;
+  description?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  links: {
+    id: number;
+    url: string;
+    artistId: number;
+  }[];
+};
+
+export const getAllArtists = async (): Promise<ArtistWithLinks[]> => {
   return await prisma.artist.findMany({include: {links: true}});
 };
 
-export const getArtistById = async (id: number) => {
+export const getArtistById = async (
+  id: number,
+): Promise<ArtistWithLinks | null> => {
   return await prisma.artist.findUnique({
     where: {id},
     include: {links: true},
   });
 };
 
-export const createArtist = async (artistData: ArtistCreateData) => {
+export const createArtist = async (
+  artistData: ArtistCreateData,
+): Promise<ArtistWithLinks> => {
   return await prisma.artist.create({
     data: {
       name: artistData.name,
       photoUrl: artistData.photoUrl,
       description: artistData.description,
-      links: artistData.links
-        ? {
-          create: Object.entries(artistData.links)
-            .filter(([, url]) => url)
-            .map(([type, url]) => ({
-              type: type.toUpperCase() as LinkType,
-              url: url as string,
-            })),
-        }
+      links: artistData.links?.urls
+        ? {create: artistData.links.urls.map((url) => ({url}))}
         : undefined,
     },
     include: {links: true},
@@ -60,7 +66,7 @@ export const createArtist = async (artistData: ArtistCreateData) => {
 export const updateArtist = async (
   id: number,
   artistData: ArtistUpdateData,
-) => {
+): Promise<ArtistWithLinks | null> => {
   await prisma.artist.update({
     where: {id},
     data: {
@@ -70,21 +76,9 @@ export const updateArtist = async (
     },
   });
 
-  if (artistData.links) {
-    for (const [type, url] of Object.entries(artistData.links)) {
-      const linkType = type.toUpperCase() as LinkType;
-
-      const existingLink = await prisma.artistLink.findFirst({where: {artistId: id, type: linkType}});
-
-      if (existingLink) {
-        await prisma.artistLink.update({
-          where: {id: existingLink.id},
-          data: {url},
-        });
-      } else {
-        await prisma.artistLink.create({data: {artistId: id, type: linkType, url}});
-      }
-    }
+  if (artistData.links?.urls) {
+    await prisma.artistLink.deleteMany({where: {artistId: id}});
+    await prisma.artistLink.createMany({data: artistData.links.urls.map((url) => ({artistId: id, url}))});
   }
 
   return prisma.artist.findUnique({
@@ -93,7 +87,7 @@ export const updateArtist = async (
   });
 };
 
-export const deleteArtist = async (id: number) => {
+export const deleteArtist = async (id: number): Promise<void> => {
   await prisma.artistLink.deleteMany({where: {artistId: id}});
   await prisma.artist.delete({where: {id}});
 };

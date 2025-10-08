@@ -18,7 +18,7 @@ datasource db {
 model Artist {
   id          Int          @id @default(autoincrement())
   name        String
-  photoUrl    String?
+  photoUrl    String
   description String?
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
@@ -27,19 +27,10 @@ model Artist {
 
 model ArtistLink {
   id       Int      @id @default(autoincrement())
-  type     LinkType
   url      String
   artist   Artist   @relation(fields: [artistId], references: [id])
   artistId Int     
   
-  @@unique([artistId, type])
 }
 
-enum LinkType {
-  WEBSITE
-  INSTAGRAM
-  FACEBOOK
-  YOUTUBE
-  SPOTIFY
-  TIKTOK
-}
+
