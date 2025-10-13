@@ -59,8 +59,10 @@ export const createArtist = async (
   res: Response<ArtistWithLinks | string>,
 ) => {
   try {
-    if (!req.body?.name) {
-      return res.status(HTTP_STATUS.BAD_REQUEST).send('Name is required');
+    if (!req.body?.name || !req.body?.photoUrl) {
+      return res
+        .status(HTTP_STATUS.BAD_REQUEST)
+        .send('Name and Photo is required');
     }
 
     const artist = await artistService.createArtist(req.body);
