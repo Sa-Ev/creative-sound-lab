@@ -19,7 +19,7 @@ model Artist {
   id          Int          @id @default(autoincrement())
   name        String
   photoUrl    String
-  description String?
+  description String
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   links       ArtistLink[]

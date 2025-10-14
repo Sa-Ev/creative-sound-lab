@@ -7,7 +7,7 @@ export type ArtistWithLinks = {
   id: number;
   name: string;
   photoUrl: string;
-  description?: string | null;
+  description: string;
   createdAt: Date;
   updatedAt: Date;
   links: {
@@ -60,9 +60,15 @@ export const createArtist = async (
 ) => {
   try {
     if (!req.body?.name || !req.body?.photoUrl) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Name is required');
+    }
+    if (!req.body?.photoUrl) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Photo is required');
+    }
+    if (!req.body?.description) {
       return res
         .status(HTTP_STATUS.BAD_REQUEST)
-        .send('Name and Photo is required');
+        .send('Description is required');
     }
 
     const artist = await artistService.createArtist(req.body);

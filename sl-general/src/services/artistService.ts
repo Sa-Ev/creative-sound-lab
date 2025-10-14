@@ -9,7 +9,7 @@ export interface ArtistLinks {
 export interface ArtistCreateData {
   name: string;
   photoUrl: string;
-  description?: string;
+  description: string;
   links?: ArtistLinks;
 }
 
@@ -30,7 +30,7 @@ export type ArtistWithLinks = {
   id: number;
   name: string;
   photoUrl: string;
-  description?: string | null;
+  description: string;
   createdAt: Date;
   updatedAt: Date;
   links: {
@@ -76,6 +76,10 @@ export const createArtist = async (
 
   if (!artistData.photoUrl || !isValidUrl(artistData.photoUrl)) {
     throw new Error('Valid photo URL is required');
+  }
+
+  if (!artistData.description) {
+    throw new Error('Description is required');
   }
 
   if (artistData.links?.urls) {
