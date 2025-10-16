@@ -1,9 +1,40 @@
+// ===============================================
+// DESIGN TOKENS
+// ===============================================
+
+// Color Variables
 $primary-color: #050505;
 $secondary-color: #0ff;
 $background-color: #0e0e0f;
 $text-color: #e5ebe8;
 
+// Spacing Tokens
+$spacing-xxl: 40px;
+$spacing-xl: 30px;
+$spacing-l: 20px;
+$spacing-m: 15px;
+$spacing-s: 10px;
+
+// Font Size Tokens
+$font-size-xxxl: 2.5rem;
+$font-size-xxl: 1.5rem;
+$font-size-xl: 1.1rem;
+$font-size-l: 1rem;
+$font-size-m: 0.9rem;
+
+// Other Constants
+$line-height-normal: 1.6;
+$border-radius-s: 1.5px;
+$border-radius-xl: 50px;
+$animation-timing-fast: 0.3s;
+$animation-timing-base: 1s;
+$animation-duration-pulse: 1.5s;
+
 @use "sass:color";
+
+// ===============================================
+// BASE STYLES
+// ===============================================
 
 .container {
   display: flex;
@@ -12,6 +43,10 @@ $text-color: #e5ebe8;
   justify-content: center;
   min-height: 100vh;
   background-image: url("../../assets/images/sl_hero.avif");
+
+  // Background scaling for adaptive display
+  background-size: cover; // NEW: Ensures the background covers the entire container
+  background-position: center; // NEW: Centers the background image
   color: $text-color;
   text-shadow:
     -4px -1px 0 black,
@@ -19,8 +54,8 @@ $text-color: #e5ebe8;
     -4px 1px 0 black,
     4px 1px 0 black;
   text-align: center;
-  padding: 20px;
-  transition: background-color 0.3s ease;
+  padding: $spacing-l;
+  transition: background-color $animation-timing-fast ease;
 }
 
 .loaderScreen {
@@ -35,49 +70,49 @@ $text-color: #e5ebe8;
 
 .content {
   max-width: 600px;
-  padding: 40px;
-  border-radius: 1.5px;
+  padding: $spacing-xxl;
+  border-radius: $border-radius-s;
   background-color: $background-color;
   background-size: cover;
   box-shadow: 0 4px 30px rgb(0 0 0 / 50%);
   border: 1px solid rgb(255 255 255 / 10%);
-  animation: fade-in 1s ease-out;
+  animation: fade-in $animation-timing-base ease-out;
 }
 
 .icon {
   font-size: 80px;
-  margin-bottom: 20px;
+  margin-bottom: $spacing-l;
   display: block;
-  animation: pulse 1.5s infinite alternate;
+  animation: pulse $animation-duration-pulse infinite alternate;
 }
 
 .title {
-  font-size: 2.5rem;
+  font-size: $font-size-xxxl;
   color: $text-color;
-  margin-bottom: 15px;
+  margin-bottom: $spacing-m;
   letter-spacing: 1.5px;
 }
 
 .message {
-  font-size: 1.1rem;
-  margin-bottom: 30px;
-  line-height: 1.6;
+  font-size: $font-size-xl;
+  margin-bottom: $spacing-xl;
+  line-height: $line-height-normal;
 }
 
 .cta {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: $spacing-m;
 }
 
 .homeButton,
 .link {
   display: inline-block;
   padding: 12px 30px;
-  border-radius: 50px;
+  border-radius: $border-radius-xl;
   text-decoration: none;
   font-weight: bold;
-  transition: all 0.3s ease;
+  transition: all $animation-timing-fast ease;
 }
 
 .homeButton {
@@ -86,7 +121,7 @@ $text-color: #e5ebe8;
 
   &:hover {
     background-color: color.adjust($primary-color, $lightness: -10%);
-    box-shadow: 0 0 15px $text-color;
+    box-shadow: 0 0 $spacing-m $text-color;
   }
 }
 
@@ -97,14 +132,14 @@ $text-color: #e5ebe8;
 
   &:hover {
     background-color: color.adjust($primary-color, $lightness: -10%);
-    box-shadow: 0 0 15px $text-color;
+    box-shadow: 0 0 $spacing-m $text-color;
   }
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY($spacing-l);
   }
 
   to {
@@ -117,7 +152,7 @@ $text-color: #e5ebe8;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: $spacing-l;
   width: 150px;
   height: 150px;
 }
@@ -126,8 +161,8 @@ $text-color: #e5ebe8;
   fill: #dbd5e1;
   transform-origin: 50% 50%;
   animation:
-    pulse 1.5s ease-in-out infinite alternate,
-    hop-and-slide 1.5s ease-in-out infinite alternate;
+    pulse $animation-duration-pulse ease-in-out infinite alternate,
+    hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
 }
 
 @keyframes pulse {
@@ -138,7 +173,7 @@ $text-color: #e5ebe8;
 
   100% {
     transform: scale(1.1);
-    filter: drop-shadow(0 0 15px rgb(234 232 233 / 80%));
+    filter: drop-shadow(0 0 $spacing-m rgb(234 232 233 / 80%));
   }
 }
 
@@ -156,14 +191,20 @@ $text-color: #e5ebe8;
   }
 }
 
+// ===============================================
+// MEDIA QUERIES
+// ===============================================
+
 @media (width <= 768px) {
   .container {
-    padding: 30px;
+    padding: $spacing-xl;
+
+    // background-size: cover is inherited from base styles
   }
 
   .content {
     max-width: 90%;
-    padding: 30px;
+    padding: $spacing-xl;
   }
 
   .title {
@@ -172,12 +213,12 @@ $text-color: #e5ebe8;
 
   .icon {
     font-size: 60px;
-    margin-bottom: 15px;
+    margin-bottom: $spacing-m;
   }
 
   .message {
-    font-size: 1rem;
-    margin-bottom: 25px;
+    font-size: $font-size-l;
+    margin-bottom: 25px; // This 25px value remains a magic number.
   }
 }
 
@@ -187,28 +228,28 @@ $text-color: #e5ebe8;
   }
 
   .content {
-    padding: 20px;
+    padding: $spacing-l;
   }
 
   .title {
-    font-size: 1.5rem;
+    font-size: $font-size-xxl;
     letter-spacing: 1px;
   }
 
   .icon {
     font-size: 50px;
-    margin-bottom: 10px;
+    margin-bottom: $spacing-s;
   }
 
   .cta {
     flex-direction: column;
-    gap: 10px;
+    gap: $spacing-s;
   }
 
   .homeButton,
   .link {
     padding: 10px 20px;
-    font-size: 0.9rem;
+    font-size: $font-size-m;
   }
 
   .loader {
@@ -218,8 +259,8 @@ $text-color: #e5ebe8;
 
   .complexMusicNote {
     animation:
-      pulse 1.5s ease-in-out infinite alternate,
-      hop-and-slide-sm 1.5s ease-in-out infinite alternate;
+      pulse $animation-duration-pulse ease-in-out infinite alternate,
+      hop-and-slide-sm $animation-duration-pulse ease-in-out infinite alternate;
   }
 
   @keyframes hop-and-slide-sm {
