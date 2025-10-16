@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from "react";
 import styles from "src/pages/thankyou/ThankYouPage.module.scss";
 
-const LOADER_DURATION_MS = 5000;
 const MusicLoader = () => (
   <div className={styles.loader}>
     <svg
@@ -15,7 +14,7 @@ const MusicLoader = () => (
         transform="translate(10, 10)"
       >
         <path
-          fill="#eee7e9ff"
+          fill="#f4f0f2ff"
           d={`
                         M 68 8.914063 L 25.40625 12.535156 
                         C 21.792969 12.84375 19 15.886719 19 19.511719 
@@ -103,6 +102,9 @@ const MusicLoader = () => (
     </svg>
   </div>
 );
+
+const LOADER_DURATION_MS = 5000;
+
 export function ThankYouPage() {
   const [isLoading, setIsLoading] = useState(true);
 
@@ -128,7 +130,6 @@ export function ThankYouPage() {
   return (
     <div className={styles.container}>
       <div className={styles.content}>
-        {}
         <span
           className={styles.icon}
           role="img"
@@ -142,11 +143,9 @@ export function ThankYouPage() {
         </h1>
 
         <p className={styles.message}>
-          Wir schätzen Ihre Unterstützung! Bald erhalten Sie eine
-          Bestätigungs-E-Mail.
+          Wir schätzen Ihre Unterstützung! Bald erhalten Sie eine Bestätigungs-E-Mail.
         </p>
 
-        {}
         <div className={styles.cta}>
           <a
             href="/"
