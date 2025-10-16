@@ -1,3 +1,5 @@
+// ThankYouPage.module.scss
+
 // ===============================================
 // DESIGN TOKENS
 // ===============================================
@@ -14,6 +16,7 @@ $spacing-xl: 30px;
 $spacing-l: 20px;
 $spacing-m: 15px;
 $spacing-s: 10px;
+$letter-spacing-wide: 1px;
 
 // Font Size Tokens
 $font-size-xxxl: 2.5rem;
@@ -21,6 +24,9 @@ $font-size-xxl: 1.5rem;
 $font-size-xl: 1.1rem;
 $font-size-l: 1rem;
 $font-size-m: 0.9rem;
+$font-size-icon-xl: 80px;
+$font-size-icon-sm: 50px;
+$font-size-icon-md: 60px;
 
 // Other Constants
 $line-height-normal: 1.6;
@@ -29,12 +35,9 @@ $border-radius-xl: 50px;
 $animation-timing-fast: 0.3s;
 $animation-timing-base: 1s;
 $animation-duration-pulse: 1.5s;
+$hover-darken-amount: -10%;
 
 @use "sass:color";
-
-// ===============================================
-// BASE STYLES
-// ===============================================
 
 .container {
   display: flex;
@@ -42,11 +45,9 @@ $animation-duration-pulse: 1.5s;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background-image: url("../../assets/images/sl_hero.avif");
-
-  // Background scaling for adaptive display
-  background-size: cover; // NEW: Ensures the background covers the entire container
-  background-position: center; // NEW: Centers the background image
+  background-image: var(--bg-url);
+  background-size: cover;
+  background-position: center;
   color: $text-color;
   text-shadow:
     -4px -1px 0 black,
@@ -59,6 +60,9 @@ $animation-duration-pulse: 1.5s;
 }
 
 .loaderScreen {
+  background-image: var(--bg-url);
+  background-size: cover;
+  background-position: center;
   min-height: 100vh;
   position: fixed;
   top: 0;
@@ -80,7 +84,7 @@ $animation-duration-pulse: 1.5s;
 }
 
 .icon {
-  font-size: 80px;
+  font-size: $font-size-icon-xl;
   margin-bottom: $spacing-l;
   display: block;
   animation: pulse $animation-duration-pulse infinite alternate;
@@ -120,7 +124,10 @@ $animation-duration-pulse: 1.5s;
   border: 2px solid $primary-color;
 
   &:hover {
-    background-color: color.adjust($primary-color, $lightness: -10%);
+    background-color: color.adjust(
+      $primary-color,
+      $lightness: $hover-darken-amount
+    );
     box-shadow: 0 0 $spacing-m $text-color;
   }
 }
@@ -131,7 +138,10 @@ $animation-duration-pulse: 1.5s;
   border: 2px solid transparent;
 
   &:hover {
-    background-color: color.adjust($primary-color, $lightness: -10%);
+    background-color: color.adjust(
+      $primary-color,
+      $lightness: $hover-darken-amount
+    );
     box-shadow: 0 0 $spacing-m $text-color;
   }
 }
@@ -148,23 +158,6 @@ $animation-duration-pulse: 1.5s;
   }
 }
 
-.loader {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: $spacing-l;
-  width: 150px;
-  height: 150px;
-}
-
-.complexMusicNote {
-  fill: #dbd5e1;
-  transform-origin: 50% 50%;
-  animation:
-    pulse $animation-duration-pulse ease-in-out infinite alternate,
-    hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
-}
-
 @keyframes pulse {
   0% {
     transform: scale(0.9);
@@ -177,29 +170,9 @@ $animation-duration-pulse: 1.5s;
   }
 }
 
-@keyframes hop-and-slide {
-  0% {
-    transform: translate(10px, 10px);
-  }
-
-  50% {
-    transform: translate(45px, -5px);
-  }
-
-  100% {
-    transform: translate(80px, 10px);
-  }
-}
-
-// ===============================================
-// MEDIA QUERIES
-// ===============================================
-
 @media (width <= 768px) {
   .container {
     padding: $spacing-xl;
-
-    // background-size: cover is inherited from base styles
   }
 
   .content {
@@ -208,17 +181,17 @@ $animation-duration-pulse: 1.5s;
   }
 
   .title {
-    font-size: 2rem;
+    font-size: $font-size-xxxl;
   }
 
   .icon {
-    font-size: 60px;
+    font-size: $font-size-icon-md;
     margin-bottom: $spacing-m;
   }
 
   .message {
     font-size: $font-size-l;
-    margin-bottom: 25px; // This 25px value remains a magic number.
+    margin-bottom: $spacing-xl; // Replaced magic number 25px with token
   }
 }
 
@@ -233,11 +206,11 @@ $animation-duration-pulse: 1.5s;
 
   .title {
     font-size: $font-size-xxl;
-    letter-spacing: 1px;
+    letter-spacing: $letter-spacing-wide;
   }
 
   .icon {
-    font-size: 50px;
+    font-size: $font-size-icon-sm;
     margin-bottom: $spacing-s;
   }
 
@@ -250,30 +223,5 @@ $animation-duration-pulse: 1.5s;
   .link {
     padding: 10px 20px;
     font-size: $font-size-m;
-  }
-
-  .loader {
-    width: 100px;
-    height: 100px;
-  }
-
-  .complexMusicNote {
-    animation:
-      pulse $animation-duration-pulse ease-in-out infinite alternate,
-      hop-and-slide-sm $animation-duration-pulse ease-in-out infinite alternate;
-  }
-
-  @keyframes hop-and-slide-sm {
-    0% {
-      transform: translate(5px, 5px);
-    }
-
-    50% {
-      transform: translate(30px, -5px);
-    }
-
-    100% {
-      transform: translate(55px, 5px);
-    }
   }
 }

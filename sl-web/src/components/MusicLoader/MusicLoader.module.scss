@@ -1,0 +1,85 @@
+// MusicLoader.module.scss
+
+// ===============================================
+// DESIGN TOKENS (Subset for the Loader)
+// ===============================================
+$spacing-l: 20px;
+$spacing-m: 15px;
+$animation-duration-pulse: 1.5s;
+
+// ===============================================
+// LOADER STYLES
+// ===============================================
+
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: $spacing-l;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.complexMusicNote {
+  transform-origin: 50% 50%;
+  animation:
+    pulse $animation-duration-pulse ease-in-out infinite alternate,
+    hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
+}
+
+@keyframes hop-and-slide {
+  0% {
+    transform: translate(10px, 10px);
+  }
+
+  50% {
+    transform: translate(45px, -5px);
+  }
+
+  100% {
+    transform: translate(80px, 10px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.9);
+    filter: drop-shadow(0 0 5px rgb(239 231 234 / 50%));
+  }
+
+  100% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 $spacing-m rgb(234 232 233 / 80%));
+  }
+}
+
+// ===============================================
+// MEDIA QUERIES
+// ===============================================
+
+@media (width <= 576px) {
+  .complexMusicNote {
+    animation:
+      pulse $animation-duration-pulse ease-in-out infinite alternate,
+      hop-and-slide-sm $animation-duration-pulse ease-in-out infinite alternate;
+  }
+
+  // Keyframes for small screens (unique to the loader)
+  @keyframes hop-and-slide-sm {
+    0% {
+      transform: translate(5px, 5px);
+    }
+
+    50% {
+      transform: translate(30px, -5px);
+    }
+
+    100% {
+      transform: translate(55px, 5px);
+    }
+  }
+}
