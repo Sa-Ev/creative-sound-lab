@@ -1,57 +1,53 @@
+@use "src/styles/main" as *;
+
 .header {
-  background: #000;
-  color: #fff;
+  background: $color-background-main;
+  color: $color-text-primary;
+  font-weight: 500;
   width: 100%;
   position: sticky;
   top: 0;
-  z-index: 1000;
-  font-family:
-    Montserrat,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  z-index: $z-header;
 }
 
 .container {
-  max-width: 1400px;
-  height: 80px;
-  margin: 0 auto;
-  padding: 0 40px;
+  @include container;
+
+  height: 100px;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .logo {
-  display: inline-flex;
+  @include flex-center;
+
   align-items: center;
 }
 
 .logo img {
-  height: 48px;
-  width: auto;
+  height: 60px;
+  width: $header-width-desktop;
   display: block;
 }
 
 .nav {
-  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: clamp(14px, 3vw, 36px);
+  gap: clamp(18px, 3vw, 36px);
 }
 
 .link {
-  color: #fff;
+  color: $color-text-primary;
   text-decoration: none;
   font-weight: 500;
   letter-spacing: 0.2px;
-  font-size: clamp(13px, 1.1vw, 15px);
+  font-size: clamp(15px, 1.25vw, 18px);
   position: relative;
   transition:
-    color 0.25s ease,
-    transform 0.2s ease;
+    color $transition-base,
+    transform $transition-fast;
   white-space: nowrap;
 }
 
@@ -62,12 +58,13 @@
   bottom: -6px;
   width: 0%;
   height: 2px;
-  background-color: #fff;
-  transition: width 0.25s ease;
+  background-color: $color-brand-accent;
+  transition: width $transition-base;
 }
 
 .link:hover {
   transform: translateY(-2px);
+  color: $color-brand-accent;
 }
 
 .link:hover::after {
@@ -76,38 +73,69 @@
 
 .linkActive {
   font-weight: 600;
+  color: $color-brand-accent;
 }
 
 .linkActive::after {
   width: 100%;
 }
 
-/* Burger */
+.languageSwitchCustom {
+  display: flex;
+  align-items: center;
+  height: 27px;
+  font-size: 18px;
+  color: $color-text-primary;
+  gap: 10px;
+}
+
+.langOption {
+  width: 34px;
+  height: 27px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.langOption:hover {
+  transition: width $transition-base;
+  color: $color-brand-accent;
+}
+
+.divider {
+  display: inline-block;
+  width: 2px;
+  height: 35px;
+  background: $color-text-primary;
+  margin: 0 8px;
+  vertical-align: middle;
+}
+
 .burger {
   display: none;
   margin-left: auto;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #2a2a2a;
-  border-radius: 10px;
-  background: #111;
+  width: 40px;
+  height: 36px;
+  border: none;
+  background: inherit;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
 }
 
 .burger span {
   display: block;
-  width: 20px;
+  width: 24px;
   height: 2px;
-  background: #fff;
+  background: $color-text-primary;
   transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
+    transform $transition-fast,
+    opacity $transition-fast;
 }
 
 .burgerOpen span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
+  transform: translateY(8px) rotate(45deg);
 }
 
 .burgerOpen span:nth-child(2) {
@@ -115,66 +143,130 @@
 }
 
 .burgerOpen span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
+  transform: translateY(-8px) rotate(-45deg);
 }
 
-/* Drawer */
 .drawer {
   display: none;
 }
 
 .drawerOpen {
   display: block;
-  background: rgb(0 0 0 / 80%);
-  backdrop-filter: blur(2px);
+  position: fixed;
+  inset: 0;
+  z-index: $z-overlay;
+  background: $color-overlay-dark;
+  backdrop-filter: blur(1px);
+}
+
+.drawerPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(85vw, 374px);
+  background: $color-background-surface;
+  transform: translateX(100%);
+  transition: transform $transition-slow;
+  box-shadow: $shadow-lg;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.drawerPanelOpen {
+  transform: translateX(0);
 }
 
 .drawerNav {
   display: grid;
-  gap: 16px;
-  padding: 16px 20px 24px;
-  background: #000;
-  border-top: 1px solid #1e1e1e;
+  gap: 32px;
+  padding: 87px 48px 56px 32px;
+  background: transparent;
+  border-top: none;
 }
 
 .drawerNav .link {
-  font-size: 16px;
-  padding: 8px 2px;
+  font-size: 18px;
+  padding: 10px 2px;
 }
 
-/* Responsiveness */
-@media (width <= 1080px) {
-  .container {
-    padding: 0 24px;
-    height: 72px;
-  }
+.drawerClose {
+  position: absolute;
+  top: 30px;
+  right: 60px;
+  width: 40px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
 
+.drawerClose::before,
+.drawerClose::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 20px;
+  height: 2px;
+  background: $color-text-primary;
+  transform-origin: center;
+}
+
+.drawerClose::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.drawerClose::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@include respond(lg) {
   .logo img {
-    height: 44px;
+    height: 46px;
+    width: $header-width-tablet;
   }
-}
 
-@media (width <= 860px) {
   .nav {
+    display: none;
+  }
+
+  .languageSwitchCustom {
     display: none;
   }
 
   .burger {
     display: inline-flex;
   }
+
+  .languageSwitchMobile {
+    padding-top: 56px;
+  }
+
+  .container {
+    padding: 0 $container-pad-desktop;
+  }
 }
 
-@media (width <= 480px) {
+@include respond(sm) {
   .container {
-    padding: 0 16px;
+    padding: 0 $container-pad-desktop;
     height: 64px;
   }
 
   .logo img {
-    height: 38px;
+    height: 39px;
+    width: $header-width-mobile;
   }
 
   .drawerNav .link {
     font-size: 15px;
+  }
+}
+
+@include respond(xs) {
+  .drawerPanel {
+    width: 100%;
   }
 }
