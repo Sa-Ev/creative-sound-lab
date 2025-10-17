@@ -11,6 +11,9 @@ const allowedOrigins = [
   'http://localhost:5174',
   'http://127.0.0.1:5174',
   'http://172.20.16.1:5174',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://172.20.16.1:5173',
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
@@ -48,7 +51,9 @@ app.use(
   (err: Error, req: Request, res: Response, next: NextFunction) => {
     // eslint-disable-next-line no-console
     console.error('[ERROR]', err.message);
-    res.status(HTTP_STATUS.SERVER_ERROR).json({error: err.message || 'Internal Server Error'});
+    res
+      .status(HTTP_STATUS.SERVER_ERROR)
+      .json({error: err.message || 'Internal Server Error'});
   },
 );
 
