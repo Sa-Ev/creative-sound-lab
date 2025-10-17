@@ -1,14 +1,27 @@
+@use "src/styles/variables" as *;
+
 @mixin flex-center {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
 @mixin container {
-  max-width: $container-max;
-  margin-inline: auto;
-  padding-inline: $spacing-md;
+  max-width: $container-max-wide;
   width: 100%;
+  margin-inline: auto;
+  padding-inline: $container-pad-desktop;
 }
 
 @mixin text-ellipsis {
@@ -28,8 +41,30 @@
   overflow: hidden;
 }
 
+@mixin transition($property: all, $speed: $transition-base) {
+  transition: $property $speed;
+}
+
+@mixin radius($size: $radius-md) {
+  border-radius: $size;
+}
+
+@mixin shadow($level: md) {
+  @if $level == sm {
+    box-shadow: $shadow-sm;
+  } @else if $level == md {
+    box-shadow: $shadow-md;
+  } @else if $level == lg {
+    box-shadow: $shadow-lg;
+  }
+}
+
 @mixin respond($breakpoint) {
-  @if $breakpoint == sm {
+  @if $breakpoint == xs {
+    @media (width <= 430px) {
+      @content;
+    }
+  } @else if $breakpoint == sm {
     @media (width <= 576px) {
       @content;
     }
@@ -42,7 +77,11 @@
       @content;
     }
   } @else if $breakpoint == xl {
-    @media (width <= 1200px) {
+    @media (width <= 1080px) {
+      @content;
+    }
+  } @else if $breakpoint == xxl {
+    @media (width <= 1440px) {
       @content;
     }
   }

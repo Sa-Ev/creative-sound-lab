@@ -3,9 +3,7 @@
 // ===============================================
 // DESIGN TOKENS (Subset for the Loader)
 // ===============================================
-$spacing-l: 20px;
-$spacing-m: 15px;
-$animation-duration-pulse: 1.5s;
+@use "src/styles/main" as *;
 
 // ===============================================
 // LOADER STYLES
@@ -15,12 +13,12 @@ $animation-duration-pulse: 1.5s;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: $spacing-l;
+  margin-bottom: $space-5;
 
   svg {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: $max-width;
+    height: $max-height;
 
     // DEBUG: Added a subtle shadow to ensure the SVG is visible
     filter: drop-shadow(0 0 1px rgb(0 0 0 / 50%));
@@ -28,7 +26,7 @@ $animation-duration-pulse: 1.5s;
 }
 
 .complexMusicNote {
-  transform-origin: 50% 50%;
+  transform-origin: $half-width $half-height;
 
   // Combining two animations on the same element:
   // 1. pulse-shadow (controls filter/shadow)
@@ -43,15 +41,15 @@ $animation-duration-pulse: 1.5s;
 @keyframes hop-and-slide {
   // Combines translation and scaling to avoid 'transform' conflict
   0% {
-    transform: translate(10px, 10px) scale(0.9);
+    transform: translate($space-3, $space-3) scale(0.9);
   }
 
   50% {
-    transform: translate(45px, -5px) scale(1.05);
+    transform: translate($space-9, -$space-1) scale(1.05);
   }
 
   100% {
-    transform: translate(80px, 10px) scale(1.1);
+    transform: translate($space-12, $space-3) scale(1.1);
   }
 }
 
@@ -62,7 +60,7 @@ $animation-duration-pulse: 1.5s;
   }
 
   100% {
-    filter: drop-shadow(0 0 $spacing-m rgb(234 232 233 / 80%));
+    filter: drop-shadow(0 0 $space-4 rgb(234 232 233 / 80%));
   }
 }
 
@@ -79,15 +77,15 @@ $animation-duration-pulse: 1.5s;
 
   @keyframes hop-and-slide-sm {
     0% {
-      transform: translate(5px, 5px) scale(0.9);
+      transform: translate($space-1, $space-1) scale(0.9);
     }
 
     50% {
-      transform: translate(30px, -5px) scale(1.05);
+      transform: translate($space-7, -$space-1) scale(1.05);
     }
 
     100% {
-      transform: translate(55px, 5px) scale(1.1);
+      transform: translate($space-9, $space-3) scale(1.1);
     }
   }
 }

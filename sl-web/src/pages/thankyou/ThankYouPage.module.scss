@@ -4,42 +4,8 @@
 // DESIGN TOKENS
 // ===============================================
 
-// Color Variables
-$primary-color: #050505; // Dark color for buttons/backgrounds
-$secondary-color: #0ff; // Bright accent color
-$background-color: #0e0e0f; // Dark panel background
-$text-color: #e5ebe8; // Light text color
-
-// Spacing Tokens
-$spacing-xxl: 40px;
-$spacing-xl: 30px;
-$spacing-l: 20px;
-$spacing-m: 15px;
-$spacing-s: 10px;
-$letter-spacing-wide: 1.5px;
-$letter-spacing-tight: 1px;
-
-// Font Size Tokens
-$font-size-xxxl: 2.5rem;
-$font-size-xxl: 1.5rem;
-$font-size-xl: 1.1rem;
-$font-size-l: 1rem;
-$font-size-m: 0.9rem;
-$font-size-icon-xl: 80px;
-$font-size-icon-sm: 50px;
-$font-size-icon-md: 60px;
-
-// Other Constants
-$line-height-normal: 1.6;
-$border-radius-s: 1.5px;
-$border-radius-xl: 50px;
-$animation-timing-fast: 0.3s;
-$animation-timing-base: 1s;
-$animation-duration-pulse: 1.5s;
-$hover-darken-amount: -10%;
-$border-color: #04d12233; // Semi-transparent white for borders
-
 @use "sass:color";
+@use "src/styles/main" as *;
 
 // ===============================================
 // LOADER STYLES & ANIMATIONS
@@ -50,19 +16,19 @@ $border-color: #04d12233; // Semi-transparent white for borders
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: $spacing-l;
+  margin-bottom: $space-5;
 
   svg {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: $max-width;
+    height: $max-height;
     filter: drop-shadow(0 0 1px rgb(0 0 0 / 50%));
   }
 }
 
 .complexMusicNote {
   /* Class applied to the SVG <g> element for animation */
-  transform-origin: 50% 50%;
+  transform-origin: $half-width $half-height;
   animation:
     pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
     hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
@@ -71,15 +37,15 @@ $border-color: #04d12233; // Semi-transparent white for borders
 @keyframes hop-and-slide {
   /* Combines translation (movement) and scaling to prevent transform conflicts */
   0% {
-    transform: translate(10px, 10px) scale(0.9);
+    transform: translate($space-3, $space-3) scale(0.9);
   }
 
   50% {
-    transform: translate(45px, -5px) scale(1.05);
+    transform: translate($space-9, -$space-1) scale(1.05);
   }
 
   100% {
-    transform: translate(80px, 10px) scale(1.1);
+    transform: translate($space-12, $space-3) scale(1.1);
   }
 }
 
@@ -90,7 +56,7 @@ $border-color: #04d12233; // Semi-transparent white for borders
   }
 
   100% {
-    filter: drop-shadow(0 0 $spacing-m rgb(234 232 233 / 80%));
+    filter: drop-shadow(0 0 $space-4 rgb(234 232 233 / 80%));
   }
 }
 
@@ -100,21 +66,16 @@ $border-color: #04d12233; // Semi-transparent white for borders
 
 .container {
   position: relative;
-  min-height: 100vh;
-  width: 100%;
+  min-height: $display;
+  width: $max-width;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: $background-color;
-  color: $text-color;
-  text-shadow:
-    -4px -1px 0 black,
-    4px -1px 0 black,
-    -4px 1px 0 black,
-    4px 1px 0 black;
+  background-color: $color-background-main;
+  color: $color-text-primary;
   text-align: center;
-  padding: $spacing-l;
+  padding: $space-5;
   transition: background-color $animation-timing-fast ease;
 }
 
@@ -123,9 +84,9 @@ $border-color: #04d12233; // Semi-transparent white for borders
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1000;
+  width: $max-width;
+  height: $max-height;
+  z-index: $z-header;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -138,37 +99,37 @@ $border-color: #04d12233; // Semi-transparent white for borders
 .background {
   /* Background image positioning */
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  top: $z-zerro;
+  left: $z-zerro;
+  width: $max-width;
+  height: $max-height;
+  z-index: $z-zerro;
   object-fit: cover;
   pointer-events: none;
 }
 
 .content {
   /* Main content container after loading */
-  max-width: 600px;
-  padding: $spacing-xxl;
+  max-width: $container-message;
+  padding: $space-8;
   border-radius: $border-radius-s;
-  background-color: $background-color;
+  background-color: $color-background-main;
   box-shadow: 0 4px 30px rgb(0 0 0 / 50%);
   animation: fade-in $animation-timing-base ease-out;
-  z-index: 1;
-  border: $spacing-s solid $border-color;
+  z-index: $z-one;
+  border: $space-2 solid $color-text-secondary;
 }
 
 .title {
   font-size: $font-size-xxxl;
-  color: $text-color;
-  margin-bottom: $spacing-m;
+  color: $color-text-primary;
+  margin-bottom: $space-4;
   letter-spacing: $letter-spacing-wide;
 }
 
 .message {
   font-size: $font-size-xxl;
-  margin-bottom: $spacing-xl;
+  margin-bottom: $space-8;
   line-height: $line-height-normal;
 }
 
@@ -176,33 +137,33 @@ $border-color: #04d12233; // Semi-transparent white for borders
   /* Container for buttons/links */
   display: flex;
   flex-direction: column;
-  gap: $spacing-m;
+  gap: $space-4;
 }
 
 .link {
   /* Common button/link base styles */
   display: inline-block;
-  padding: 12px 30px;
-  border-radius: $border-radius-xl;
-  border: $spacing-s solid $border-color;
+  padding: $space-3 $space-7;
+  border-radius: $space-9;
+  border: $space-2 solid $color-text-secondary;
   text-decoration: none;
   font-weight: bold;
   transition: all $animation-timing-fast ease;
-  color: $text-color;
+  color: $color-text-primary;
 
   &:hover {
     background-color: color.adjust(
-      $primary-color,
+      $color-text-secondary,
       $lightness: $hover-darken-amount
     );
-    box-shadow: 0 0 $spacing-m $text-color;
+    box-shadow: 0 0 $space-2 $color-text-secondary;
   }
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY($spacing-l);
+    transform: translateY($space-5);
   }
 
   to {
@@ -217,7 +178,7 @@ $border-color: #04d12233; // Semi-transparent white for borders
 
 @media (width <= 768px) {
   .container {
-    padding: $spacing-xl;
+    padding: $space-7;
   }
 }
 
@@ -230,19 +191,19 @@ $border-color: #04d12233; // Semi-transparent white for borders
 
   @keyframes hop-and-slide-sm {
     0% {
-      transform: translate(5px, 5px) scale(0.9);
+      transform: translate($space-1, $space-1) scale(0.9);
     }
 
     50% {
-      transform: translate(30px, -5px) scale(1.05);
+      transform: translate($space-7, -$space-1) scale(1.05);
     }
 
     100% {
-      transform: translate(55px, 5px) scale(1.1);
+      transform: translate($space-10, $space-1) scale(1.1);
     }
   }
 
   .link {
-    border-color: $text-color; // Ensure border is visible on small screens too
+    border-color: $color-text-primary; // Ensure border is visible on small screens too
   }
 }
