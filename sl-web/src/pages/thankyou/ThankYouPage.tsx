@@ -1,17 +1,16 @@
+// Src/pages/thankyou/ThankYouPage.tsx
+
 import React, {useEffect, useState} from "react";
 import BackgroundImage from "src/assets/images/sl_hero.avif";
+import {AppRoutes, LOADER_DURATION_MS} from "src/components/constant/constant";
+import {Link} from "src/components/link/link";
 import {MusicLoader} from "src/components/MusicLoader/MusicLoader";
 import styles from "src/pages/thankyou/ThankYouPage.module.scss";
 
-const LOADER_DURATION_MS = 5000;
-const HOME_URL = "/";
-const CONTACTS_URL = "/contacts";
-
-export function ThankYouPage() {
+export const ThankYouPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Setup a timer to stop the loading state after the defined duration
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, LOADER_DURATION_MS);
@@ -19,62 +18,48 @@ export function ThankYouPage() {
     return () => clearTimeout(timer);
   }, []);
 
-  const containerStyle = {"--bg-url": `url(${BackgroundImage})`} as React.CSSProperties;
-
-  if (isLoading) {
-    return (
-
-      <div
-        className={`${styles.container} ${styles.loaderScreen}`}
-        style={containerStyle}
-      >
-        <MusicLoader />
-
-        <h2>
-          Ihre Anfrage wird bearbeitet...
-        </h2>
-      </div>
-    );
-  }
-
   return (
+    <div className={styles.container}>
 
-    <div
-      className={styles.container}
-      style={containerStyle}
-    >
-      <div className={styles.content}>
-        <span
-          className={styles.icon}
-          role="img"
-          aria-label="Success"
-        >
-          🎵
-        </span>
+      <img
+        src={BackgroundImage}
+        alt="Background"
+        className={styles.background}
+      />
 
-        <h1 className={styles.title}>
-          Danke! Ihre Anfrage wurde erfolgreich gesendet.
-        </h1>
+      {isLoading
+        ? (
+      // FIX: Use the correct SASS class defined for the full-screen loader overlay
+          <div className={styles.loaderScreen}>
+            <MusicLoader />
+          </div>
+        ) :
+        (
+          <div className={styles.content}>
+            <h1 className={styles.title}>
+              Vielen Dank für deine Anfrage!
+            </h1>
+            <p className={styles.message}>
+              Wir werden uns in Kürze mit dir in Verbindung setzen.
+            </p>
 
-        <p className={styles.message}>
-          Wir schätzen Ihre Unterstützung! Bald erhalten Sie eine Bestätigungs-E-Mail.
-        </p>
+            <div className={styles.cta}>
+              <Link
+                to={AppRoutes.HOME}
+                className={styles.link}
+              >
+                Zurück zur Startseite
+              </Link>
 
-        <div className={styles.cta}>
-          <a
-            href={HOME_URL}
-            className={styles.homeButton}
-          >
-            Zurück zur Startseite
-          </a>
-          <a
-            href={CONTACTS_URL}
-            className={styles.link}
-          >
-            Kontakt
-          </a>
-        </div>
-      </div>
+              <Link
+                to={AppRoutes.CONTACTS}
+                className={styles.link}
+              >
+                Kontakt
+              </Link>
+            </div>
+          </div>
+        )}
     </div>
   );
-}
+};

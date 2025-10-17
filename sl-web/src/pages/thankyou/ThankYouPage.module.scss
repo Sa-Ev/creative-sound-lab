@@ -5,10 +5,10 @@
 // ===============================================
 
 // Color Variables
-$primary-color: #050505;
-$secondary-color: #0ff;
-$background-color: #0e0e0f;
-$text-color: #e5ebe8;
+$primary-color: #050505; // Dark color for buttons/backgrounds
+$secondary-color: #0ff; // Bright accent color
+$background-color: #0e0e0f; // Dark panel background
+$text-color: #e5ebe8; // Light text color
 
 // Spacing Tokens
 $spacing-xxl: 40px;
@@ -16,7 +16,8 @@ $spacing-xl: 30px;
 $spacing-l: 20px;
 $spacing-m: 15px;
 $spacing-s: 10px;
-$letter-spacing-wide: 1px;
+$letter-spacing-wide: 1.5px;
+$letter-spacing-tight: 1px;
 
 // Font Size Tokens
 $font-size-xxxl: 2.5rem;
@@ -36,18 +37,76 @@ $animation-timing-fast: 0.3s;
 $animation-timing-base: 1s;
 $animation-duration-pulse: 1.5s;
 $hover-darken-amount: -10%;
+$border-color: #04d12233; // Semi-transparent white for borders
 
 @use "sass:color";
 
+// ===============================================
+// LOADER STYLES & ANIMATIONS
+// ===============================================
+
+.loader {
+  /* Loader component wrapper. Used by MusicLoader.tsx */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: $spacing-l;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 50%));
+  }
+}
+
+.complexMusicNote {
+  /* Class applied to the SVG <g> element for animation */
+  transform-origin: 50% 50%;
+  animation:
+    pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
+    hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
+}
+
+@keyframes hop-and-slide {
+  /* Combines translation (movement) and scaling to prevent transform conflicts */
+  0% {
+    transform: translate(10px, 10px) scale(0.9);
+  }
+
+  50% {
+    transform: translate(45px, -5px) scale(1.05);
+  }
+
+  100% {
+    transform: translate(80px, 10px) scale(1.1);
+  }
+}
+
+@keyframes pulse-shadow {
+  /* Controls only the drop-shadow (filter) for a pulsing glow effect */
+  0% {
+    filter: drop-shadow(0 0 5px rgb(239 231 234 / 50%));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 $spacing-m rgb(234 232 233 / 80%));
+  }
+}
+
+// ===============================================
+// CORE PAGE STYLES & LAYOUT
+// ===============================================
+
 .container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background-image: var(--bg-url);
-  background-size: cover;
-  background-position: center;
+  background-color: $background-color;
   color: $text-color;
   text-shadow:
     -4px -1px 0 black,
@@ -60,82 +119,76 @@ $hover-darken-amount: -10%;
 }
 
 .loaderScreen {
-  background-image: var(--bg-url);
-  background-size: cover;
-  background-position: center;
-  min-height: 100vh;
+  /* Full-screen overlay while loading */
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  // FIX: Changed background-color to semi-transparent to allow the background image to show
+  background-color: rgb(5 5 5 / 40%);
+  transition: opacity $animation-timing-fast ease-in-out;
+}
+
+.background {
+  /* Background image positioning */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .content {
+  /* Main content container after loading */
   max-width: 600px;
   padding: $spacing-xxl;
   border-radius: $border-radius-s;
   background-color: $background-color;
-  background-size: cover;
   box-shadow: 0 4px 30px rgb(0 0 0 / 50%);
-  border: 1px solid rgb(255 255 255 / 10%);
   animation: fade-in $animation-timing-base ease-out;
-}
-
-.icon {
-  font-size: $font-size-icon-xl;
-  margin-bottom: $spacing-l;
-  display: block;
-  animation: pulse $animation-duration-pulse infinite alternate;
+  z-index: 1;
+  border: $spacing-s solid $border-color;
 }
 
 .title {
   font-size: $font-size-xxxl;
   color: $text-color;
   margin-bottom: $spacing-m;
-  letter-spacing: 1.5px;
+  letter-spacing: $letter-spacing-wide;
 }
 
 .message {
-  font-size: $font-size-xl;
+  font-size: $font-size-xxl;
   margin-bottom: $spacing-xl;
   line-height: $line-height-normal;
 }
 
 .cta {
+  /* Container for buttons/links */
   display: flex;
   flex-direction: column;
   gap: $spacing-m;
 }
 
-.homeButton,
 .link {
+  /* Common button/link base styles */
   display: inline-block;
   padding: 12px 30px;
   border-radius: $border-radius-xl;
+  border: $spacing-s solid $border-color;
   text-decoration: none;
   font-weight: bold;
   transition: all $animation-timing-fast ease;
-}
-
-.homeButton {
   color: $text-color;
-  border: 2px solid $primary-color;
-
-  &:hover {
-    background-color: color.adjust(
-      $primary-color,
-      $lightness: $hover-darken-amount
-    );
-    box-shadow: 0 0 $spacing-m $text-color;
-  }
-}
-
-.link {
-  color: $text-color;
-  text-shadow: 5px black;
-  border: 2px solid transparent;
 
   &:hover {
     background-color: color.adjust(
@@ -158,70 +211,38 @@ $hover-darken-amount: -10%;
   }
 }
 
-@keyframes pulse {
-  0% {
-    transform: scale(0.9);
-    filter: drop-shadow(0 0 5px rgb(239 231 234 / 50%));
-  }
-
-  100% {
-    transform: scale(1.1);
-    filter: drop-shadow(0 0 $spacing-m rgb(234 232 233 / 80%));
-  }
-}
+// ===============================================
+// MEDIA QUERIES
+// ===============================================
 
 @media (width <= 768px) {
   .container {
     padding: $spacing-xl;
   }
-
-  .content {
-    max-width: 90%;
-    padding: $spacing-xl;
-  }
-
-  .title {
-    font-size: $font-size-xxxl;
-  }
-
-  .icon {
-    font-size: $font-size-icon-md;
-    margin-bottom: $spacing-m;
-  }
-
-  .message {
-    font-size: $font-size-l;
-    margin-bottom: $spacing-xl; // Replaced magic number 25px with token
-  }
 }
 
 @media (width <= 576px) {
-  .container {
-    text-shadow: none;
+  .complexMusicNote {
+    animation:
+      pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
+      hop-and-slide-sm $animation-duration-pulse ease-in-out infinite alternate;
   }
 
-  .content {
-    padding: $spacing-l;
+  @keyframes hop-and-slide-sm {
+    0% {
+      transform: translate(5px, 5px) scale(0.9);
+    }
+
+    50% {
+      transform: translate(30px, -5px) scale(1.05);
+    }
+
+    100% {
+      transform: translate(55px, 5px) scale(1.1);
+    }
   }
 
-  .title {
-    font-size: $font-size-xxl;
-    letter-spacing: $letter-spacing-wide;
-  }
-
-  .icon {
-    font-size: $font-size-icon-sm;
-    margin-bottom: $spacing-s;
-  }
-
-  .cta {
-    flex-direction: column;
-    gap: $spacing-s;
-  }
-
-  .homeButton,
   .link {
-    padding: 10px 20px;
-    font-size: $font-size-m;
+    border-color: $text-color; // Ensure border is visible on small screens too
   }
 }
