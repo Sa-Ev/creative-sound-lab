@@ -1,5 +1,6 @@
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
+import "src/i18n";
 import {App} from "src/App";
 import "src/styles/main.scss";
 
