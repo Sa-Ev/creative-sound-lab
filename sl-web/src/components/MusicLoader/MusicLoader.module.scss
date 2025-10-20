@@ -56,7 +56,7 @@
 @keyframes pulse-shadow {
   // Controls only the drop-shadow (filter)
   0% {
-    filter: drop-shadow(0 0 5px rgb(239 231 234 / 50%));
+    filter: drop-shadow(0 0 $space-1 rgb(239 231 234 / 50%));
   }
 
   100% {
