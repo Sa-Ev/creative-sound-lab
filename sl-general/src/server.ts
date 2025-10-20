@@ -2,18 +2,21 @@ import {corsMiddleware} from 'src/config/corsOptions';
 import {env} from 'src/config/env';
 import {HTTP_STATUS} from 'src/constants/httpStatus';
 import {artistRouter} from 'src/routes/artistRouter';
+import {authRouter} from 'src/routes/authRouter';
 import express, {Express, NextFunction, Request, Response} from 'express';
 
 const app: Express = express();
+
 const port = env.SERVER_PORT;
 
 app.use(corsMiddleware);
 app.use(express.json());
 
 app.get('/', (_req: Request, res: Response) => {
-  res.status(HTTP_STATUS.OK).send('Server is running!');
+  res.status(HTTP_STATUS.OK).send('🎧 Creative Sound Lab Server is running!');
 });
 
+app.use('/api/auth', authRouter);
 app.use('/artists', artistRouter);
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
