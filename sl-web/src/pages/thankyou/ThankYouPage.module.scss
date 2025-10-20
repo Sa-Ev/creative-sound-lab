@@ -1,64 +1,16 @@
 // ThankYouPage.module.scss
 
 // ===============================================
-// DESIGN TOKENS
+// 1. MODULE IMPORTS (MUST BE FIRST)
 // ===============================================
-
 @use "sass:color";
-@use "src/styles/main" as *;
+@use "src/styles/main" as *; // Assuming this imports all your tokens
 
 // ===============================================
-// LOADER STYLES & ANIMATIONS
+// 2. STYLES & ANIMATIONS
 // ===============================================
 
-.loader {
-  /* Loader component wrapper. Used by MusicLoader.tsx */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: $space-5;
-
-  svg {
-    display: block;
-    width: $max-width;
-    height: $max-height;
-    filter: drop-shadow(0 0 1px rgb(0 0 0 / 50%));
-  }
-}
-
-.complexMusicNote {
-  /* Class applied to the SVG <g> element for animation */
-  transform-origin: $half-width $half-height;
-  animation:
-    pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
-    hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
-}
-
-@keyframes hop-and-slide {
-  /* Combines translation (movement) and scaling to prevent transform conflicts */
-  0% {
-    transform: translate($space-3, $space-3) scale(0.9);
-  }
-
-  50% {
-    transform: translate($space-9, -$space-1) scale(1.05);
-  }
-
-  100% {
-    transform: translate($space-12, $space-3) scale(1.1);
-  }
-}
-
-@keyframes pulse-shadow {
-  /* Controls only the drop-shadow (filter) for a pulsing glow effect */
-  0% {
-    filter: drop-shadow(0 0 5px rgb(239 231 234 / 50%));
-  }
-
-  100% {
-    filter: drop-shadow(0 0 $space-4 rgb(234 232 233 / 80%));
-  }
-}
+// ❌ REMOVED: All .loader, .complexMusicNote, @keyframes for music animation.
 
 // ===============================================
 // CORE PAGE STYLES & LAYOUT
@@ -76,24 +28,23 @@
   color: $color-text-primary;
   text-align: center;
   padding: $space-5;
-  transition: background-color $animation-timing-fast ease;
+  transition: background-color $transition-slow;
 }
 
 .loaderScreen {
-  /* Full-screen overlay while loading */
+  /* REMOVED: This class is no longer strictly needed but kept as an empty overlay 
+       just in case there is some other minimal loading needed. 
+       If unused, it should be deleted.
+    */
   position: fixed;
   top: 0;
   left: 0;
   width: $max-width;
   height: $max-height;
   z-index: $z-header;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  // FIX: Changed background-color to semi-transparent to allow the background image to show
+  display: none; /* Hide by default if no longer needed for any animation */
   background-color: rgb(5 5 5 / 40%);
-  transition: opacity $animation-timing-fast ease-in-out;
+  transition: opacity $transition-slow;
 }
 
 .background {
@@ -109,15 +60,15 @@
 }
 
 .content {
-  /* Main content container after loading */
+  /* Main content container (Success Message Box) */
   max-width: $container-message;
   padding: $space-8;
-  border-radius: $border-radius-s;
-  background-color: $color-background-main;
+  border-radius: $border-radius;
+  background-color: rgb(14 14 15 / 80%);
   box-shadow: 0 4px 30px rgb(0 0 0 / 50%);
-  animation: fade-in $animation-timing-base ease-out;
+  animation: fade-in $transition-slow;
   z-index: $z-one;
-  border: $space-2 solid $color-text-secondary;
+  border: $border-width solid $color-text-primary;
 }
 
 .title {
@@ -141,22 +92,20 @@
 }
 
 .link {
-  /* Common button/link base styles */
+  /* Common button/link base styles (Outlined style) */
   display: inline-block;
   padding: $space-3 $space-7;
-  border-radius: $space-9;
-  border: $space-2 solid $color-text-secondary;
+  border-radius: $border-radius;
+  border: $border-width solid $color-text-primary;
   text-decoration: none;
   font-weight: bold;
-  transition: all $animation-timing-fast ease;
+  transition: all $transition-slow;
   color: $color-text-primary;
 
   &:hover {
-    background-color: color.adjust(
-      $color-text-secondary,
-      $lightness: $hover-darken-amount
-    );
-    box-shadow: 0 0 $space-2 $color-text-secondary;
+    background-color: transparent;
+    box-shadow: 0 0 $space-3 $color-brand-accent; // Используйте $space-3 для более заметного свечения
+    border-color: color.adjust($color-brand-accent, $lightness: 10%);
   }
 }
 
@@ -183,27 +132,7 @@
 }
 
 @media (width <= 576px) {
-  .complexMusicNote {
-    animation:
-      pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
-      hop-and-slide-sm $animation-duration-pulse ease-in-out infinite alternate;
-  }
-
-  @keyframes hop-and-slide-sm {
-    0% {
-      transform: translate($space-1, $space-1) scale(0.9);
-    }
-
-    50% {
-      transform: translate($space-7, -$space-1) scale(1.05);
-    }
-
-    100% {
-      transform: translate($space-10, $space-1) scale(1.1);
-    }
-  }
-
   .link {
-    border-color: $color-text-primary; // Ensure border is visible on small screens too
+    border-color: $color-text-primary;
   }
 }
