@@ -32,10 +32,6 @@
 }
 
 .loaderScreen {
-  /* REMOVED: This class is no longer strictly needed but kept as an empty overlay 
-       just in case there is some other minimal loading needed. 
-       If unused, it should be deleted.
-    */
   position: fixed;
   top: 0;
   left: 0;
@@ -57,82 +53,4 @@
   z-index: $z-zerro;
   object-fit: cover;
   pointer-events: none;
-}
-
-.content {
-  /* Main content container (Success Message Box) */
-  max-width: $container-message;
-  padding: $space-8;
-  border-radius: $border-radius;
-  background-color: rgb(14 14 15 / 80%);
-  box-shadow: 0 4px 30px rgb(0 0 0 / 50%);
-  animation: fade-in $transition-slow;
-  z-index: $z-one;
-  border: $border-width solid $color-text-primary;
-}
-
-.title {
-  font-size: $font-size-first-title;
-  color: $color-text-primary;
-  margin-bottom: $space-4;
-  letter-spacing: $letter-spacing-wide;
-}
-
-.message {
-  font-size: $font-size-second-title;
-  margin-bottom: $space-8;
-  line-height: $line-height-normal;
-}
-
-.cta {
-  /* Container for buttons/links */
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-}
-
-.link {
-  /* Common button/link base styles (Outlined style) */
-  display: inline-block;
-  padding: $space-3 $space-7;
-  border-radius: $border-radius;
-  border: $border-width solid $color-text-primary;
-  text-decoration: none;
-  font-weight: bold;
-  transition: all $transition-slow;
-  color: $color-text-primary;
-
-  &:hover {
-    background-color: transparent;
-    box-shadow: 0 0 $space-3 $color-brand-accent; // Используйте $space-3 для более заметного свечения
-    border-color: color.adjust($color-brand-accent, $lightness: 10%);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY($space-5);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-// ===============================================
-// MEDIA QUERIES
-// ===============================================
-
-@media (width <= 768px) {
-  .container {
-    padding: $space-7;
-  }
-}
-
-@media (width <= 576px) {
-  .link {
-    border-color: $color-text-primary;
-  }
 }

@@ -1,0 +1,70 @@
+// src/components/MessageHero/MessageHero.module.scss
+
+// 1. MODULE IMPORTS
+@use "sass:color";
+@use "src/styles/main" as *;
+
+// 2. CORE CONTAINER STYLES
+.content {
+  max-width: $container-message;
+  padding: $space-8;
+  border-radius: $border-radius;
+  background-color: rgb(14 14 15 / 80%);
+  box-shadow: 0 4px 30px rgb(0 0 0 / 50%);
+  animation: fade-in $transition-slow;
+  z-index: $z-one;
+  border: $border-width solid $color-text-primary;
+  text-align: center;
+}
+
+.title {
+  font-size: $font-size-first-title;
+  color: $color-text-primary;
+  margin-bottom: $space-4;
+  letter-spacing: $letter-spacing-wide;
+}
+
+.message {
+  font-size: $font-size-second-title;
+  margin-bottom: $space-8;
+  line-height: $line-height-normal;
+}
+
+// 3. CALL TO ACTION (CTA) STYLES
+.cta {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-bottom: $space-8;
+}
+
+.button {
+  display: inline-block;
+  padding: $space-3 $space-7;
+  border-radius: $border-radius;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all $transition-slow;
+  background-color: transparent;
+  border: $border-width solid $color-text-primary;
+  color: $color-text-primary;
+
+  &:hover {
+    background-color: transparent;
+    box-shadow: 0 0 $space-3 $color-brand-accent;
+    border-color: color.adjust($color-brand-accent, $lightness: 10%);
+  }
+}
+
+// 5. ANIMATIONS (Only need the fade-in for the component itself)
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY($space-5);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
