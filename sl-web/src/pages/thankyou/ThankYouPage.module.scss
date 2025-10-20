@@ -121,14 +121,14 @@
 }
 
 .title {
-  font-size: $font-size-xxxl;
+  font-size: $font-size-first-title;
   color: $color-text-primary;
   margin-bottom: $space-4;
   letter-spacing: $letter-spacing-wide;
 }
 
 .message {
-  font-size: $font-size-xxl;
+  font-size: $font-size-second-title;
   margin-bottom: $space-8;
   line-height: $line-height-normal;
 }
