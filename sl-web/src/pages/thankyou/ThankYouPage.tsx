@@ -2,21 +2,22 @@
 
 import React, {useEffect, useState} from "react";
 import BackgroundImage from "src/assets/images/sl_hero.avif";
-import {AppRoutes, CtaButtonProps} from "src/components/constant/constant";
+import {AppRoutes} from "src/components/constant/constant";
 import {MessageHero} from "src/components/MessageHero/MessageHero";
 import styles from "src/pages/thankyou/ThankYouPage.module.scss";
 
 // Define the structure for the button data
-interface MessageData {
-    title: string;
-    message: string;
-    ctaButtons: CtaButtonProps[]; // Используем импортированный тип
-}
 
 // Define the data structure for the page content
+interface CtaButtonProps {
+    to: (typeof AppRoutes)[keyof typeof AppRoutes];
+    text: string;
+    isPrimary?: boolean;
+}
+
 interface MessageData {
     title: string;
-    message: string;
+    message?: string;
     ctaButtons: CtaButtonProps[];
 }
 
@@ -81,7 +82,7 @@ export const ThankYouPage: React.FC = () => {
       {isContentReady && (
         <MessageHero
           title={thankYouData.title}
-          message={thankYouData.message}
+          message={thankYouData.message ?? ""}
           ctaButtons={thankYouData.ctaButtons}
         />
       )}

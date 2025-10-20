@@ -1,14 +1,14 @@
 // Src/components/MessageHero/MessageHero.tsx
 
 import React from "react";
-import {CtaButtonProps} from "src/components/constant/constant";
+import {AppRoute} from "src/components/constant/constant";
 import {Link} from "src/components/link/link";
 import styles from "src/components/MessageHero/MessageHero.module.scss";
 
-interface MessageHeroProps {
-    title: string;
-    message: string;
-    ctaButtons: CtaButtonProps[]; // Используем импортированный тип
+interface CtaButtonProps {
+    to: AppRoute;
+    text: string;
+    isPrimary?: boolean;
 }
 
 interface MessageHeroProps {
