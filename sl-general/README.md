@@ -49,9 +49,13 @@ The server will start on the port specified in your `.env` file, or on port **30
 ## 🧰 Available Scripts
 
 | `pnpm dev`            | Starts the server in development mode with hot reloading |
+
 | `pnpm build`          | Compiles TypeScript code to JavaScript                   |
+
 | `pnpm start`          | Starts the server in production mode                     |
+
 | `pnpm prisma:migrate` | Runs database migrations                                 |
+
 | `pnpm prisma:generate`| Generates the Prisma client                              |
 
 ---
@@ -83,126 +87,11 @@ pnpm install
 ```
 ---
 
-## 🧪 API Testing
 
-### 1. Register admin
-```bash
-curl -X POST http://localhost:8000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "admin@soundlab.com",
-    "fullName": "Admin User",
-    "username": "admin",
-    "password": "SecurePass123"
-  }'
+
 ```
 
-**Expected result:**
-- Status: `201 Created`
-- Returns: `id`, `email`, `fullName`, `username`, `token`
 
----
-
-### 2. Login
-```bash
-curl -X POST http://localhost:8000/api/auth/app-data \
-  -H "Content-Type: application/json" \
-  -d '{
-    "login": "admin",
-    "password": "SecurePass123"
-  }'
-```
-
-**Expected result:**
-- Status: `200 OK`
-- Returns: admin data + JWT token
-
----
-
-### 3. Password reset
-```bash
-curl -X POST http://localhost:8000/api/auth/reset-password \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "admin@soundlab.com"
-  }'
-```
-
-**DEV mode response:**
-```json
-{
-  "message": "A temporary password has been sent to your email.",
-  "debug": {
-    "tempPassword": "abc123def456",
-    "expiresAt": "2025-01-20T12:00:00.000Z"
-  }
-}
-```
-
----
-
-### 4. Login with temporary password
-```bash
-curl -X POST http://localhost:8000/api/auth/app-data \
-  -H "Content-Type: application/json" \
-  -d '{
-    "login": "admin",
-    "password": "abc123def456"
-  }'
-```
-
-**Expected result:**
-```json
-{
-  "id": 1,
-  "email": "admin@soundlab.com",
-  "requirePasswordChange": true,
-  "token": "eyJ..."
-}
-```
-
----
-
-### 5. Change password
-```bash
-curl -X PUT http://localhost:8000/api/auth/change-password \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_TOKEN" \
-  -d '{
-    "currentPassword": "SecurePass123",
-    "newPassword": "NewSecurePass456",
-    "confirmPassword": "NewSecurePass456"
-  }'
-```
-
----
-
-## 🔐 Password Recovery Flow
-
-- Temporary password generated upon request
-- Email sent first, DB updated only if successful
-- One-time use, expires in 1 hour
-- DEV mode shows temporary password in JSON response
-
----
-
-## 🛡️ Artist Route Protection
-
-### Public routes
-```bash
-curl http://localhost:8000/artists
-curl http://localhost:8000/artists/1
-```
-
-### Protected routes (require token)
-```bash
-curl -X POST http://localhost:8000/artists \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_TOKEN" \
-  -d '{"name": "Artist Name"}'
-```
-
----
 
 ## 📊 API Endpoints
 
