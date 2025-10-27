@@ -1,20 +1,23 @@
+import {env} from 'src/config/env';
 import nodemailer from 'nodemailer';
+
+const SMTP_SSL_PORT = 465;
 
 const createTransport = () => {
 // eslint-disable-next-line no-console
   console.log('Creating email transport with settings:', {
-    host: process.env.EMAIL_HOST,
-    port: process.env.EMAIL_PORT,
-    secure: process.env.EMAIL_PORT === '465',
+    host: env.EMAIL_HOST,
+    port: env.EMAIL_PORT,
+    secure: env.EMAIL_PORT === SMTP_SSL_PORT,
   });
 
   return nodemailer.createTransport({
-    host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-    port: parseInt(process.env.EMAIL_PORT || '587'),
-    secure: process.env.EMAIL_PORT === '465',
+    host: env.EMAIL_HOST,
+    port: env.EMAIL_PORT,
+    secure: env.EMAIL_PORT === SMTP_SSL_PORT,
     auth: {
-      user: process.env.EMAIL_ADMIN,
-      pass: process.env.EMAIL_ADMIN_PASS,
+      user: env.EMAIL_ADMIN,
+      pass: env.EMAIL_ADMIN_PASS,
     },
     tls: {rejectUnauthorized: false},
     debug: true,

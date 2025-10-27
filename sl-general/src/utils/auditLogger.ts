@@ -29,7 +29,7 @@ export enum AuditEvent {
 }
 
 /**
- * Уровни важности логов
+ * Log importance levels
  */
 export enum LogLevel {
   INFO = 'INFO',
@@ -50,7 +50,7 @@ interface AuditLogData {
 }
 
 /**
- * Форматирует лог для вывода
+ * Formats the log for output
  */
 const formatLog = (data: AuditLogData): string => {
   const timestamp = new Date().toISOString();
@@ -127,7 +127,7 @@ export const auditLog = (
 
   const formattedLog = formatLog(logData);
 
-  // Вывод в консоль с цветами (для dev)
+  // Console output with colors (for dev)
   switch (level) {
     case LogLevel.INFO:
       // eslint-disable-next-line no-console

@@ -6,7 +6,6 @@ import {authRouter} from 'src/routes/authRouter';
 import express, {Express, NextFunction, Request, Response} from 'express';
 
 const app: Express = express();
-
 const port = env.SERVER_PORT;
 
 app.use(corsMiddleware);

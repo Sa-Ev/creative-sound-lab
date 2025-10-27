@@ -9,7 +9,6 @@ This is a Node.js Express server for the **Creative Sound Lab** application.
 1. [Getting Started](#getting-started)
 2. [Available Scripts](#available-scripts)
 3. [Admin Authentication System (EN)](#admin-authentication-system-en)
-4. [Система аутентификации администратора (RU)](#система-аутентификации-администратора-ru)
 
 ---
 
@@ -31,6 +30,8 @@ This is a Node.js Express server for the **Creative Sound Lab** application.
    pnpm prisma:migrate
    ```
 
+  This will create the necessary tables in your database. The `prisma:migrate` script runs `prisma migrate dev`. This command should be used during development to create and apply migrations.
+
 4. **Generate the Prisma client:**
    ```bash
    pnpm prisma:generate
@@ -47,13 +48,11 @@ The server will start on the port specified in your `.env` file, or on port **30
 
 ## 🧰 Available Scripts
 
-| Command | Description |
-|----------|-------------|
-| `pnpm dev` | Starts the server in development mode with hot reloading |
-| `pnpm build` | Compiles TypeScript code to JavaScript |
-| `pnpm start` | Starts the server in production mode |
-| `pnpm prisma:migrate` | Runs database migrations |
-| `pnpm prisma:generate` | Generates the Prisma client |
+| `pnpm dev`            | Starts the server in development mode with hot reloading |
+| `pnpm build`          | Compiles TypeScript code to JavaScript                   |
+| `pnpm start`          | Starts the server in production mode                     |
+| `pnpm prisma:migrate` | Runs database migrations                                 |
+| `pnpm prisma:generate`| Generates the Prisma client                              |
 
 ---
 
@@ -82,45 +81,6 @@ A complete admin authentication system for **Creative Sound Lab**.
 cd sl-general
 pnpm install
 ```
-
-### 2. Set up environment variables
-Create a `.env` file:
-```env
-# Server
-SERVER_PORT=8000
-ENV_TYPE=dev
-WEBAPP_DOMAIN=localhost
-
-# Database
-DATABASE_URL="postgresql://root:secret@localhost:5432/soundlab_db"
-POSTGRES_USER=root
-POSTGRES_PASSWORD=secret
-POSTGRES_DB=soundlab_db
-
-# JWT
-JWT_SECRET=your_secure_jwt_secret_here
-JWT_EXPIRE=30d
-
-# Email (for password recovery)
-EMAIL_HOST=mail.gmx.net
-EMAIL_PORT=587
-EMAIL_ADMIN=your-email@example.com
-EMAIL_ADMIN_PASS=your-email-password
-```
-
-### 3. Apply database migrations
-```bash
-pnpm prisma migrate dev
-```
-
-### 4. Start the server
-```bash
-cd ..  # go back to project root
-pnpm start
-```
-
-The server will run at `http://localhost:8000`
-
 ---
 
 ## 🧪 API Testing
@@ -248,57 +208,25 @@ curl -X POST http://localhost:8000/artists \
 
 ### Auth (`/api/auth`)
 
-| Method | Endpoint | Auth | Description |
-|--------|-----------|------|-------------|
-| GET | `/admin-exists` | ❌ | Check if admin exists |
-| POST | `/register` | ❌ | Register admin |
-| POST | `/app-data` | ❌ | Login |
-| POST | `/reset-password` | ❌ | Request password reset |
-| PUT | `/change-password` | ✅ | Change password |
-| DELETE | `/delete-admin` | ✅ | Delete admin |
-| GET | `/test-email` | ❌ | Test email configuration |
+| Method |    Endpoint       | Auth |       Description        |
+|--------|-------------------|------|--------------------------|
+| GET    | `/admin-exists`   | ❌  | Check if admin exists    |
+| POST   | `/register`       | ❌  | Register admin           |
+| POST   | `/app-data`       | ❌  | Login                    |
+| POST   | `/reset-password` | ❌  | Request password reset   |
+| PUT    | `/change-password`| ✅  | Change password          |
+| DELETE | `/delete-admin`   | ✅  | Delete admin             |
+| GET    | `/test-email`     | ❌  | Test email configuration |
 
 ### Artists (`/artists`)
 
-| Method | Endpoint | Auth | Description |
-|--------|-----------|------|-------------|
-| GET | `/` | ❌ | Get all artists |
-| GET | `/:id` | ❌ | Get artist by ID |
-| POST | `/` | ✅ | Create artist |
-| PUT | `/:id` | ✅ | Update artist |
-| DELETE | `/:id` | ✅ | Delete artist |
-
----
-
-## 🗂️ Database Schema
-
-### Admin
-```prisma
-model Admin {
-  id                 Int       @id @default(autoincrement())
-  email              String    @unique
-  password           String
-  fullName           String?
-  username           String    @unique
-  tempPassword       String?
-  tempPasswordExpiry DateTime?
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
-}
-```
-
-### Artist
-```prisma
-model Artist {
-  id          Int          @id @default(autoincrement())
-  name        String
-  photoUrl    String
-  description String
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  links       ArtistLink[]
-}
-```
+| Method | Endpoint  | Auth |    Description    |
+|--------|-----------|------|-------------------|
+| GET    | `/`       | ❌   | Get all artists  |
+| GET    | `/:id`    | ❌   | Get artist by ID |
+| POST   | `/`       | ✅   | Create artist    |
+| PUT    | `/:id`    | ✅   | Update artist    |
+| DELETE | `/:id`    | ✅   | Delete artist    |
 
 ---
 
@@ -326,62 +254,4 @@ All actions logged with timestamp, IP, user agent, and event type.
 - Authorization middleware
 - Input validation
 - Audit logging
-
----
-
-# Система аутентификации администратора (RU)
-
-Полная система аутентификации администратора для Creative Sound Lab.
-
-## 🔐 Функционал
-
-### Реализованные возможности:
-- ✅ Регистрация админа (только один в системе)
-- ✅ Авторизация (по email или username)
-- ✅ Восстановление пароля (надёжный метод с временными паролями)
-- ✅ Смена пароля
-- ✅ Удаление админа
-- ✅ JWT токены с истечением (30 дней)
-- ✅ Защита роутов (middleware)
-- ✅ Audit logging всех действий
-- ✅ Email уведомления
-
----
-
-## 🚀 Быстрый старт
-
-### 1. Установка зависимостей
-```bash
-cd sl-general
-pnpm install
-```
-
-### 2. Настройка переменных окружения
-Создайте файл `.env`:
-```env
-# Server
-SERVER_PORT=8000
-ENV_TYPE=dev
-WEBAPP_DOMAIN=localhost
-
-# Database
-DATABASE_URL="postgresql://root:secret@localhost:5432/soundlab_db"
-POSTGRES_USER=root
-POSTGRES_PASSWORD=secret
-POSTGRES_DB=soundlab_db
-
-# JWT
-JWT_SECRET=your_secure_jwt_secret_here
-JWT_EXPIRE=30d
-
-# Email (для восстановления пароля)
-EMAIL_HOST=mail.gmx.net
-EMAIL_PORT=587
-EMAIL_ADMIN=your-email@example.com
-EMAIL_ADMIN_PASS=your-email-password
-```
-
----
-
-(Остальной русский текст аналогичен английской версии, полный блок можно добавить при необходимости.)
 
