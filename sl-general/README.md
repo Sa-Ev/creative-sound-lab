@@ -7,8 +7,7 @@ This is a Node.js Express server for the **Creative Sound Lab** application.
 ## 📖 Table of Contents
 
 1. [Getting Started](#getting-started)
-2. [Available Scripts](#available-scripts)
-3. [Admin Authentication System (EN)](#admin-authentication-system-en)
+2. [Admin Authentication System (EN)](#admin-authentication-system-en)
 
 ---
 
@@ -46,19 +45,12 @@ The server will start on the port specified in your `.env` file, or on port **30
 
 ---
 
-## 🧰 Available Scripts
-
-| `pnpm dev`            | Starts the server in development mode with hot reloading |
-
-| `pnpm build`          | Compiles TypeScript code to JavaScript                   |
-
-| `pnpm start`          | Starts the server in production mode                     |
-
-| `pnpm prisma:migrate` | Runs database migrations                                 |
-
-| `pnpm prisma:generate`| Generates the Prisma client                              |
-
----
+Scripts
+pnpm dev: Starts the server in development mode with hot reloading.
+pnpm build: Compiles the TypeScript code to JavaScript.
+pnpm start: Starts the server in production mode.
+pnpm prisma:migrate: Runs database migrations.
+pnpm prisma:generate: Generates the Prisma client.
 
 # 🧩 Admin Authentication System (EN)
 
@@ -77,21 +69,6 @@ A complete admin authentication system for **Creative Sound Lab**.
 - ✅ Email notifications
 
 ---
-
-## 🚀 Quick Start
-
-### 1. Install dependencies
-```bash
-cd sl-general
-pnpm install
-```
----
-
-
-
-```
-
-
 
 ## 📊 API Endpoints
 

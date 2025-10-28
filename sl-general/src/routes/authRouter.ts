@@ -1,4 +1,3 @@
-import {protect} from 'src/middleware/authMiddleware';
 import {
   changePassword,
   checkAdminExists,
@@ -7,7 +6,8 @@ import {
   registerAdmin,
   requestPasswordReset,
   testEmailConfig,
-} from 'src/utils_auth';
+} from 'src/controllers/authController';
+import {protect} from 'src/middleware/authMiddleware';
 import {Router} from 'express';
 
 const router = Router();
