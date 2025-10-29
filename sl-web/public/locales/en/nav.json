@@ -1,9 +1,7 @@
- {
-    "home": "Home",
-    "services": "Services",
-    "projects": "Projects",
-    "about": "About Us",
-    "contact": "Contact"
+{
+  "home": "Home",
+  "services": "Services",
+  "projects": "Projects",
+  "about": "About Us",
+  "contact": "Contact"
 }
-
-
