@@ -13,7 +13,7 @@
 .container {
   @include container;
 
-  height: 100px;
+  height: 150px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -24,12 +24,12 @@
   @include flex-center;
 
   align-items: center;
-}
 
-.logo img {
-  height: 60px;
-  width: $header-width-desktop;
-  display: block;
+  img {
+    height: 60px;
+    width: $header-width-desktop;
+    display: block;
+  }
 }
 
 .nav {
@@ -45,48 +45,36 @@
   letter-spacing: 0.2px;
   font-size: clamp(15px, 1.25vw, 18px);
   position: relative;
-  transition:
-    color $transition-base,
-    transform $transition-fast;
+  transition: color $transition-base;
   white-space: nowrap;
-}
 
-.link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 0%;
-  height: 2px;
-  background-color: $color-brand-accent;
-  transition: width $transition-base;
-}
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -16px;
+    width: 0%;
+    height: 2px;
+    background-color: $color-brand-accent;
+    transition: width $transition-base;
+  }
 
-.link:hover {
-  transform: translateY(-2px);
-  color: $color-brand-accent;
-}
+  &:hover {
+    color: $color-brand-accent;
 
-.link:hover::after {
-  width: 100%;
+    &::after {
+      width: 100%;
+    }
+  }
 }
 
 .linkActive {
   font-weight: 600;
   color: $color-brand-accent;
-}
 
-.linkActive::after {
-  width: 100%;
-}
-
-.languageSwitchCustom {
-  display: flex;
-  align-items: center;
-  height: 27px;
-  font-size: 18px;
-  color: $color-text-primary;
-  gap: 10px;
+  &::after {
+    width: 100%;
+  }
 }
 
 .langOption {
@@ -94,19 +82,55 @@
   height: 27px;
   text-align: center;
   cursor: pointer;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-brand-accent;
+  }
 }
 
-.langOption:hover {
-  transition: width $transition-base;
+.activeLang {
+  font-weight: 600;
   color: $color-brand-accent;
+}
+
+.languageSwitchCustom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.languageSwitchMobile {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-10 $space-9;
+  margin-top: auto;
+
+  .langOption {
+    font-size: 16px;
+    color: $color-text-primary;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-brand-accent;
+    }
+  }
+
+  .activeLang {
+    color: $color-brand-accent;
+    font-weight: 600;
+  }
 }
 
 .divider {
   display: inline-block;
-  width: 2px;
-  height: 35px;
+  width: 1px;
+  height: $space-9;
   background: $color-text-primary;
-  margin: 0 8px;
+  margin: 0 $space-2;
   vertical-align: middle;
 }
 
@@ -122,41 +146,43 @@
   flex-direction: column;
   gap: 6px;
   cursor: pointer;
-}
 
-.burger span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: $color-text-primary;
-  transition:
-    transform $transition-fast,
-    opacity $transition-fast;
-}
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $color-text-primary;
+    transition:
+      transform $transition-fast,
+      opacity $transition-fast;
+  }
 
-.burgerOpen span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
+  &.burgerOpen {
+    span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
 
-.burgerOpen span:nth-child(2) {
-  opacity: 0;
-}
+    span:nth-child(2) {
+      opacity: 0;
+    }
 
-.burgerOpen span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
+    span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
 }
 
 .drawer {
   display: none;
-}
 
-.drawerOpen {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: $z-overlay;
-  background: $color-overlay-dark;
-  backdrop-filter: blur(1px);
+  &.drawerOpen {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: $z-overlay;
+    background: $color-overlay-dark;
+    backdrop-filter: blur(1px);
+  }
 }
 
 .drawerPanel {
@@ -171,58 +197,62 @@
   box-shadow: $shadow-lg;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-}
 
-.drawerPanelOpen {
-  transform: translateX(0);
+  &.drawerPanelOpen {
+    transform: translateX(0);
+  }
 }
 
 .drawerNav {
   display: grid;
   gap: 32px;
-  padding: 87px 48px 56px 32px;
+  padding: 87px 48px 0 32px;
   background: transparent;
-  border-top: none;
-}
 
-.drawerNav .link {
-  font-size: 18px;
-  padding: 10px 2px;
+  .link {
+    font-size: 18px;
+    padding: 10px 2px;
+  }
 }
 
 .drawerClose {
   position: absolute;
-  top: 30px;
+  top: 55px;
   right: 60px;
   width: 40px;
-  height: 36px;
+  height: 38px;
   background: transparent;
   border: none;
   cursor: pointer;
-}
 
-.drawerClose::before,
-.drawerClose::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 20px;
-  height: 2px;
-  background: $color-text-primary;
-  transform-origin: center;
-}
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 20px;
+    height: 2px;
+    background: $color-text-primary;
+    transform-origin: center;
+  }
 
-.drawerClose::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
+  &::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
 
-.drawerClose::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
+  &::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
 }
 
 @include respond(lg) {
+  .languageSwitchCustom {
+    display: none;
+  }
+
   .logo img {
     height: 46px;
     width: $header-width-tablet;
@@ -232,16 +262,8 @@
     display: none;
   }
 
-  .languageSwitchCustom {
-    display: none;
-  }
-
   .burger {
     display: inline-flex;
-  }
-
-  .languageSwitchMobile {
-    padding-top: 56px;
   }
 
   .container {
@@ -252,7 +274,7 @@
 @include respond(sm) {
   .container {
     padding: 0 $container-pad-desktop;
-    height: 64px;
+    height: 120px;
   }
 
   .logo img {
@@ -268,5 +290,10 @@
 @include respond(xs) {
   .drawerPanel {
     width: 100%;
+  }
+
+  .container {
+    padding: 0 $container-pad-desktop;
+    height: 120px;
   }
 }

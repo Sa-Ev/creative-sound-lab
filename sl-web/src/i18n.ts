@@ -10,11 +10,13 @@ void i18n
   .init({
     fallbackLng: "de",
     supportedLngs: ["de", "en"],
+    ns: ["common", "nav"],
+    defaultNS: "common",
     detection: {
       order: ["localStorage", "navigator"],
       caches: ["localStorage"],
     },
-    backend: {loadPath: "/locales/{{lng}}/translation.json"},
+    backend: {loadPath: "/locales/{{lng}}/{{ns}}.json"},
     interpolation: {escapeValue: false},
   });
 
