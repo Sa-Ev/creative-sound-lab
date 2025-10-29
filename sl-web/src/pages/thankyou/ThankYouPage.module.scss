@@ -1,20 +1,7 @@
 // ThankYouPage.module.scss
 
-// ===============================================
-// 1. MODULE IMPORTS (MUST BE FIRST)
-// ===============================================
 @use "sass:color";
-@use "src/styles/main" as *; // Assuming this imports all your tokens
-
-// ===============================================
-// 2. STYLES & ANIMATIONS
-// ===============================================
-
-// ❌ REMOVED: All .loader, .complexMusicNote, @keyframes for music animation.
-
-// ===============================================
-// CORE PAGE STYLES & LAYOUT
-// ===============================================
+@use "src/styles/main" as *;
 
 .container {
   position: relative;
