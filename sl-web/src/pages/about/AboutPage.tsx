@@ -43,16 +43,16 @@ export function AboutPage() {
           />
         </div>
         <div className={styles.titleText}>
-          <h1>
+          <h1 className= {styles.titleTexth1}>
             {pageTitle}
           </h1>
         </div>
       </div>
-      <div className={styles.underTitle}>
-        <p>
+      <div className={styles.UnderTitle}>
+        <p className={styles.UnderTitlep1}>
           {pageUnderTitle}
         </p>
-        <p>
+        <p className={styles.UnderTitlep2}>
           {pageTitle}
         </p>
       </div>
@@ -61,22 +61,23 @@ export function AboutPage() {
           <img
             src={section1Image}
             alt="Section1_img"
-            className={styles.section1Image}
+            className={styles.Section1Image}
           />
         </div>
         <div className={styles.Section1Content}>
           <img
+            className={styles.Section1BackgroundImage}
             src="src/assets/images/AboutUs_BackgroundText.avif"
             alt="BackgroundText"
           />
           <div className={styles.Section1TitleText}>
-            <h1>
+            <h1 className={styles.Section1TitleTexth1}>
               {Section1Headding1}
             </h1>
-            <h2>
+            <h2 className={styles.Section1TitleTexth2}>
               {Section1Headding2}
             </h2>
-            <h3>
+            <h3 className={styles.Section1TitleTexth3}>
               <Trans
                 i18nKey="AboutPage.section1.underheadding"
                 components={{bold: <strong />}}
@@ -111,14 +112,15 @@ export function AboutPage() {
       <div className={styles.Section2}>
         <div className={styles.Section2Content}>
           <img
+            className={styles.Section2BackgroundImage}
             src="src/assets/images/AboutUs_BackgroundText.avif"
             alt="BackgroundText"
           />
-          <h1>
+          <h1 className={styles.Section2TitleTexth1}>
             {Section2Headding}
           </h1>
           <div className={styles.section2Text}>
-            <p>
+            <p className={styles.section2P}>
               {Section2_text}
             </p>
           </div>
@@ -127,37 +129,41 @@ export function AboutPage() {
           <img
             src="src/assets/images/AboutUs_3.avif"
             alt="Section2_img"
-            className={styles.section2Image}
+            className={styles.Section2Image}
           />
         </div>
       </div>
-      <div className={styles.underTitle}>
-        <p>
+      <div className={styles.UnderTitle}>
+        <p className={styles.UnderTitlep1}>
           {paragraphGallery}
         </p>
-        <p>
+        <p className={styles.UnderTitlep2}>
           {titleGallery}
         </p>
       </div>
       <div className={styles.galleryContainer}>
         <div className={styles.grid1Item}>
           <img
+            className={styles.grid1Image}
             src="src/assets/images/AboutUs_Galerie_1.avif"
             alt="Gallery_img1"
           />
         </div>
         <div className={styles.grid2Item}>
           <img
+            className={styles.grid2Image1}
             src="src/assets/images/AboutUs_Galerie_2.avif"
             alt="Gallery_img2"
           />
           <img
+            className={styles.grid2Image2}
             src="src/assets/images/AboutUs_Galerie_3.avif"
             alt="Gallery_img3"
           />
         </div>
         <div className={styles.grid3Item}>
           <img
+            className={styles.grid3Image}
             src="src/assets/images/AboutUs_Galerie_4.avif"
             alt="Gallery_img4"
           />
