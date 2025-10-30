@@ -9,6 +9,7 @@ import {BookArtistPage} from "src/pages/bookArtist/BookArtistPage";
 import {ContactsPage} from "src/pages/contacts/ContactsPage";
 import {HomePage} from "src/pages/homepage/Homepage";
 import {LegalNoticePage} from "src/pages/legal/LegalNoticePage";
+import {NotFoundPage} from "src/pages/notfound/NotFoundPage";
 import {PrivacyPolicyPage} from "src/pages/privacy/PrivacyPolicyPage";
 import {ProjectsPage} from "src/pages/projects/ProjectsPage";
 import {ReviewsPage} from "src/pages/reviews/ReviewsPage";
@@ -104,6 +105,10 @@ export function App() {
           <Route
             path={PATHS.admin}
             element={<AdminPage />}
+          />
+          <Route
+            path={PATHS.notFound}
+            element={<NotFoundPage />}
           />
         </Routes>
       </Suspense>
