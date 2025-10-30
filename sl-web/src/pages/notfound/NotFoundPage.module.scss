@@ -1,0 +1,100 @@
+@use "src/styles/variables" as *;
+
+.wrapper {
+  background-image: url("/src/assets/images/notfound.avif");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @media (pointer: coarse) {
+    background-attachment: scroll;
+  }
+}
+
+.overlay {
+  width: 100%;
+  height: 100%;
+  padding: $space-8 $container-pad-mobile;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-overlay-dark;
+  box-sizing: border-box;
+}
+
+.content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  padding: $space-5;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: $font-size-hero;
+  color: transparent;
+  -webkit-text-stroke: $stroke-width solid $color-text-primary;
+  margin-bottom: $space-4;
+
+  @media (width <= $breakpoint-tablet) {
+    font-size: $font-size-giant;
+  }
+}
+
+.subtitle {
+  font-size: $font-size-xxl;
+  color: $color-text-primary;
+  margin-bottom: $space-3;
+
+  @media (width <= $breakpoint-tablet) {
+    font-size: $font-size-xl;
+  }
+}
+
+.text {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  margin-bottom: $space-6;
+  max-width: 80%;
+
+  @media (width <= $breakpoint-mobile) {
+    font-size: $font-size-md;
+  }
+}
+
+.backButton {
+  background-color: $color-background-main;
+  border: $border-width solid transparent;
+  color: $color-text-primary;
+  padding: $space-3 $space-7;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  cursor: pointer;
+  transition: all $transition-slow;
+  font-family: Inter, sans-serif;
+
+  &:hover {
+    border-color: $color-brand-accent;
+    background-color: $color-background-surface;
+  }
+
+  &:focus-visible {
+    outline: $outline-width solid $color-brand-accent;
+    outline-offset: $outline-offset;
+  }
+
+  @media (width <= $breakpoint-mobile) {
+    padding: $space-2 $space-6;
+    font-size: $font-size-sm;
+  }
+}
