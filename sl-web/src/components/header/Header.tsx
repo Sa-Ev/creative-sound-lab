@@ -1,4 +1,5 @@
 import React, {useCallback, useEffect, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {NavLink, useLocation} from "react-router-dom";
 import logo from "src/assets/logos/SL_logo.png";
 import {buildPath} from "src/routes/routes";
@@ -6,22 +7,16 @@ import styles from "src/components/header/Header.module.scss";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const linkClass = ({isActive}: { isActive: boolean }) =>
-    `${styles.link} ${isActive ? styles.linkActive : ""}`;
+  const {t, i18n} = useTranslation("nav");
+  const location = useLocation();
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
   useEffect(() => {
-    const body = document.body;
-    if (isMenuOpen) {
-      body.style.overflow = "hidden";
-    } else {
-      body.style.overflow = "";
-    }
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
     return () => {
-      body.style.overflow = "";
+      document.body.style.overflow = "";
     };
   }, [isMenuOpen]);
 
@@ -35,16 +30,17 @@ export function Header() {
       document.addEventListener("keydown", handleKeyDown);
     }
 
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen, closeMenu]);
 
-  const location = useLocation();
+  useEffect(() => closeMenu(), [location.pathname]);
 
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location.pathname]);
+  const handleLanguageChange = (lang: string) => {
+    i18n.changeLanguage(lang);
+  };
+
+  const linkClass = ({isActive}: { isActive: boolean }) =>
+    `${styles.link} ${isActive ? styles.linkActive : ""}`;
 
   return (
     <header className={styles.header}>
@@ -62,46 +58,52 @@ export function Header() {
 
         <nav
           className={styles.nav}
-          aria-label="Hauptnavigation"
+          aria-label="Main Navigation"
         >
           <NavLink
             to={buildPath("home")}
             className={linkClass}
           >
-            Startseite
+            {t("home")}
           </NavLink>
           <NavLink
             to={buildPath("services")}
             className={linkClass}
           >
-            Leistungen
+            {t("services")}
           </NavLink>
           <NavLink
             to={buildPath("projects")}
             className={linkClass}
           >
-            Künstler
+            {t("projects")}
           </NavLink>
           <NavLink
             to={buildPath("about")}
             className={linkClass}
           >
-            Über uns
+            {t("about")}
           </NavLink>
           <NavLink
             to={buildPath("contacts")}
             className={linkClass}
           >
-            Kontakt
+            {t("contact")}
           </NavLink>
         </nav>
 
         <div className={styles.languageSwitchCustom}>
-          <span className={`${styles.langOption} ${styles.link}`}>
+          <span
+            className={`${styles.langOption} ${i18n.language === "de" ? styles.activeLang : ""}`}
+            onClick={() => handleLanguageChange("de")}
+          >
             DE
           </span>
           <span className={styles.divider} />
-          <span className={`${styles.langOption} ${styles.link}`}>
+          <span
+            className={`${styles.langOption} ${i18n.language === "en" ? styles.activeLang : ""}`}
+            onClick={() => handleLanguageChange("en")}
+          >
             EN
           </span>
         </div>
@@ -109,10 +111,10 @@ export function Header() {
         <button
           type="button"
           className={`${styles.burger} ${isMenuOpen ? styles.burgerOpen : ""}`}
-          aria-label={isMenuOpen ? "Menü schließen" : "Menü öffnen"}
+          aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
-          onClick={() => setIsMenuOpen(prev => !prev)}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
         >
           <span />
           <span />
@@ -129,14 +131,15 @@ export function Header() {
       >
         <aside
           className={`${styles.drawerPanel} ${isMenuOpen ? styles.drawerPanelOpen : ""}`}
-          onClick={(event) => event.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
         >
           <button
             type="button"
             className={styles.drawerClose}
-            aria-label="Menü schließen"
+            aria-label={t("closeMenu")}
             onClick={closeMenu}
           />
+
           <nav
             className={styles.drawerNav}
             aria-label="Mobile Navigation"
@@ -145,43 +148,49 @@ export function Header() {
               to={buildPath("home")}
               className={linkClass}
             >
-              Startseite
+              {t("home")}
             </NavLink>
             <NavLink
               to={buildPath("services")}
               className={linkClass}
             >
-              Leistungen
+              {t("services")}
             </NavLink>
             <NavLink
               to={buildPath("projects")}
               className={linkClass}
             >
-              Künstler
+              {t("projects")}
             </NavLink>
             <NavLink
               to={buildPath("about")}
               className={linkClass}
             >
-              Über uns
+              {t("about")}
             </NavLink>
             <NavLink
               to={buildPath("contacts")}
               className={linkClass}
             >
-              Kontakt
+              {t("contact")}
             </NavLink>
-
-            <div className={styles.languageSwitchMobile}>
-              <span className={`${styles.langOption} ${styles.link}`}>
-                DE
-              </span>
-              <span className={styles.divider} />
-              <span className={`${styles.langOption} ${styles.link}`}>
-                EN
-              </span>
-            </div>
           </nav>
+
+          <div className={styles.languageSwitchMobile}>
+            <span
+              className={`${styles.langOption} ${i18n.language === "de" ? styles.activeLang : ""}`}
+              onClick={() => handleLanguageChange("de")}
+            >
+              DE
+            </span>
+            <span className={styles.divider} />
+            <span
+              className={`${styles.langOption} ${i18n.language === "en" ? styles.activeLang : ""}`}
+              onClick={() => handleLanguageChange("en")}
+            >
+              EN
+            </span>
+          </div>
         </aside>
       </div>
     </header>

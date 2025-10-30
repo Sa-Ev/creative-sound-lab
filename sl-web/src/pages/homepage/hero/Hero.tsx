@@ -1,22 +1,23 @@
 import React from "react";
-import heroImg from "src/assets/images/sl_hero.avif";
+import {useTranslation} from "react-i18next";
+import heroImg from "src/assets/images/SG-hero.avif";
 import styles from "src/pages/homepage/hero/Hero.module.scss";
 
 export function Hero() {
+  const {t} = useTranslation("home");
+
   return (
-    <section
-      className={styles.hero}
-      style={{backgroundImage: `url(${heroImg})`}}
-    >
-      <div className={styles.overlay}>
-        <h1 className={styles.title}>
-          TLSG
-          {" "}
-          <span>
-            – hier werden deine musikalischen Träume Wirklichkeit.
-          </span>
-        </h1>
-      </div>
-    </section>
+    <>
+      <section className={styles.hero}>
+        <img
+          className={styles.image}
+          src={heroImg}
+          alt="Recording Studio"
+        />
+      </section>
+      <h1 className={styles.title}>
+        {t("hero.title")}
+      </h1>
+    </>
   );
 }
