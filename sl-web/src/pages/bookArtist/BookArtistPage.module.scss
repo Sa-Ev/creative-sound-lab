@@ -1,3 +1,214 @@
-.container {
-  min-height: 1px;
+@use "src/styles/main" as *;
+
+.section {
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero {
+  width: 100%;
+  height: 770px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      183.07deg,
+      rgb($color-background-main, 20%) 76.02%,
+      rgb($color-background-main, 70%) 88.9%,
+      rgb($color-background-main, 95%) 98.69%
+    );
+    z-index: 1;
+  }
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 0;
+}
+
+.text {
+  margin-top: 80px;
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-style: semi bold;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.title {
+  margin-bottom: 32px;
+  font-weight: 500;
+  font-style: medium;
+  font-size: 40px;
+  line-height: 60px;
+  letter-spacing: 2%;
+
+  @media (width <= 768px) {
+    font-size: 24px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 20px 40px;
+  justify-items: center;
+
+  @media (width <= 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (width <= 576px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 427px;
+  height: 325px;
+  border-radius: 16px;
+  position: relative;
+  cursor: pointer;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb($color-background-main, 10%);
+  transition: transform $transition-slow;
+}
+
+.imageWrapper {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgb($color-background-main, 0%) 60%,
+      rgb($color-background-main, 47.4%) 80%,
+      rgb($color-background-main, 90%) 100%
+    );
+    border-radius: 16px;
+    z-index: 1;
+  }
+}
+
+.photo {
+  width: 427px;
+  height: 325px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 16px;
+  display: block;
+  position: relative;
+  z-index: 0;
+}
+
+.name {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: $color-text-primary;
+  font-weight: 600;
+  font-style: semibold;
+  font-size: 24px;
+  line-height: 36px;
+  text-align: center;
+  z-index: 2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb($color-background-main, 75%);
+  color: white;
+
+  @include flex-center;
+
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 0.6s ease,
+    transform 1s ease;
+  padding: 16px;
+  text-align: center;
+  z-index: 3;
+
+  .hoverText {
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-style: regular;
+    font-size: 18px;
+    line-height: 27px;
+    text-align: center;
+    padding: 0 25px;
+  }
+
+  .button {
+    margin-top: $space-6;
+    min-width: 168px;
+    height: 40px;
+    padding: 5px 10px;
+    border-radius: $radius-md;
+    border: 1px solid rgb(213 213 215 / 100%);
+    font-family: Inter, sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 27px;
+    text-align: center;
+    color: $color-text-primary;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+    transition: transform $transition-slow;
+
+    &:hover {
+      transform: scale(1.05);
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          rgba($color-text-primary, 0.05) 0%,
+          rgba($color-text-primary, 0.15) 50%,
+          rgba($color-text-primary, 0.05) 100%
+        );
+        background-size: 200% 100%;
+        animation: wave 1.5s linear infinite;
+        z-index: -1;
+      }
+    }
+  }
+
+  @keyframes wave {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+.card:hover .overlay {
+  opacity: 1;
+  transform: translateY(0);
 }
