@@ -38,7 +38,7 @@ export function BookArtistPage() {
   if (loading) {
     return (
       <p>
-        Lade Künstler...
+        Lade Künstler....
       </p>
     );
   }
