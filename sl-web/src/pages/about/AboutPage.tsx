@@ -1,24 +1,24 @@
 import React from "react";
-import {Trans, useTranslation} from "react-i18next";
+import {useTranslation} from "react-i18next";
 import titleImage from "src/assets/images/AboutUs_1.avif";
 import section1Image from "src/assets/images/AboutUs_2.avif";
 import styles from "src/pages/about/AboutPage.module.scss";
 
 export function AboutPage() {
-  const {t} = useTranslation();
+  const {t} = useTranslation("about");
 
-  const pageTitle = t("AboutPage.title");
-  const pageUnderTitle = t("AboutPage.undertitle");
+  const pageTitle = t("title");
+  const pageUnderTitle = t("undertitle");
 
-  const Section1Headding1 = t("AboutPage.section1.headding1");
-  const Section1Headding2 = t("AboutPage.section1.headding2");
+  const Section1Headding1 = t("section1.headding1");
+  const Section1Headding2 = t("section1.headding2");
 
-  const Section2Headding = t("AboutPage.section2.headding");
-  const Section2_part1 = t("AboutPage.section2.paragraph_part1");
-  const Section2_part2 = t("AboutPage.section2.paragraph_part2");
-  const Section2_part3 = t("AboutPage.section2.paragraph_part3");
-  const Section2_part4 = t("AboutPage.section2.paragraph_part4");
-  const Section2_part5 = t("AboutPage.section2.paragraph_part5");
+  const Section2Headding = t("section2.headding");
+  const Section2_part1 = t("section2.paragraph_part1");
+  const Section2_part2 = t("section2.paragraph_part2");
+  const Section2_part3 = t("section2.paragraph_part3");
+  const Section2_part4 = t("section2.paragraph_part4");
+  const Section2_part5 = t("section2.paragraph_part5");
   const Section2_text =
   Section2_part1 +
   "\n" +
@@ -29,8 +29,8 @@ export function AboutPage() {
   Section2_part4 +
   "\n" +
   Section2_part5;
-  const titleGallery = t("AboutPage.section3.headding");
-  const paragraphGallery = t("AboutPage.section3.paragraph");
+  const titleGallery = t("section3.headding");
+  const paragraphGallery = t("section3.paragraph");
 
   return (
     <div className={styles.aboutPageContainer}>
@@ -78,32 +78,38 @@ export function AboutPage() {
               {Section1Headding2}
             </h2>
             <h3 className={styles.Section1TitleTexth3}>
-              <Trans
-                i18nKey="AboutPage.section1.underheadding"
-                components={{bold: <strong />}}
-              />
+              <strong>
+                {" "}
+                {t("section1.underheadding_bold")}
+              </strong>
+              {t("section1.underheadding_part1")}
+              <strong>
+                {" "}
+                {t("section1.underheadding_bold")}
+              </strong>
+              {t("section1.underheadding_part2")}
+              <strong>
+                {" "}
+                {t("section1.underheadding_bold")}
+              </strong>
+              {t("section1.underheadding_part3")}
             </h3>
           </div>
           <div className={styles.section1Text}>
             <p>
-              {" "}
-              <Trans
-                i18nKey="AboutPage.section1.paragraph_part1"
-                components={{bold: <strong />}}
-              />
-              <Trans
-                i18nKey="AboutPage.section1.paragraph_part2"
-                components={{bold: <strong />}}
-              />
-              <Trans
-                i18nKey="AboutPage.section1.paragraph_part3"
-                components={{bold: <strong />}}
-              />
-              <Trans
-                i18nKey="AboutPage.section1.paragraph_part4"
-                components={{bold: <strong />}}
-              />
-              {" "}
+              {t("section1.paragraph_part1")}
+              <strong>
+                {t("section1.paragraph_part2")}
+              </strong>
+              {t("section1.paragraph_part3")}
+              <strong>
+                {t("section1.paragraph_part4")}
+              </strong>
+              {t("section1.paragraph_part5")}
+              <strong>
+                {t("section1.paragraph_part6")}
+              </strong>
+              {t("section1.paragraph_part7")}
             </p>
           </div>
         </div>

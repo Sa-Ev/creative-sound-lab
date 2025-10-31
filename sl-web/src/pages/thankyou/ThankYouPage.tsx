@@ -23,20 +23,20 @@ export const ThankYouPage: React.FC = () => {
 
   const [isContentReady, setIsContentReady] = useState(false);
 
-  const {t} = useTranslation();
+  const {t} = useTranslation("thankyou");
 
   const thankYouData: MessageData = {
-    title: t("thankyoupage.title"),
-    message: t("thankyoupage.message"),
+    title: t("title"),
+    message: t("message"),
     ctaButtons: [
       {
         to: AppRoutes.HOME,
-        text: t("thankyoupage.buttonHome"),
+        text: t("buttonHome"),
         isPrimary: true,
       },
       {
         to: AppRoutes.CONTACTS,
-        text: t("thankyoupage.buttonContact"),
+        text: t("buttonContact"),
         isPrimary: false,
       },
     ],

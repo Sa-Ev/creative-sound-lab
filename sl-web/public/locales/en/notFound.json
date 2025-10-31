@@ -1,40 +1,5 @@
 {
-  "notFound": {
-    "title": "Bit lost",
-    "subtitle": "The page could not be found.",
-    "button": "Back to Home"
-  },
-
-  "thankyoupage": {
-    "title": "Thank you for your inquiry!",
-    "message": "We will get in touch with you shortly.",
-    "buttonHome": "Back to Home",
-    "buttonContact": "Contact"
-  },
-
-  "AboutPage": {
-    "title": "About Us",
-    "undertitle": "who we are",
-    "section1": {
-      "headding1": "The Founder of TLSG",
-      "headding2": "Sergiy Grachov",
-      "underheadding": "<bold>•</bold>Music Producer   <bold>•</bold>Composer   <bold>•</bold>Arranger",
-      "paragraph_part1": "He has worked with international stars, produced TV shows",
-      "paragraph_part2": "like <bold>'The Masked Singer Ukraine'</bold> and was a member of <bold>the</bold>",
-      "paragraph_part3": "<bold>Eurovision jury in 2017.</bold>",
-      "paragraph_part4": "His works have been streamed andviewed <bold>over 1 billion times.</bold>"
-    },
-    "section2": {
-      "headding": "Our Mission",
-      "paragraph_part1": "TLSG is a team of experienced creatives that combines music,",
-      "paragraph_part2": "media, and digital solutions. We develop tailor-made projects -",
-      "paragraph_part3": "from the first song idea to the finished music video, from the",
-      "paragraph_part4": "photo session to the complete event."
-    },
-
-    "section3": {
-      "headding": "Gallery",
-      "paragraph": "How we work"
-    }
-  }
+  "title": "Bit lost",
+  "subtitle": "The page could not be found.",
+  "button": "Back to Home"
 }
