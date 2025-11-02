@@ -95,7 +95,7 @@ export function AboutPage() {
               {t("section1.underheadding_part3")}
             </h3>
           </div>
-          <div className={styles.section1Text}>
+          <div className={styles.Section1Text}>
             <p>
               {t("section1.paragraph_part1")}
               <strong>
@@ -125,8 +125,8 @@ export function AboutPage() {
           <h1 className={styles.Section2TitleTexth1}>
             {Section2Headding}
           </h1>
-          <div className={styles.section2Text}>
-            <p className={styles.section2P}>
+          <div className={styles.Section2Text}>
+            <p className={styles.Section2P}>
               {Section2_text}
             </p>
           </div>
