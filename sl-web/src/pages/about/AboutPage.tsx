@@ -83,12 +83,12 @@ export function AboutPage() {
                 {t("section1.underheadding_bold")}
               </strong>
               {t("section1.underheadding_part1")}
-              <strong>
+              <strong className={styles.divider}>
                 {" "}
                 {t("section1.underheadding_bold")}
               </strong>
               {t("section1.underheadding_part2")}
-              <strong>
+              <strong className={styles.divider}>
                 {" "}
                 {t("section1.underheadding_bold")}
               </strong>
