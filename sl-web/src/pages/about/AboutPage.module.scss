@@ -9,13 +9,13 @@
 
 .titleImageContainer {
   width: 100%;
-  height: 600px;
+  height: 100%;
   overflow: hidden;
 }
 
 .titleImage {
   width: 100%;
-  height: 600px;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
 }
@@ -38,7 +38,7 @@
 }
 
 .UnderTitle {
-  margin: 80px auto $space-7;
+  margin: $space-12 auto $space-7;
   text-align: center;
   width: 237px;
   font-weight: $font-weight-medium;
@@ -75,7 +75,7 @@
 }
 
 .Section1Image {
-  border-radius: $radius-lg 0 0 $radius-lg;
+  border-radius: $border-radius-l 0 0 $border-radius-l;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -272,6 +272,10 @@
 }
 
 @include respond(md) {
+  .titleSection {
+    height: 295px;
+  }
+
   .titleTexth1 {
     font-size: $font-size-xl;
   }
@@ -364,5 +368,88 @@
 
   .grid3Item {
     height: 150px;
+  }
+}
+
+@include respond(sm) {
+  .titleSection {
+    height: 280px;
+  }
+
+  .titleSectionimage {
+    height: 100%;
+  }
+
+  .titleTexth1 {
+    font-size: $font-size-l;
+  }
+
+  .UnderTitle {
+    width: 100%;
+    margin: $space-8 auto $space-5;
+
+    .UnderTitlep1 {
+      font-size: $font-size-ss;
+      margin-bottom: $space-2;
+    }
+
+    .UnderTitlep2 {
+      font-size: $font-size-sm;
+    }
+  }
+
+  .Section1,
+  .Section2 {
+    flex-direction: column;
+    height: auto;
+    margin-right: 11%;
+    margin-left: 11%;
+  }
+
+  .Section1ImageContainer .Section1Image {
+    height: 285px;
+    width: 450px;
+    object-position: center center;
+    border-radius: $border-radius-l $border-radius-l 0 0;
+  }
+
+  .Section2ImageContainer .Section2Image {
+    height: 285px;
+    width: 450px;
+    object-position: center center;
+    border-radius: $border-radius-l $border-radius-l 0 0;
+  }
+
+  .Section1Content {
+    margin: $space-7;
+    padding-top: 0;
+  }
+
+  .Section2Content {
+    order: 2;
+    margin: $space-7;
+    padding-top: 0;
+    line-height: 21px;
+  }
+
+  .galleryContainer {
+    margin-right: $space-4;
+    margin-left: $space-4;
+    grid-template-rows: repeat(4, 150px);
+    grid-template-columns: 1fr;
+    gap: $space-5;
+  }
+
+  .grid1Item .grid1Image {
+    height: 300px;
+    width: 536px;
+    grid-row: auto;
+    grid-column: auto;
+    gap: 20px;
+  }
+
+  .grid2Item .grid2Image1 .grid2Image2 {
+    height: 200px;
+    width: 260px;
   }
 }
