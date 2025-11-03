@@ -16,7 +16,6 @@ export function NotFoundPage() {
   return (
     <div className={styles.wrapper}>
       <div className={styles.overlay} />
-
       <div className={styles.content}>
         <div className={styles.code}>
           404

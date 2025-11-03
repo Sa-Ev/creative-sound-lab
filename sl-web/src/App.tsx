@@ -107,7 +107,7 @@ export function App() {
             element={<AdminPage />}
           />
           <Route
-            path={PATHS.notFound}
+            path="*"
             element={<NotFoundPage />}
           />
         </Routes>
