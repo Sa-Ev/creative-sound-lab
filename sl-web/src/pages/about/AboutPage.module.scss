@@ -408,14 +408,14 @@
 
   .Section1ImageContainer .Section1Image {
     height: 285px;
-    width: 450px;
+    width: 100%;
     object-position: center center;
     border-radius: $border-radius-l $border-radius-l 0 0;
   }
 
   .Section2ImageContainer .Section2Image {
     height: 285px;
-    width: 450px;
+    width: 100%;
     object-position: center center;
     border-radius: $border-radius-l $border-radius-l 0 0;
   }
@@ -423,6 +423,8 @@
   .Section1Content {
     margin: $space-7;
     padding-top: 0;
+    flex-basis: 100%;
+    line-height: 21px;
   }
 
   .Section2Content {
@@ -430,6 +432,7 @@
     margin: $space-7;
     padding-top: 0;
     line-height: 21px;
+    flex-basis: 100%;
   }
 
   .galleryContainer {
@@ -442,7 +445,7 @@
 
   .grid1Item .grid1Image {
     height: 300px;
-    width: 536px;
+    width: 100%;
     grid-row: auto;
     grid-column: auto;
     gap: 20px;
@@ -450,6 +453,6 @@
 
   .grid2Item .grid2Image1 .grid2Image2 {
     height: 200px;
-    width: 260px;
+    width: 100%;
   }
 }
