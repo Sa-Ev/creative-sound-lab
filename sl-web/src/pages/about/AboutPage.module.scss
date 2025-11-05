@@ -26,7 +26,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 407px; /* 💡 Оставлено 407px, но будет исправлено в SM */
+  width: 407px;
   height: 90px;
   transform: translate(-50%, -50%);
   text-align: center;
@@ -71,6 +71,10 @@
     font-size: $font-size-xl;
   }
 
+  .titleText {
+    top: 60%;
+  }
+
   .UnderTitle {
     margin: $space-10 auto $space-7;
 
@@ -100,9 +104,8 @@
     font-size: $font-size-l;
   }
 
-  /* 💡 ИСПРАВЛЕНИЕ, ЧТОБЫ УБРАТЬ ПРОБЛЕМУ С ФИКСИРОВАННОЙ ШИРИНОЙ */
   .titleText {
-    width: 90%;
+    width: 100%;
     max-width: 407px;
   }
 
