@@ -1,6 +1,8 @@
 @use "src/styles/mixins" as mixin;
 @use "src/styles/main" as *;
 
+/* ------------------ Title Section ------------------ */
+
 .titleSection {
   position: relative;
   width: 100%;
@@ -24,7 +26,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 407px;
+  width: 407px; /* 💡 Оставлено 407px, но будет исправлено в SM */
   height: 90px;
   transform: translate(-50%, -50%);
   text-align: center;
@@ -36,6 +38,8 @@
   font-size: $font-size-xxl;
   font-weight: $font-weight-bold;
 }
+
+/* ------------------ Under Title ------------------ */
 
 .UnderTitle {
   margin: $space-12 auto $space-7;
@@ -56,220 +60,7 @@
   font-size: $font-size-xl;
 }
 
-.Section1 {
-  height: 437px;
-  display: flex;
-  align-items: flex-start;
-  margin-right: 12%;
-  margin-left: 12%;
-  margin-bottom: $space-8;
-  border-radius: $border-radius-l;
-  box-shadow: $shadow-sm;
-}
-
-.Section1ImageContainer {
-  flex-basis: 64%;
-  flex-shrink: 1;
-  height: 100%;
-  overflow: hidden;
-}
-
-.Section1Image {
-  border-radius: $border-radius-l 0 0 $border-radius-l;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% left center;
-}
-
-.Section1Content {
-  font-family: Inter, sans-serif;
-  flex: 1 1 57%;
-  min-width: 0;
-  overflow-wrap: break-word;
-  margin: $space-6;
-  padding-top: 105px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-
-  .Section1BackgroundImage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    opacity: 0.05;
-  }
-}
-
-.Section1TitleText {
-  .Section1TitleTexth1 {
-    font-style: normal;
-    font-size: $font-size-ss;
-    margin-bottom: $space-4;
-    font-weight: $font-weight-medium;
-  }
-
-  .Section1TitleTexth2 {
-    font-size: $font-size-md;
-    font-weight: $font-weight-medium;
-    margin-bottom: $space-2;
-  }
-
-  .Section1TitleTexth3 {
-    font-size: $font-size-ssx;
-    font-weight: $font-weight-regular;
-    letter-spacing: $letter-spacing-md;
-    margin-bottom: $space-4;
-
-    .divider {
-      margin-left: $space-4;
-      font-weight: $font-weight-bold;
-    }
-  }
-}
-
-.Section1Text {
-  font-family: Inter, sans-serif;
-  font-size: $font-size-sl;
-  font-style: normal;
-  font-weight: $font-weight-regular;
-  line-height: $line-height-base;
-}
-
-.Section2 {
-  height: 437px;
-  display: flex;
-  align-items: flex-start;
-  margin-right: 12%;
-  margin-left: 12%;
-  margin-bottom: $space-11;
-  border-radius: $border-radius-l;
-  box-shadow: $shadow-sm;
-}
-
-.Section2ImageContainer {
-  flex-basis: 57%;
-  flex-shrink: 1;
-  height: 100%;
-  overflow: hidden;
-
-  .Section2Image {
-    border-radius: 0 $border-radius-l $border-radius-l 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
-  }
-}
-
-.Section2Content {
-  font-family: Inter, sans-serif;
-  flex: 1 1 50%;
-  min-width: 0;
-  overflow-wrap: break-word;
-  margin: $space-6;
-  padding-top: 120px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-
-  .Section2BackgroundImage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    opacity: 0.05;
-  }
-}
-
-.Section2TitleTexth1 {
-  font-size: $font-size-md;
-  font-weight: $font-weight-medium;
-  margin-bottom: $space-4;
-}
-
-.Section2TitleText {
-  .Section2P {
-    font-style: normal;
-    font-weight: $font-weight-regular;
-    font-size: $font-size-sl;
-    word-spacing: 150%;
-    letter-spacing: $letter-spacing-md;
-    margin-bottom: $space-4;
-  }
-}
-
-.Section2Text {
-  display: flex;
-  font-size: $font-size-sl;
-  line-height: $line-height-base;
-}
-
-.galleryContainer {
-  margin: $space-7 auto $space-12 auto;
-  margin-right: 4.5%;
-  margin-left: 4.5%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 300px 300px;
-  gap: $space-5;
-}
-
-.grid1Item {
-  grid-row: 1 / span 2;
-  grid-column: 1 / 2;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-
-  .grid1Image {
-    border-radius: $border-radius-l;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.grid2Item {
-  display: flex;
-  gap: $space-5;
-  height: 300px;
-  overflow: hidden;
-
-  .grid2Image1 {
-    border-radius: $border-radius-l;
-    width: calc(50% - 10px);
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .grid2Image2 {
-    border-radius: $border-radius-l;
-    width: calc(50% - 10px);
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.grid3Item {
-  width: 100%;
-  height: 300px;
-  overflow: hidden;
-
-  .grid3Image {
-    border-radius: $border-radius-l;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
+/* ------------------ Media Queries (MD) ------------------ */
 
 @include respond(md) {
   .titleSection {
@@ -292,84 +83,9 @@
       font-size: $font-size-md;
     }
   }
-
-  .Section1 {
-    height: 270px;
-    margin-right: 5%;
-    margin-left: 5%;
-    margin-bottom: $space-6;
-  }
-
-  .Section1Content {
-    margin: $space-4;
-    padding-top: $space-9;
-  }
-
-  .Section1TitleText {
-    .Section1TitleTexth1 {
-      font-size: $font-size-ssx;
-      margin-bottom: $space-4;
-    }
-
-    .Section1TitleTexth2 {
-      font-size: $font-size-sl;
-      margin-bottom: $space-2;
-    }
-  }
-
-  .Section1Text {
-    font-size: $font-size-ssx;
-  }
-
-  .Section2 {
-    height: 270px;
-    margin-right: 5%;
-    margin-left: 5%;
-    margin-bottom: $space-8;
-  }
-
-  .Section2Content {
-    margin: $space-4;
-    padding-top: $space-12;
-  }
-
-  .Section2TitleTexth1 {
-    font-size: $font-size-sl;
-    margin-bottom: $space-3;
-  }
-
-  .Section2TitleText {
-    .section2P {
-      font-size: $font-size-sl;
-    }
-  }
-
-  .Section2Text {
-    font-size: $font-size-ssx;
-  }
-
-  .galleryContainer {
-    margin: $space-7 auto $space-11 auto;
-    margin-right: 5%;
-    margin-left: 5%;
-    grid-template-rows: 150px 150px;
-    grid-template-columns: repeat(2, 1fr);
-    gap: $space-4;
-  }
-
-  .grid1Item {
-    grid-row: 1 / span 2;
-  }
-
-  .grid2Item {
-    gap: $space-4;
-    height: 150px;
-  }
-
-  .grid3Item {
-    height: 150px;
-  }
 }
+
+/* ------------------ Media Queries (SM) ------------------ */
 
 @include respond(sm) {
   .titleSection {
@@ -384,6 +100,12 @@
     font-size: $font-size-l;
   }
 
+  /* 💡 ИСПРАВЛЕНИЕ, ЧТОБЫ УБРАТЬ ПРОБЛЕМУ С ФИКСИРОВАННОЙ ШИРИНОЙ */
+  .titleText {
+    width: 90%;
+    max-width: 407px;
+  }
+
   .UnderTitle {
     width: 100%;
     margin: $space-8 auto $space-5;
@@ -396,63 +118,5 @@
     .UnderTitlep2 {
       font-size: $font-size-sm;
     }
-  }
-
-  .Section1,
-  .Section2 {
-    flex-direction: column;
-    height: auto;
-    margin-right: 11%;
-    margin-left: 11%;
-  }
-
-  .Section1ImageContainer .Section1Image {
-    height: 285px;
-    width: 100%;
-    object-position: center center;
-    border-radius: $border-radius-l $border-radius-l 0 0;
-  }
-
-  .Section2ImageContainer .Section2Image {
-    height: 285px;
-    width: 100%;
-    object-position: center center;
-    border-radius: $border-radius-l $border-radius-l 0 0;
-  }
-
-  .Section1Content {
-    margin: $space-7;
-    padding-top: 0;
-    flex-basis: 100%;
-    line-height: 21px;
-  }
-
-  .Section2Content {
-    order: 2;
-    margin: $space-7;
-    padding-top: 0;
-    line-height: 21px;
-    flex-basis: 100%;
-  }
-
-  .galleryContainer {
-    margin-right: $space-4;
-    margin-left: $space-4;
-    grid-template-rows: repeat(4, 150px);
-    grid-template-columns: 1fr;
-    gap: $space-5;
-  }
-
-  .grid1Item .grid1Image {
-    height: 300px;
-    width: 100%;
-    grid-row: auto;
-    grid-column: auto;
-    gap: 20px;
-  }
-
-  .grid2Item .grid2Image1 .grid2Image2 {
-    height: 200px;
-    width: 100%;
   }
 }
