@@ -20,6 +20,9 @@ export function BookArtistPage() {
     async function fetchArtists() {
       try {
         const apiUrl = import.meta.env.VITE_API_URL;
+        if (!apiUrl) {
+          throw new Error("API URL ist nicht konfiguriert");
+        }
         const response = await fetch(`${apiUrl}/artists`);
         if (!response.ok) {
           throw new Error("Fehler beim Laden der Künstler");
@@ -59,6 +62,9 @@ export function BookArtistPage() {
           alt="Hero"
           className={styles.heroImage}
         />
+        <h1 className={styles.heroTitle}>
+          Künstler
+        </h1>
       </div>
 
       <h6 className={styles.text}>
@@ -77,7 +83,7 @@ export function BookArtistPage() {
             <div className={styles.imageWrapper}>
               <img
                 src={artist.photoUrl}
-                alt="Foto von ${artist.name}"
+                alt={`Foto von ${artist.name}`}
                 className={styles.photo}
                 loading="lazy"
               />

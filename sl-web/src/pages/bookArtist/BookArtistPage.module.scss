@@ -8,9 +8,19 @@
 
 .hero {
   width: 100%;
-  height: 770px;
+  height: $hero-height-desktop;
   position: relative;
   overflow: hidden;
+  margin-bottom: $space-12;
+
+  @media (width <= 768px) {
+    height: $hero-height-tablet;
+    margin-bottom: $space-11;
+  }
+
+  @media (width <= 576px) {
+    height: $hero-height-mobile;
+  }
 
   &::before {
     content: "";
@@ -22,7 +32,7 @@
       rgb($color-background-main, 70%) 88.9%,
       rgb($color-background-main, 95%) 98.69%
     );
-    z-index: 1;
+    z-index: $z-content;
   }
 }
 
@@ -31,36 +41,55 @@
   height: 100%;
   object-fit: cover;
   position: relative;
-  z-index: 0;
+  z-index: $z-base;
+}
+
+.heroTitle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: $color-text-primary;
+  font-weight: $font-weight-bold;
+  font-style: bold;
+  font-size: $font-size-xxl;
+  line-height: $line-height-base;
+  letter-spacing: $letter-spacing-md;
+  text-align: center;
+  vertical-align: middle;
+  z-index: $z-floating;
+
+  @media (width <= 768px) {
+    font-size: $font-size-xl;
+  }
 }
 
 .text {
-  margin-top: 80px;
   font-family: Inter, sans-serif;
-  font-weight: 600;
+  font-weight: $font-weight-medium;
   font-style: semi bold;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
 }
 
 .title {
-  margin-bottom: 32px;
-  font-weight: 500;
+  margin-bottom: $space-7;
+  font-weight: $font-weight-normal;
   font-style: medium;
-  font-size: 40px;
-  line-height: 60px;
-  letter-spacing: 2%;
+  font-size: $font-size-l;
+  line-height: $line-height-heading;
+  letter-spacing: $letter-spacing-md;
 
   @media (width <= 768px) {
-    font-size: 24px;
+    font-size: $font-size-md;
   }
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  padding: 0 20px 40px;
+  gap: $space-5;
+  padding: 0 $space-5 $space-8;
   justify-items: center;
 
   @media (width <= 768px) {
@@ -74,9 +103,9 @@
 
 .card {
   width: 100%;
-  max-width: 427px;
-  height: 325px;
-  border-radius: 16px;
+  max-width: $cart-width-desktop;
+  height: $cart-height-desktop;
+  border-radius: $border-radius-l;
   position: relative;
   cursor: pointer;
   justify-content: center;
@@ -100,41 +129,39 @@
       rgb($color-background-main, 47.4%) 80%,
       rgb($color-background-main, 90%) 100%
     );
-    border-radius: 16px;
-    z-index: 1;
+    z-index: $z-content;
   }
 }
 
 .photo {
-  width: 427px;
-  height: 325px;
+  width: $cart-width-desktop;
+  height: $cart-height-desktop;
   object-fit: cover;
   object-position: top center;
-  border-radius: 16px;
   display: block;
   position: relative;
-  z-index: 0;
+  z-index: $z-base;
 }
 
 .name {
   position: absolute;
-  bottom: 15px;
+  bottom: $space-4;
   left: 50%;
   transform: translateX(-50%);
   color: $color-text-primary;
-  font-weight: 600;
+  font-weight: $font-weight-medium;
   font-style: semibold;
-  font-size: 24px;
-  line-height: 36px;
+  font-size: $font-size-md;
+  line-height: $line-height-base;
   text-align: center;
-  z-index: 2;
+  z-index: $z-floating;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
   background: rgb($color-background-main, 75%);
-  color: white;
+  color: $color-text-primary;
 
   @include flex-center;
 
@@ -144,37 +171,46 @@
   transition:
     opacity 0.6s ease,
     transform 1s ease;
-  padding: 16px;
+  padding: $space-4;
   text-align: center;
-  z-index: 3;
+  z-index: $z-overlay;
+  border-radius: $border-radius-l;
 
   .hoverText {
     font-family: Inter, sans-serif;
-    font-weight: 400;
+    font-weight: $font-weight-regular;
     font-style: regular;
-    font-size: 18px;
-    line-height: 27px;
+    font-size: $font-size-sl;
+    line-height: $line-height-base;
     text-align: center;
-    padding: 0 25px;
+    padding: 0 $space-6;
+
+    @media (width <= 768px) {
+      font-size: $font-size-ssx;
+    }
+
+    @media (width <= 425px) {
+      font-size: $font-size-sl;
+    }
   }
 
   .button {
     margin-top: $space-6;
-    min-width: 168px;
-    height: 40px;
-    padding: 5px 10px;
+    min-width: $button-width-md;
+    height: $button-height-md;
+    padding: $button-padding-y $button-padding-x;
     border-radius: $radius-md;
     border: 1px solid rgb(213 213 215 / 100%);
     font-family: Inter, sans-serif;
-    font-weight: 500;
-    font-size: 18px;
-    line-height: 27px;
+    font-weight: $font-weight-normal;
+    font-size: $font-size-sl;
+    line-height: $line-height-base;
     text-align: center;
     color: $color-text-primary;
     background: transparent;
     position: relative;
     overflow: hidden;
-    z-index: 0;
+    z-index: $z-base;
     transition: transform $transition-slow;
 
     &:hover {
@@ -192,7 +228,7 @@
         );
         background-size: 200% 100%;
         animation: wave 1.5s linear infinite;
-        z-index: -1;
+        z-index: $z-background;
       }
     }
   }
