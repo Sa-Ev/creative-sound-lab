@@ -15,7 +15,7 @@ export function AboutPage() {
 
   return (
     <div className={styles.aboutPageContainer}>
-      {/* Секция Title */}
+
       <div className={styles.titleSection}>
         <div className={styles.titleImageContainer}>
           <img
