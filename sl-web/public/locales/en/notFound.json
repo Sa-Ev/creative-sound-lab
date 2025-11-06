@@ -1,5 +1,6 @@
-{
+{  "notFound": {
   "title": "Bit lost",
   "subtitle": "The page could not be found.",
   "button": "Back to Home"
+}
 }

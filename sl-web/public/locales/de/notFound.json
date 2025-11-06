@@ -1,5 +1,9 @@
 {
-  "title": "Bit verloren",
-  "subtitle": "Die Seite konnte nicht gefunden werden.",
-  "button": "Zurück zur Startseite"
+  "notFound": 
+  {
+    "title": "Bit verloren",
+    "subtitle": "Die Seite konnte nicht gefunden werden.",
+    "button": "Zurück zur Startseite"
+  }
 }
+
