@@ -9,7 +9,7 @@
   margin-left: 12%;
   margin-bottom: $space-11;
   border-radius: $border-radius-l;
-  box-shadow: $shadow-sm;
+  box-shadow: 0 1px 15px #2f2f2f;
 }
 
 .Section2ImageContainer {
@@ -118,7 +118,6 @@
     order: 1;
     flex-basis: auto;
     height: 285px;
-    margin-top: $space-7;
     flex-shrink: 0;
     width: 100%;
   }

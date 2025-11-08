@@ -9,7 +9,7 @@
   margin-left: 12%;
   margin-bottom: $space-8;
   border-radius: $border-radius-l;
-  box-shadow: $shadow-sm;
+  box-shadow: 0 1px 15px #2f2f2f;
 }
 
 .Section1ImageContainer {
@@ -47,7 +47,6 @@
     object-fit: cover;
     z-index: -1;
     opacity: 0.05;
-    box-shadow: 0 2px 15px #2f2f2f;
   }
 }
 
@@ -68,7 +67,7 @@
   .Section1TitleTexth3 {
     font-size: $font-size-ssx;
     font-weight: $font-weight-regular;
-    letter-spacing: $letter-spacing-md;
+    line-height: 27px;
     margin-bottom: $space-4;
 
     .divider {
@@ -131,7 +130,6 @@
   .Section1ImageContainer {
     flex-basis: auto;
     height: 285px;
-    margin-top: $space-7;
     flex-shrink: 0;
     width: 100%;
   }
