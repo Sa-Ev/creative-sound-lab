@@ -99,7 +99,7 @@ A complete admin authentication system for **Creative Sound Lab**.
 | DELETE | `/:id`    | ✅   | Delete artist    |
 
 ---
-Note: The "Auth" column indicates which endpoints require authorization (✅), which endpoints are public, and which do not require authorization (❌).
+Note: The "Auth" column indicates which endpoints require authorization (✅), which endpoints are public, and do not require authorization (❌).
 ---
 
 ## 📝 Audit Logging

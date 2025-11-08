@@ -1,14 +1,20 @@
 import {env} from 'src/config/env';
+import {
+  AuditEvent,
+  logError,
+  logSuccess,
+} from 'src/utils/auditLogger';
 import nodemailer from 'nodemailer';
 
 const SMTP_SSL_PORT = 465;
 
 const createTransport = () => {
-// eslint-disable-next-line no-console
-  console.log('Creating email transport with settings:', {
-    host: env.EMAIL_HOST,
-    port: env.EMAIL_PORT,
-    secure: env.EMAIL_PORT === SMTP_SSL_PORT,
+  logSuccess(AuditEvent.EMAIL_TRANSPORT_CREATED, undefined, {
+    details: {
+      host: env.EMAIL_HOST,
+      port: env.EMAIL_PORT,
+      secure: env.EMAIL_PORT === SMTP_SSL_PORT,
+    },
   });
 
   return nodemailer.createTransport({
@@ -29,17 +35,20 @@ export const sendPasswordResetEmail = async (
   tempPassword: string,
 ): Promise<boolean> => {
   try {
-    // eslint-disable-next-line no-console
-    console.log('Sending email to:', email);
+    logSuccess(AuditEvent.EMAIL_SEND_ATTEMPT, undefined, {
+      email,
+      details: {operation: 'sendPasswordResetEmail'},
+    });
     const transporter = createTransport();
 
     try {
       const verify = await transporter.verify();
-      // eslint-disable-next-line no-console
-      console.log('SMTP connection verified:', verify);
+      logSuccess(AuditEvent.EMAIL_CONNECTION_VERIFIED, undefined, {details: {verified: verify}});
     } catch (verifyError) {
-    // eslint-disable-next-line no-console
-      console.error('SMTP connection error:', verifyError);
+      logError(AuditEvent.EMAIL_CONNECTION_ERROR, undefined, {
+        details: {operation: 'SMTP connection verification'},
+        error: verifyError,
+      });
     }
 
     const info = await transporter.sendMail({
@@ -59,13 +68,21 @@ export const sendPasswordResetEmail = async (
       `,
     });
 
-    // eslint-disable-next-line no-console
-    console.log('Email sent successfully:', info.messageId);
+    logSuccess(AuditEvent.EMAIL_SENT_SUCCESS, undefined, {
+      email,
+      details: {
+        messageId: info.messageId,
+        response: info.response,
+      },
+    });
 
     return true;
   } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error('Error sending email:', error);
+    logError(AuditEvent.EMAIL_SEND_ERROR, undefined, {
+      email,
+      details: {operation: 'sendPasswordResetEmail'},
+      error,
+    });
 
     return false;
   }
