@@ -6,7 +6,7 @@ export function NotFoundPage() {
   const {t: translate} = useTranslation("notFound");
 
   const handleBack = () => {
-    window.history.back();
+    window.location.href = "/";
   };
 
   useEffect(() => {
