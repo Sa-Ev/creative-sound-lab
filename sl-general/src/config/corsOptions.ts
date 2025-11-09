@@ -6,9 +6,7 @@ import {
 import cors, {CorsOptions} from 'cors';
 
 // Transform string ALLOWED_ORIGINS to array
-const allowedOrigins = env.ALLOWED_ORIGINS
-
-  .map((origin) => origin.trim());
+const allowedOrigins = env.ALLOWED_ORIGINS;
 
 export const corsOptions: CorsOptions = {
   origin: (origin, callback) => {
