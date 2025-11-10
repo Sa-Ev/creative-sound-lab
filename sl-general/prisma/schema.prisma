@@ -15,6 +15,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Admin {
+  id                Int       @id @default(autoincrement())
+  email             String    @unique
+  password          String
+  fullName          String?
+  username          String    @unique
+  tempPassword          String?
+  tempPasswordExpiry    DateTime?
+  resetTokenExpiry  DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
 model Artist {
   id          Int          @id @default(autoincrement())
   name        String

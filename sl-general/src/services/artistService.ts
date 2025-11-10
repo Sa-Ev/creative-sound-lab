@@ -1,4 +1,5 @@
 import {PrismaClient} from 'src/generated/prisma/client';
+import {AuditEvent, logError, logSuccess, logWarning} from 'src/utils/auditLogger';
 
 const prisma = new PrismaClient();
 
@@ -103,8 +104,10 @@ export const createArtist = async (
       include: {links: true},
     });
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('Error creating artist:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+      details: {operation: 'createArtist', artistData: artistData},
+      error: err,
+    });
     throw new Error('Failed to create artist');
   }
 };
@@ -121,6 +124,8 @@ export const updateArtist = async (
     if (artistData.links.newUrls) {
       for (const url of artistData.links.newUrls) {
         if (!isValidUrl(url)) {
+          // eslint-disable-next-line max-len
+          logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {details: {operation: 'updateArtist', reason: 'Invalid new link URL', url, artistId: id}});
           throw new Error(`Invalid new link URL: ${url}`);
         }
       }
@@ -129,6 +134,8 @@ export const updateArtist = async (
     if (artistData.links.update) {
       for (const {url} of artistData.links.update) {
         if (!isValidUrl(url)) {
+          // eslint-disable-next-line max-len
+          logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {details: {operation: 'updateArtist', reason: 'Invalid updated link URL', url, artistId: id}});
           throw new Error(`Invalid updated link URL: ${url}`);
         }
       }
@@ -172,25 +179,30 @@ export const updateArtist = async (
       include: {links: true},
     });
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('Error updating artist:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+      details: {operation: 'updateArtist', artistId: id},
+      error: err,
+    });
     throw new Error('Failed to update artist');
   }
 };
 
 export const deleteArtist = async (id: number): Promise<void> => {
   if (!id || isNaN(id)) {
+    // eslint-disable-next-line max-len
+    logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {details: {operation: 'deleteArtist', reason: 'Invalid artist ID', artistId: id}});
     throw new Error('Invalid artist ID');
   }
 
   try {
     await prisma.artistLink.deleteMany({where: {artistId: id}});
     await prisma.artist.delete({where: {id}});
-    // eslint-disable-next-line no-console
-    console.log(`Artist with ID ${id} was deleted successfully`);
+    logSuccess(AuditEvent.ARTIST_DELETED, undefined, {details: {artistId: id}});
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('Error deleting artist:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+      details: {operation: 'deleteArtist', artistId: id},
+      error: err,
+    });
     throw new Error('Failed to delete artist');
   }
 };
