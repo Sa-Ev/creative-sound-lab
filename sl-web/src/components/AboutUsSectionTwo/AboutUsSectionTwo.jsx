@@ -1,16 +1,16 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from './AboutUsSectionTwo.module.scss';
+import styles from 'src/components/AboutUsSectionTwo/AboutUsSectionTwo.module.scss';
 
 export function AboutUsSectionTwo() {
-  const { t } = useTranslation("about");
+  const {t: translate} = useTranslation("about");
 
-  const Section2Headding = t("section2.headding");
-  const Section2_part1 = t("section2.paragraph_part1");
-  const Section2_part2 = t("section2.paragraph_part2");
-  const Section2_part3 = t("section2.paragraph_part3");
-  const Section2_part4 = t("section2.paragraph_part4");
-  const Section2_part5 = t("section2.paragraph_part5");
+  const Section2Headding = translate("section2.headding");
+  const Section2_part1 = translate("section2.paragraph_part1");
+  const Section2_part2 = translate("section2.paragraph_part2");
+  const Section2_part3 = translate("section2.paragraph_part3");
+  const Section2_part4 = translate("section2.paragraph_part4");
+  const Section2_part5 = translate("section2.paragraph_part5");
   const Section2_text =
     Section2_part1 +
     "\n" +

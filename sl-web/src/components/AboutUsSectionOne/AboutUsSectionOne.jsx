@@ -4,10 +4,10 @@ import styles from './AboutUsSectionOne.module.scss';
 import section1Image from "src/assets/images/AboutUs_2.avif";
 
 export function AboutUsSectionOne() {
-  const { t } = useTranslation("about");
+  const {t: translate} = useTranslation("about");
 
-  const Section1Headding1 = t("section1.headding1");
-  const Section1Headding2 = t("section1.headding2");
+  const Section1Headding1 = translate("section1.headding1");
+  const Section1Headding2 = translate("section1.headding2");
 
   return (
     <div className={styles.Section1}>
@@ -34,36 +34,36 @@ export function AboutUsSectionOne() {
           <h3 className={styles.Section1TitleTexth3}>
             <strong>
               {" "}
-              {t("section1.underheadding_bold")}
+              {translate("section1.underheadding_bold")}
             </strong>
-            {t("section1.underheadding_part1")}
+            {translate("section1.underheadding_part1")}
             <strong className={styles.divider}>
               {" "}
-              {t("section1.underheadding_bold")}
+              {translate("section1.underheadding_bold")}
             </strong>
-            {t("section1.underheadding_part2")}
+            {translate("section1.underheadding_part2")}
             <strong className={styles.divider}>
               {" "}
-              {t("section1.underheadding_bold")}
+              {translate("section1.underheadding_bold")}
             </strong>
-            {t("section1.underheadding_part3")}
+            {translate("section1.underheadding_part3")}
           </h3>
         </div>
         <div className={styles.Section1Text}>
           <p>
-            {t("section1.paragraph_part1")}
+            {translate("section1.paragraph_part1")}
             <strong>
-              {t("section1.paragraph_part2")}
+              {translate("section1.paragraph_part2")}
             </strong>
-            {t("section1.paragraph_part3")}
+            {translate("section1.paragraph_part3")}
             <strong>
-              {t("section1.paragraph_part4")}
+              {translate("section1.paragraph_part4")}
             </strong>
-            {t("section1.paragraph_part5")}
+            {translate("section1.paragraph_part5")}
             <strong>
-              {t("section1.paragraph_part6")}
+              {translate("section1.paragraph_part6")}
             </strong>
-            {t("section1.paragraph_part7")}
+            {translate("section1.paragraph_part7")}
           </p>
         </div>
       </div>

@@ -4,7 +4,7 @@ import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import BackgroundImage from "src/assets/images/sl_hero.avif";
 import {AppRoutes} from "src/components/constant/constant";
-import {MessageHero} from "src/components/MessageHero/MessageHero";
+import {MessageHero} from "src/components/messageHero/MessageHero";
 import styles from "src/pages/thankyou/ThankYouPage.module.scss";
 
 interface CtaButtonProps {
@@ -23,20 +23,20 @@ export const ThankYouPage: React.FC = () => {
 
   const [isContentReady, setIsContentReady] = useState(false);
 
-  const {t} = useTranslation("thankyou");
+  const {t: translate} = useTranslation("thankyou");
 
   const thankYouData: MessageData = {
-    title: t("title"),
-    message: t("message"),
+    title: translate("title"),
+    message: translate("message"),
     ctaButtons: [
       {
         to: AppRoutes.HOME,
-        text: t("buttonHome"),
+        text: translate("buttonHome"),
         isPrimary: true,
       },
       {
         to: AppRoutes.CONTACTS,
-        text: t("buttonContact"),
+        text: translate("buttonContact"),
         isPrimary: false,
       },
     ],

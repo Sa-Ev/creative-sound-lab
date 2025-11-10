@@ -1,17 +1,16 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import titleImage from "src/assets/images/AboutUs_1.avif";
-import {AboutUsGallery} from "src/components/AboutUsGallery/AboutUsGallery";
-// Импорт новых компонентов с префиксом AboutUs
-import {AboutUsSectionOne} from "src/components/AboutUsSectionOne/AboutUsSectionOne";
-import {AboutUsSectionTwo} from "src/components/AboutUsSectionTwo/AboutUsSectionTwo";
+import {AboutUsGallery} from "src/components/aboutUsGallery/AboutUsGallery";
+import {AboutUsSectionOne} from "src/components/aboutUsSectionOne/AboutUsSectionOne";
+import {AboutUsSectionTwo} from "src/components/aboutUsSectionTwo/AboutUsSectionTwo";
 import styles from "src/pages/About/AboutPage.module.scss";
 
 export function AboutPage() {
-  const {t} = useTranslation("about");
+  const {t: translate} = useTranslation("about");
 
-  const pageTitle = t("title");
-  const pageUnderTitle = t("undertitle");
+  const pageTitle = translate("title");
+  const pageUnderTitle = translate("undertitle");
 
   return (
     <div className={styles.aboutPageContainer}>
