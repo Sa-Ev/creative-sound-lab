@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from './AboutUsGallery.module.scss';
-import pageStyles from '../../pages/about/AboutPage.module.scss'; // Импортируем стили UnderTitle
+import styles from 'src/components/aboutUsGallery/AboutUsGallery.module.scss';
+import pageStyles from 'src/pages/about/AboutPage.module.scss'; 
 
 export function AboutUsGallery() {
   const { t } = useTranslation("about");
@@ -11,7 +11,6 @@ export function AboutUsGallery() {
 
   return (
     <>
-      {/* Используем стили из AboutPage.module.scss для UnderTitle */}
       <div className={pageStyles.UnderTitle}>
         <p className={pageStyles.UnderTitlep1}>
           {paragraphGallery}
