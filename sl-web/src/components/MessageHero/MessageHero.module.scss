@@ -62,3 +62,27 @@
     transform: translateY(0);
   }
 }
+
+/* ------------------ Media Queries (MD) ------------------ */
+
+@include respond(md) {
+  .title {
+    font-size: $font-size-xl;
+  }
+
+  .message {
+    font-size: $font-size-md;
+  }
+}
+
+/* ------------------ Media Queries (SM) ------------------ */
+
+@include respond(sm) {
+  .title {
+    font-size: $font-size-md;
+  }
+
+  .message {
+    font-size: $font-size-ss;
+  }
+}
