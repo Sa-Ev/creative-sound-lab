@@ -1,0 +1,31 @@
+{
+  "title": "About Us",
+  "undertitle": "who we are",
+  "section1": {
+    "headding1": "The Founder of TLSG",
+    "headding2": "Sergiy Grachov",
+    "underheadding_part1": "Music Producer",
+    "underheadding_part2": "Composer",
+    "underheadding_part3": "Arranger",
+    "underheadding_bold": "• ",
+    "paragraph_part1": "He has worked with international stars, produced TV shows such as ",
+    "paragraph_part2": "“The Masked Singer Ukraine” ",
+    "paragraph_part3": "and was ",
+    "paragraph_part4": "a member of the Eurovision jury. ",
+    "paragraph_part5": "His works have been streamed and viewed over ",
+    "paragraph_part6": "1 billion times.",
+    "paragraph_part7": " "
+  },
+  "section2": {
+    "headding": "Our Mission",
+    "paragraph_part1": "TLSG is a team of experienced creatives that combines music,",
+    "paragraph_part2": "media, and digital solutions. We develop tailor-made projects -",
+    "paragraph_part3": "from the first song idea to the finished music video, from the",
+    "paragraph_part4": "photo session to the complete event."
+  },
+
+  "section3": {
+    "headding": "Gallery",
+    "paragraph": "How we work"
+  }
+}
