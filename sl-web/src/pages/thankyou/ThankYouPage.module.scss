@@ -1,3 +1,40 @@
-.ThankYou-page {
-  display: block;
+@use "sass:color";
+@use "src/styles/main" as *;
+
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-background-main;
+  color: $color-text-primary;
+  text-align: center;
+  padding: $space-5;
+  transition: background-color $transition-slow;
+}
+
+.loaderScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: $z-header;
+  display: none;
+  background-color: rgb(5 5 5 / 40%);
+  transition: opacity $transition-slow;
+}
+
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  pointer-events: none;
 }

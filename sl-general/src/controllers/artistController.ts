@@ -1,6 +1,11 @@
 import {HTTP_STATUS} from 'src/constants/httpStatus';
 import * as artistService from 'src/services/artistService';
 import {ArtistCreateData, ArtistUpdateData} from 'src/services/artistService';
+import {
+  AuditEvent,
+  logError,
+  logSuccess,
+} from 'src/utils/auditLogger';
 import {Request, Response} from 'express';
 
 export type ArtistWithLinks = {
@@ -25,8 +30,10 @@ export const getArtists = async (
     const artists = await artistService.getAllArtists();
     res.status(HTTP_STATUS.OK).json(artists);
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('getArtists error:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, _req, {
+      details: {operation: 'getArtists'},
+      error: err,
+    });
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
@@ -48,14 +55,16 @@ export const getArtist = async (
 
     res.status(HTTP_STATUS.OK).json(artist);
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('getArtist error:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
+      details: {operation: 'getArtist', artistId: req.params.id},
+      error: err,
+    });
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
 
 export const createArtist = async (
-  req: Request<unknown, ArtistWithLinks, ArtistCreateData>,
+  req: Request<Record<string, never>, ArtistWithLinks, ArtistCreateData>,
   res: Response<ArtistWithLinks | string>,
 ) => {
   try {
@@ -70,12 +79,16 @@ export const createArtist = async (
         .status(HTTP_STATUS.BAD_REQUEST)
         .send('Description is required');
     }
-
     const artist = await artistService.createArtist(req.body);
+
+    logSuccess(AuditEvent.ARTIST_CREATED, req, {details: {artistId: artist.id, artistName: artist.name}});
+
     res.status(HTTP_STATUS.CREATED).json(artist);
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('createArtist error:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
+      details: {operation: 'createArtist', artistData: req.body},
+      error: err,
+    });
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
@@ -96,10 +109,14 @@ export const updateArtist = async (
       return res.status(HTTP_STATUS.NOT_FOUND).send('Artist not found');
     }
 
+    logSuccess(AuditEvent.ARTIST_UPDATED, req, {details: {artistId: artist.id, artistName: artist.name}});
+
     res.status(HTTP_STATUS.OK).json(artist);
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('updateArtist error:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
+      details: {operation: 'updateArtist', artistId: req.params.id, artistData: req.body},
+      error: err,
+    });
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
@@ -116,12 +133,16 @@ export const deleteArtist = async (
 
     await artistService.deleteArtist(id);
 
+    logSuccess(AuditEvent.ARTIST_DELETED, req, {details: {artistId: id}});
+
     res
       .status(HTTP_STATUS.OK)
       .json({message: `Artist with ID ${id} was deleted successfully.`});
   } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error('deleteArtist error:', err);
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
+      details: {operation: 'deleteArtist', artistId: req.params.id},
+      error: err,
+    });
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };

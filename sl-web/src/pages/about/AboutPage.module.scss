@@ -1,1 +1,125 @@
 @use "src/styles/mixins" as mixin;
+@use "src/styles/main" as *;
+
+/* ------------------ Title Section ------------------ */
+
+.titleSection {
+  position: relative;
+  width: 100%;
+  height: 750px;
+}
+
+.titleImageContainer {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.titleImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.titleText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 407px;
+  height: 90px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: $color-text-primary;
+}
+
+.titleTexth1 {
+  margin: 0;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+}
+
+/* ------------------ Under Title ------------------ */
+
+.UnderTitle {
+  margin: $space-12 auto $space-7;
+  text-align: center;
+  width: auto;
+  font-weight: $font-weight-medium;
+}
+
+.UnderTitlep1 {
+  font-family: Inter, sans-serif;
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.UnderTitlep2 {
+  margin: 0;
+  font-size: $font-size-xl;
+}
+
+/* ------------------ Media Queries (MD) ------------------ */
+
+@include respond(md) {
+  .titleSection {
+    height: 295px;
+  }
+
+  .titleTexth1 {
+    font-size: $font-size-xl;
+  }
+
+  .titleText {
+    top: 60%;
+  }
+
+  .UnderTitle {
+    margin: $space-10 auto $space-7;
+
+    .UnderTitlep1 {
+      font-size: $font-size-sm;
+      margin-bottom: $space-2;
+    }
+
+    .UnderTitlep2 {
+      font-size: $font-size-md;
+    }
+  }
+}
+
+/* ------------------ Media Queries (SM) ------------------ */
+
+@include respond(sm) {
+  .titleSection {
+    height: 280px;
+  }
+
+  .titleSectionimage {
+    height: 100%;
+  }
+
+  .titleTexth1 {
+    font-size: $font-size-l;
+  }
+
+  .titleText {
+    width: 100%;
+    max-width: 407px;
+  }
+
+  .UnderTitle {
+    width: 100%;
+    margin: $space-8 auto $space-5;
+
+    .UnderTitlep1 {
+      font-size: $font-size-ss;
+      margin-bottom: $space-2;
+    }
+
+    .UnderTitlep2 {
+      font-size: $font-size-sm;
+    }
+  }
+}
