@@ -1,5 +1,11 @@
 import {PrismaClient} from 'src/generated/prisma/client';
-import {AuditEvent, logError, logSuccess, logWarning} from 'src/utils/auditLogger';
+import {
+  AuditEvent,
+  logError,
+  logSuccess,
+  logWarning,
+} from 'src/utils/auditLogger';
+import {deleteImage, uploadImage} from 'src/utils/cloudinaryUtils';
 
 const prisma = new PrismaClient();
 
@@ -74,11 +80,9 @@ export const createArtist = async (
   if (!artistData.name) {
     throw new Error('Artist name is required');
   }
-
-  if (!artistData.photoUrl || !isValidUrl(artistData.photoUrl)) {
-    throw new Error('Valid photo URL is required');
+  if (!artistData.photoUrl) {
+    throw new Error('Photo file path is required');
   }
-
   if (!artistData.description) {
     throw new Error('Description is required');
   }
@@ -92,10 +96,11 @@ export const createArtist = async (
   }
 
   try {
-    return await prisma.artist.create({
+    const uploadedUrl = await uploadImage(artistData.photoUrl);
+    const artist = await prisma.artist.create({
       data: {
         name: artistData.name,
-        photoUrl: artistData.photoUrl,
+        photoUrl: uploadedUrl,
         description: artistData.description,
         links: artistData.links?.urls
           ? {create: artistData.links.urls.map((url) => ({url}))}
@@ -103,9 +108,11 @@ export const createArtist = async (
       },
       include: {links: true},
     });
+
+    return artist;
   } catch (err) {
     logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
-      details: {operation: 'createArtist', artistData: artistData},
+      details: {operation: 'createArtist', artistData},
       error: err,
     });
     throw new Error('Failed to create artist');
@@ -124,8 +131,14 @@ export const updateArtist = async (
     if (artistData.links.newUrls) {
       for (const url of artistData.links.newUrls) {
         if (!isValidUrl(url)) {
-          // eslint-disable-next-line max-len
-          logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {details: {operation: 'updateArtist', reason: 'Invalid new link URL', url, artistId: id}});
+          logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {
+            details: {
+              operation: 'updateArtist',
+              reason: 'Invalid new link URL',
+              url,
+              artistId: id,
+            },
+          });
           throw new Error(`Invalid new link URL: ${url}`);
         }
       }
@@ -134,8 +147,14 @@ export const updateArtist = async (
     if (artistData.links.update) {
       for (const {url} of artistData.links.update) {
         if (!isValidUrl(url)) {
-          // eslint-disable-next-line max-len
-          logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {details: {operation: 'updateArtist', reason: 'Invalid updated link URL', url, artistId: id}});
+          logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {
+            details: {
+              operation: 'updateArtist',
+              reason: 'Invalid updated link URL',
+              url,
+              artistId: id,
+            },
+          });
           throw new Error(`Invalid updated link URL: ${url}`);
         }
       }
@@ -143,15 +162,28 @@ export const updateArtist = async (
   }
 
   try {
+    const existingArtist = await prisma.artist.findUnique({where: {id}});
+    if (!existingArtist) {
+      throw new Error('Artist not found');
+    }
+
+    let newPhotoUrl = existingArtist.photoUrl;
+
+    if (
+      artistData.photoUrl &&
+      artistData.photoUrl !== existingArtist.photoUrl
+    ) {
+      await deleteImage(existingArtist.photoUrl);
+      newPhotoUrl = await uploadImage(artistData.photoUrl);
+    }
     await prisma.artist.update({
       where: {id},
       data: {
-        name: artistData.name,
-        photoUrl: artistData.photoUrl,
-        description: artistData.description,
+        name: artistData.name ?? existingArtist.name,
+        photoUrl: newPhotoUrl,
+        description: artistData.description ?? existingArtist.description,
       },
     });
-
     if (artistData.links) {
       const {deleteIds, newUrls, update} = artistData.links;
 
@@ -189,14 +221,25 @@ export const updateArtist = async (
 
 export const deleteArtist = async (id: number): Promise<void> => {
   if (!id || isNaN(id)) {
-    // eslint-disable-next-line max-len
-    logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {details: {operation: 'deleteArtist', reason: 'Invalid artist ID', artistId: id}});
+    logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {
+      details: {
+        operation: 'deleteArtist',
+        reason: 'Invalid artist ID',
+        artistId: id,
+      },
+    });
     throw new Error('Invalid artist ID');
   }
 
   try {
+    const artist = await prisma.artist.findUnique({where: {id}});
+    if (!artist) {
+      throw new Error('Artist not found');
+    }
+    await deleteImage(artist.photoUrl);
     await prisma.artistLink.deleteMany({where: {artistId: id}});
     await prisma.artist.delete({where: {id}});
+
     logSuccess(AuditEvent.ARTIST_DELETED, undefined, {details: {artistId: id}});
   } catch (err) {
     logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {

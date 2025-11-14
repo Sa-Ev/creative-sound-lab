@@ -1,11 +1,12 @@
 import {HTTP_STATUS} from 'src/constants/httpStatus';
 import * as artistService from 'src/services/artistService';
-import {ArtistCreateData, ArtistUpdateData} from 'src/services/artistService';
 import {
-  AuditEvent,
-  logError,
-  logSuccess,
-} from 'src/utils/auditLogger';
+  ArtistCreateData,
+  ArtistLinks,
+  ArtistLinksUpdate,
+  ArtistUpdateData,
+} from 'src/services/artistService';
+import {AuditEvent, logError, logSuccess} from 'src/utils/auditLogger';
 import {Request, Response} from 'express';
 
 export type ArtistWithLinks = {
@@ -68,18 +69,47 @@ export const createArtist = async (
   res: Response<ArtistWithLinks | string>,
 ) => {
   try {
-    if (!req.body?.name || !req.body?.photoUrl) {
-      return res.status(HTTP_STATUS.BAD_REQUEST).send('Name is required');
-    }
-    if (!req.body?.photoUrl) {
+    if (!req.file) {
       return res.status(HTTP_STATUS.BAD_REQUEST).send('Photo is required');
+    }
+    if (!req.body?.name) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Name is required');
     }
     if (!req.body?.description) {
       return res
         .status(HTTP_STATUS.BAD_REQUEST)
         .send('Description is required');
     }
-    const artist = await artistService.createArtist(req.body);
+
+    const rawLinks = req.body.links as string | string[] | undefined;
+
+    let links: ArtistLinks | undefined = undefined;
+
+    if (rawLinks) {
+      if (typeof rawLinks === 'string') {
+        const trimmed = rawLinks.trim();
+        if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+          try {
+            links = {urls: JSON.parse(trimmed)};
+          } catch {
+            links = {urls: [trimmed.replace(/^\[|\]$/g, '')]};
+          }
+        } else {
+          links = {urls: [trimmed.replace(/^"(.*)"$/, '$1')]};
+        }
+      } else if (Array.isArray(rawLinks)) {
+        links = {urls: rawLinks};
+      }
+    }
+
+    const artistData: ArtistCreateData = {
+      name: req.body.name,
+      description: req.body.description,
+      photoUrl: req.file.path,
+      links,
+    };
+
+    const artist = await artistService.createArtist(artistData);
 
     logSuccess(AuditEvent.ARTIST_CREATED, req, {details: {artistId: artist.id, artistName: artist.name}});
 
@@ -103,7 +133,40 @@ export const updateArtist = async (
       return res.status(HTTP_STATUS.BAD_REQUEST).send('Invalid ID');
     }
 
-    const artist = await artistService.updateArtist(id, req.body);
+    let links: ArtistLinksUpdate | undefined = undefined;
+
+    const rawLinks = req.body.links as string | ArtistLinksUpdate | undefined;
+
+    if (rawLinks) {
+      if (typeof rawLinks === 'string') {
+        const trimmed = rawLinks.trim();
+
+        if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            links = {
+              deleteIds: parsed.deleteIds,
+              newUrls: parsed.newUrls,
+              update: parsed.update,
+            };
+          } catch {
+            links = {newUrls: [trimmed]};
+          }
+        } else {
+          links = {newUrls: [trimmed.replace(/^"(.*)"$/, '$1')]};
+        }
+      } else if (typeof rawLinks === 'object') {
+        links = rawLinks;
+      }
+    }
+
+    const artistData: ArtistUpdateData = {
+      ...req.body,
+      photoUrl: req.file?.path ?? req.body.photoUrl,
+      links,
+    };
+
+    const artist = await artistService.updateArtist(id, artistData);
 
     if (!artist) {
       return res.status(HTTP_STATUS.NOT_FOUND).send('Artist not found');
@@ -114,7 +177,11 @@ export const updateArtist = async (
     res.status(HTTP_STATUS.OK).json(artist);
   } catch (err) {
     logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
-      details: {operation: 'updateArtist', artistId: req.params.id, artistData: req.body},
+      details: {
+        operation: 'updateArtist',
+        artistId: req.params.id,
+        artistData: req.body,
+      },
       error: err,
     });
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
