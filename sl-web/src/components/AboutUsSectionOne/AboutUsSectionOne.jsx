@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from './AboutUsSectionOne.module.scss';
+import styles from 'src/components/AboutUsGallery/AboutUsGallery.module.scss';
 import section1Image from "src/assets/images/AboutUs_2.avif";
 
 export function AboutUsSectionOne() {
