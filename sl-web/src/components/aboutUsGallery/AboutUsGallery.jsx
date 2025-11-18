@@ -1,5 +1,5 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
 import styles from 'src/components/aboutUsGallery/AboutUsGallery.module.scss';
 import pageStyles from 'src/pages/about/AboutPage.module.scss';
 
