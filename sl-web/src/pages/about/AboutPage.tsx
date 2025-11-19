@@ -40,9 +40,7 @@ export function AboutPage() {
       </div>
 
       <AboutUsSectionOne />
-
       <AboutUsSectionTwo />
-
       <AboutUsGallery />
     </div>
   );
