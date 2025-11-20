@@ -1,16 +1,12 @@
 import * as artistController from 'src/controllers/artistController';
 import {protectArtistRoutes} from 'src/middleware/authMiddleware';
+import {upload} from 'src/middleware/multerMiddleware';
 import {Router} from 'express';
-import multer from 'multer';
-
-const upload = multer({dest: 'uploads/'});
 
 const router = Router();
-// Public routes
 router.get('/', artistController.getArtists);
 router.get('/:id', artistController.getArtist);
 
-// Protected routes (require authentication)
 router.post(
   '/',
   protectArtistRoutes,

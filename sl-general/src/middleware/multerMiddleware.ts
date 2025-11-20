@@ -6,4 +6,15 @@ const storage = multer.diskStorage({
     cb(null, `${Date.now()}-${file.originalname.replace(/\s+/g, '_')}`),
 });
 
-export const upload = multer({storage});
+const fileFilter: multer.Options['fileFilter'] = (req, file, cb) => {
+  if (file.mimetype.startsWith('image/')) {
+    cb(null, true);
+  } else {
+    cb(new Error('Only image files are allowed!'));
+  }
+};
+
+export const upload = multer({
+  storage,
+  fileFilter,
+});

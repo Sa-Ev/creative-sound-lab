@@ -173,8 +173,15 @@ export const updateArtist = async (
       artistData.photoUrl &&
       artistData.photoUrl !== existingArtist.photoUrl
     ) {
+      const uploadedUrl = await uploadImage(artistData.photoUrl);
+
+      if (!uploadedUrl) {
+        throw new Error('Failed to upload new image');
+      }
+
       await deleteImage(existingArtist.photoUrl);
-      newPhotoUrl = await uploadImage(artistData.photoUrl);
+
+      newPhotoUrl = uploadedUrl;
     }
     await prisma.artist.update({
       where: {id},

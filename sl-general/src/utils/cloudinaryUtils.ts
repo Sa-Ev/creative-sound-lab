@@ -11,14 +11,17 @@ export async function uploadImage(
       folder,
       resource_type: 'image',
     });
+
     try {
-      await fs.access(filePath);
       await fs.unlink(filePath);
     } catch (err) {
-      logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
-        details: {reason: 'Failed to delete temp file', filePath},
-        error: err,
-      });
+      const error = err as NodeJS.ErrnoException;
+      if (error.code !== 'ENOENT') {
+        logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+          details: {reason: 'Failed to delete temp file', filePath},
+          error,
+        });
+      }
     }
 
     return result.secure_url;
