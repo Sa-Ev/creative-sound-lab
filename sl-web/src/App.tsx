@@ -1,15 +1,19 @@
-import {Suspense} from "react";
+import {Suspense, useEffect, useState} from "react";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
+import {AdminButton} from "src/components/adminButton/AdminButton";
 import {Footer} from "src/components/footer/Footer";
 import {Header} from "src/components/header/Header";
+import {ProtectedRoute} from "src/components/ProtectedRoute";
 import {AboutPage} from "src/pages/about/AboutPage";
-import {AdminPage} from "src/pages/admin/AdminPage";
-import {ArtistPage} from "src/pages/artist/ArtistPage";
+import {AppData} from "src/pages/admin/AppData";
+import {ChangePassword} from "src/pages/admin/Auth/ChangePassword";
+import {ForgotPassword} from "src/pages/admin/Auth/ForgotPassword";
+import {CreateObject} from "src/pages/admin/CreateObject/CreateObject";
+import {ArtistDetailPage} from "src/pages/artist/ArtistPage";
 import {BookArtistPage} from "src/pages/bookArtist/BookArtistPage";
 import {ContactsPage} from "src/pages/contacts/ContactsPage";
 import {HomePage} from "src/pages/homepage/Homepage";
 import {LegalNoticePage} from "src/pages/legal/LegalNoticePage";
-import {NotFoundPage} from "src/pages/notfound/NotFoundPage";
 import {PrivacyPolicyPage} from "src/pages/privacy/PrivacyPolicyPage";
 import {ProjectsPage} from "src/pages/projects/ProjectsPage";
 import {ReviewsPage} from "src/pages/reviews/ReviewsPage";
@@ -25,9 +29,37 @@ import {ThankYouPage} from "src/pages/thankyou/ThankYouPage";
 import {PATHS} from "src/routes/routes";
 
 export function App() {
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
+
+  useEffect(() => {
+    const checkAuth = () => {
+      const token = sessionStorage.getItem("adminToken");
+      setIsAdmin(!!token);
+    };
+    checkAuth();
+
+    const handleAdminLogin = () => setIsAdmin(true);
+    const handleAdminLogout = () => setIsAdmin(false);
+
+    window.addEventListener("admin-login", handleAdminLogin);
+    window.addEventListener("admin-logout", handleAdminLogout);
+
+    return () => {
+      window.removeEventListener("admin-login", handleAdminLogin);
+      window.removeEventListener("admin-logout", handleAdminLogout);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    sessionStorage.removeItem("adminToken");
+    sessionStorage.removeItem("adminInfo");
+    setIsAdmin(false);
+  };
+
   return (
     <Router>
       <Header />
+      {isAdmin && <AdminButton onLogout={handleLogout} />}
       <Suspense fallback={null}>
         <Routes>
           <Route
@@ -76,7 +108,7 @@ export function App() {
           />
           <Route
             path={PATHS.artist}
-            element={<ArtistPage />}
+            element={<ArtistDetailPage />}
           />
           <Route
             path={PATHS.contacts}
@@ -102,13 +134,32 @@ export function App() {
             path={PATHS.thankyou}
             element={<ThankYouPage />}
           />
+          {/* Admin routes */}
           <Route
-            path={PATHS.admin}
-            element={<AdminPage />}
+            path="/app-data"
+            element={<AppData />}
           />
           <Route
-            path="*"
-            element={<NotFoundPage />}
+            path="/app-data/forgot-password"
+            element={<ForgotPassword />}
+          />
+          <Route
+            path="/app-data/change-password"
+            element={<ProtectedRoute>
+              <ChangePassword />
+            </ProtectedRoute>}
+          />
+          <Route
+            path="/app-data/create-object"
+            element={<ProtectedRoute>
+              <CreateObject />
+            </ProtectedRoute>}
+          />
+          <Route
+            path="/app-data/edit-object/:id"
+            element={<ProtectedRoute>
+              <CreateObject />
+            </ProtectedRoute>}
           />
         </Routes>
       </Suspense>
