@@ -182,16 +182,6 @@ export function CreateObject() {
         logger.info("Artist updated successfully", {id, name});
         setSuccess("Künstler erfolgreich aktualisiert!");
 
-        // Updating an existing artist
-        // const updateData: UpdateArtistData = {
-        //   name,
-        //   photoUrl,
-        //   description,
-        //   links: {newUrls: filledLinks},
-        // };
-
-        // await updateArtist(Number(id), updateData);
-        // setSuccess("Künstler erfolgreich aktualisiert!");
       } else {
         // Creating a new artist
         const createData: CreateArtistData = {

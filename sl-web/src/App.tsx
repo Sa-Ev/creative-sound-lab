@@ -9,7 +9,7 @@ import {AppData} from "src/pages/admin/AppData";
 import {ChangePassword} from "src/pages/admin/Auth/ChangePassword";
 import {ForgotPassword} from "src/pages/admin/Auth/ForgotPassword";
 import {CreateObject} from "src/pages/admin/CreateObject/CreateObject";
-import {ArtistDetailPage} from "src/pages/artist/ArtistPage";
+import {ArtistDetailPage} from "src/pages/artist/ArtistDetailPage";
 import {BookArtistPage} from "src/pages/bookArtist/BookArtistPage";
 import {ContactsPage} from "src/pages/contacts/ContactsPage";
 import {HomePage} from "src/pages/homepage/Homepage";

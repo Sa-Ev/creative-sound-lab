@@ -1,6 +1,5 @@
 @use "src/styles/main" as *;
 
-// Контейнер формы
 .createObjectContainer {
   max-width: 900px;
   margin: $space-10 auto;
@@ -21,7 +20,6 @@
   }
 }
 
-// Заголовок
 .title {
   color: $color-text-primary;
   font-size: 32px;
@@ -36,7 +34,6 @@
   }
 }
 
-// Заголовок секции
 .sectionTitle {
   color: $color-text-primary;
   font-size: 20px;
@@ -52,21 +49,18 @@
   }
 }
 
-// Форма
 .form {
   display: flex;
   flex-direction: column;
   gap: $space-5;
 }
 
-// Группа полей
 .formGroup {
   display: flex;
   flex-direction: column;
   gap: $space-2;
 }
 
-// Лейбл
 .formLabel {
   color: $color-text-primary;
   font-size: 16px;
@@ -77,7 +71,6 @@
   }
 }
 
-// Поле ввода
 .formInput {
   width: 100%;
   padding: $space-3;
@@ -132,7 +125,6 @@
   }
 }
 
-// Preview фото
 .photoPreview {
   margin-top: $space-3;
   max-width: 400px;
@@ -151,7 +143,7 @@
   display: block;
 }
 
-// Drag & Drop зона
+// Drag & Drop zone
 .dropZone {
   border: 2px dashed rgba($color-text-primary, 0.5);
   border-radius: $radius-md;
@@ -316,6 +308,11 @@
   border: 2px solid $color-brand-accent;
   color: $color-text-primary;
 
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
   &:hover:not(:disabled) {
     background-color: transparent;
     color: $color-brand-accent;
@@ -325,17 +322,17 @@
   &:active:not(:disabled) {
     transform: translateY(0);
   }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
 }
 
 .cancelButton {
   background-color: transparent;
   border: 2px solid rgba($color-text-primary, 0.5);
   color: $color-text-primary;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 
   &:hover:not(:disabled) {
     border-color: $color-text-primary;
@@ -345,11 +342,6 @@
 
   &:active:not(:disabled) {
     transform: translateY(0);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
   }
 }
 
