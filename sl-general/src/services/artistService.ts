@@ -96,7 +96,8 @@ export const createArtist = async (
   }
 
   try {
-    const uploadedUrl = await uploadImage(artistData.photoUrl);
+    const uploadedUrl = await uploadImage(artistData.photoUrl, 'artists');
+
     const artist = await prisma.artist.create({
       data: {
         name: artistData.name,
@@ -173,13 +174,13 @@ export const updateArtist = async (
       artistData.photoUrl &&
       artistData.photoUrl !== existingArtist.photoUrl
     ) {
-      const uploadedUrl = await uploadImage(artistData.photoUrl);
+      const uploadedUrl = await uploadImage(artistData.photoUrl, 'artists');
 
       if (!uploadedUrl) {
         throw new Error('Failed to upload new image');
       }
 
-      await deleteImage(existingArtist.photoUrl);
+      await deleteImage(existingArtist.photoUrl, 'artists');
 
       newPhotoUrl = uploadedUrl;
     }
@@ -243,7 +244,7 @@ export const deleteArtist = async (id: number): Promise<void> => {
     if (!artist) {
       throw new Error('Artist not found');
     }
-    await deleteImage(artist.photoUrl);
+    await deleteImage(artist.photoUrl, 'artists');
     await prisma.artistLink.deleteMany({where: {artistId: id}});
     await prisma.artist.delete({where: {id}});
 

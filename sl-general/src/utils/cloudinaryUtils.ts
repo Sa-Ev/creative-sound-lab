@@ -39,8 +39,12 @@ export async function deleteImage(
   folder = 'artists',
 ): Promise<void> {
   try {
+    const escapedFolder = folder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    const regex = new RegExp(`${escapedFolder}/(.+)\\.[a-zA-Z]+$`);
+
     const MATCH_INDEX = 1;
-    const match = imageUrl.match(/artists\/(.+)\.[a-zA-Z]+$/);
+    const match = imageUrl.match(regex);
     const publicId = match?.[MATCH_INDEX]
       ? `${folder}/${match[MATCH_INDEX]}`
       : undefined;
@@ -52,6 +56,7 @@ export async function deleteImage(
         details: {
           reason: 'Failed to extract public_id from URL',
           imageUrl,
+          folder,
         },
       });
     }
@@ -60,6 +65,7 @@ export async function deleteImage(
       details: {
         reason: 'Failed to delete image from Cloudinary',
         imageUrl,
+        folder,
       },
       error: err,
     });

@@ -1,4 +1,5 @@
 import {ArtistLinks, ArtistLinksUpdate} from 'src/services/artistService';
+import {AuditEvent, logWarning} from 'src/utils/auditLogger';
 
 type RawLinksCreate = string | string[] | undefined | null;
 type RawLinksUpdate = string | ArtistLinksUpdate | undefined | null;
@@ -17,7 +18,16 @@ export function parseCreateLinks(raw: RawLinksCreate): ArtistLinks | undefined {
         if (Array.isArray(parsed)) {
           return {urls: parsed};
         }
-      } catch {
+      } catch (err) {
+        logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {
+          details: {
+            operation: 'parseCreateLinks',
+            reason: 'Failed to parse link list JSON',
+            rawValue: trimmed,
+          },
+          error: err,
+        });
+
         return {urls: [trimmed.replace(/^\[|\]$/g, '')]};
       }
     }
@@ -51,7 +61,16 @@ export function parseUpdateLinks(
           newUrls: parsed.newUrls,
           update: parsed.update,
         };
-      } catch {
+      } catch (err) {
+        logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {
+          details: {
+            operation: 'parseUpdateLinks',
+            reason: 'Failed to parse update links JSON',
+            rawValue: trimmed,
+          },
+          error: err,
+        });
+
         return {newUrls: [trimmed]};
       }
     }
