@@ -134,13 +134,14 @@
 }
 
 .photo {
-  width: $cart-width-desktop;
+  width: 100%;
   height: $cart-height-desktop;
   object-fit: cover;
   object-position: top center;
   display: block;
   position: relative;
   z-index: $z-base;
+
 }
 
 .name {
