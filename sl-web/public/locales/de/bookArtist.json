@@ -1,0 +1,20 @@
+{
+  "loading": {
+    "artists": "Lade Künstler..."
+  },
+  "errors": {
+    "error": "Fehler:",
+    "apiUrlNotConfigured": "API URL ist nicht konfiguriert",
+    "loadingArtists": "Fehler beim Laden der Künstler"
+  },
+  "hero": {
+    "alt": "Hero"
+  },
+  "artists": {
+    "title": "Künstler",
+    "examples": "Beispiele unserer Arbeit",
+    "photoAlt": "Foto von {{name}}",
+    "hoverText": "Biografie, Musik und die Möglichkeit, den Künstler für Ihr Event zu buchen – alles auf einen Klick.",
+    "moreAndBooking": "Mehr & Booking"
+  }
+}

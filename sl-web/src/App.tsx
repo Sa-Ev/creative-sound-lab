@@ -11,7 +11,6 @@ import {HomePage} from "src/pages/homepage/Homepage";
 import {LegalNoticePage} from "src/pages/legal/LegalNoticePage";
 import {NotFoundPage} from "src/pages/notfound/NotFoundPage";
 import {PrivacyPolicyPage} from "src/pages/privacy/PrivacyPolicyPage";
-import {ProjectsPage} from "src/pages/projects/ProjectsPage";
 import {ReviewsPage} from "src/pages/reviews/ReviewsPage";
 import {BookingEventsPage} from "src/pages/services/bookingEvents/BookingEventsPage";
 import {DigitalWebPage} from "src/pages/services/digitalWeb/DigitalWebPage";
@@ -71,7 +70,7 @@ export function App() {
             element={<PromotionPage />}
           />
           <Route
-            path={PATHS.bookArtist}
+            path={PATHS.artists}
             element={<BookArtistPage />}
           />
           <Route
@@ -81,10 +80,6 @@ export function App() {
           <Route
             path={PATHS.contacts}
             element={<ContactsPage />}
-          />
-          <Route
-            path={PATHS.projects}
-            element={<ProjectsPage />}
           />
           <Route
             path={PATHS.reviews}
