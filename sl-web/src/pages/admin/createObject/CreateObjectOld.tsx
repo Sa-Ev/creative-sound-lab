@@ -1,10 +1,20 @@
+///sl-web/src/pages/admin/CreateObject.tsx
 import {ChangeEvent, DragEvent, FormEvent, useEffect, useRef, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
-import {createArtist, CreateArtistData, getArtistById, updateArtist, UpdateArtistData} from "src/services/artistService";
+import {
+  createArtist,
+  CreateArtistData,
+  getArtistById,
+  updateArtist,
+  UpdateArtistData,
+} from "src/services/artistService";
+import {uploadImage, uploadMultipleImages} from "src/services/uploadService";
 import {logger} from "src/utils/logger";
 import styles from "src/pages/admin/CreateObject/CreateObject.module.scss";
 
 const MIN_LINKS_COUNT = 1;
+const MAX_QUANTITY = 10;
+const MAX_PIXELS = 1024;
 export function CreateObject() {
   const navigate = useNavigate();
   const {id} = useParams<{id: string}>();
@@ -13,11 +23,24 @@ export function CreateObject() {
   // States of form
   const [name, setName] = useState<string>("");
   const [photoUrl, setPhotoUrl] = useState<string>("");
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [genre, setGenre] = useState<string>("");
   const [description, setDescription] = useState<string>("");
+  const [languages, setLanguages] = useState<string>("");
+  const [country, setCountry] = useState<string>("");
   const [links, setLinks] = useState<string[]>([""]);
 
   // For edit mode - store original links with ID
-  const [originalLinks, setOriginalLinks] = useState<{id: number; url: string}[]>([]);
+  const [originalLinks, setOriginalLinks] = useState<{
+    id: number;
+    url: string;
+    platform?: string;
+  }[]>([]);
+
+  // States for file uploads
+  const [mainPhotoFile, setMainPhotoFile] = useState<File | null>(null);
+  const [additionalPhotoFiles, setAdditionalPhotoFiles] = useState<File[]>([]);
+  const [mainPhotoPreview, setMainPhotoPreview] = useState<string>("");
 
   // States of UI
   const [error, setError] = useState<string>("");
@@ -25,10 +48,12 @@ export function CreateObject() {
   const [loading, setLoading] = useState<boolean>(false);
   const [initialLoading, setInitialLoading] = useState<boolean>(isEditMode);
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [uploadProgress, setUploadProgress] = useState<string>("");
 
   // Refs
   const dropZoneRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const additionalPhotosInputRef = useRef<HTMLInputElement>(null);
 
   // Data load for edit
   useEffect(() => {
@@ -41,20 +66,39 @@ export function CreateObject() {
 
           setName(artist.name);
           setPhotoUrl(artist.photoUrl);
+          setMainPhotoPreview(artist.photoUrl);
+          setGenre(artist.genre || "");
+          setLanguages(artist.languages || "");
+          setCountry(artist.country || "");
           setDescription(artist.description);
+
+          // Load photos array
+          if (artist.photos && artist.photos.length > 0) {
+            const additionalPhotos = artist.photos.filter(
+              (photo) => photo !== artist.photoUrl,
+            );
+            setPhotos(additionalPhotos);
+          }
 
           // Save original links with ID
           if (artist.links.length > 0) {
-            setOriginalLinks(artist.links.map((l) => ({id: l.id, url: l.url})));
+            setOriginalLinks(
+              artist.links.map((l) => ({
+                id: l.id,
+                url: l.url,
+                platform: l.platform,
+              })),
+            );
             setLinks(artist.links.map((l) => l.url));
           } else {
             setOriginalLinks([]);
             setLinks([""]);
           }
-
+          const MIN_LENGTH = 1;
           logger.info("Artist data loaded successfully", {
             artistName: artist.name,
             linksCount: artist.links.length,
+            photosCount: artist.photos?.length || MIN_LENGTH,
           });
         } catch (err) {
           setError("Fehler beim Laden der Künstlerdaten");
@@ -74,22 +118,16 @@ export function CreateObject() {
 
       return false;
     }
-    if (!photoUrl.trim()) {
-      setError("Bitte geben Sie die Foto-URL ein");
+
+    // Check if we have main photo (either file or existing URL in edit mode)
+    if (!mainPhotoFile && !photoUrl) {
+      setError("Bitte laden Sie ein Hauptfoto hoch");
 
       return false;
     }
+
     if (!description.trim()) {
       setError("Bitte geben Sie eine Beschreibung ein");
-
-      return false;
-    }
-
-    // Validation URL foto
-    try {
-      new URL(photoUrl);
-    } catch {
-      setError("Bitte geben Sie eine gültige Foto-URL ein");
 
       return false;
     }
@@ -121,32 +159,70 @@ export function CreateObject() {
 
     try {
       setLoading(true);
+      setUploadProgress("Bilder werden hochgeladen...");
+
+      let finalPhotoUrl = photoUrl;
+      let finalPhotos: string[] = [];
+
+      // Upload main photo if new file is selected
+      if (mainPhotoFile) {
+        logger.info("Uploading main photo", {fileName: mainPhotoFile.name});
+        const uploadedMainPhoto = await uploadImage(mainPhotoFile);
+        finalPhotoUrl = uploadedMainPhoto.url;
+        logger.info("Main photo uploaded successfully", {url: finalPhotoUrl});
+      }
+
+      // Upload additional photos if any
+      if (additionalPhotoFiles.length > 0) {
+        logger.info("Uploading additional photos", {count: additionalPhotoFiles.length});
+        const uploadedPhotos = await uploadMultipleImages(additionalPhotoFiles);
+        finalPhotos = uploadedPhotos.map((photo) => photo.url);
+        logger.info("Additional photos uploaded successfully", {count: finalPhotos.length});
+      } else if (photos.length > 0) {
+        // Keep existing photos in edit mode
+        finalPhotos = photos;
+      }
+
+      // Always include main photo first in photos array
+      const allPhotos = [finalPhotoUrl, ...finalPhotos];
+
+      setUploadProgress(
+        isEditMode ? "Künstler wird aktualisiert..." : "Künstler wird erstellt...",
+      );
 
       // Filtering empty links
       const filledLinks = links.filter((link) => link.trim() !== "");
 
       if (isEditMode && id) {
         // Editing an existing artist
-        // Determine which links are deleted, updated or new
         const deleteIds: number[] = [];
         const updateLinks: {id: number; url: string}[] = [];
         const newUrls: string[] = [];
 
         // Check original links
         originalLinks.forEach((originalLink) => {
-          const currentIndex = links.findIndex((link) => link === originalLink.url);
-
-          if (currentIndex === -MIN_LINKS_COUNT) {
+          const currentIndex = links.findIndex(
+            (link) => link === originalLink.url,
+          );
+          const LINK_INDEX = 1;
+          if (currentIndex === -LINK_INDEX) {
             // Link was deleted
             deleteIds.push(originalLink.id);
-            logger.info("Link marked for update", {id: originalLink.id, url: originalLink.url});
+            logger.info("Link marked for deletion", {
+              id: originalLink.id,
+              url: originalLink.url,
+            });
           } else {
             // Link remains (can be changed)
             const currentUrl = links[currentIndex];
             if (currentUrl !== originalLink.url && currentUrl.trim() !== "") {
               // Link was updated
               updateLinks.push({id: originalLink.id, url: currentUrl});
-              logger.info("Link marked for update", {id: originalLink.id, oldUrl: originalLink.url, newUrl: currentUrl});
+              logger.info("Link marked for update", {
+                id: originalLink.id,
+                oldUrl: originalLink.url,
+                newUrl: currentUrl,
+              });
             }
           }
         });
@@ -162,7 +238,11 @@ export function CreateObject() {
 
         const updateData: UpdateArtistData = {
           name,
-          photoUrl,
+          photoUrl: finalPhotoUrl,
+          photos: allPhotos,
+          genre: genre || undefined,
+          languages: languages || undefined,
+          country: country || undefined,
           description,
           links: {
             deleteIds: deleteIds.length > 0 ? deleteIds : undefined,
@@ -176,17 +256,21 @@ export function CreateObject() {
           deleteIds,
           newUrls,
           updateLinks,
+          photosCount: allPhotos.length,
         });
 
         await updateArtist(Number(id), updateData);
         logger.info("Artist updated successfully", {id, name});
         setSuccess("Künstler erfolgreich aktualisiert!");
-
       } else {
         // Creating a new artist
         const createData: CreateArtistData = {
           name,
-          photoUrl,
+          photoUrl: finalPhotoUrl,
+          photos: allPhotos,
+          genre: genre || undefined,
+          languages: languages || undefined,
+          country: country || undefined,
           description,
           links: filledLinks.length > 0 ? {urls: filledLinks} : undefined,
         };
@@ -196,19 +280,21 @@ export function CreateObject() {
         logger.info("Artist successfully created", {name});
         setSuccess("Künstler erfolgreich erstellt!");
       }
+
       const TimeOut = 2000;
       // Redirect to the artist page in 2 seconds
       setTimeout(() => {
         navigate("/book-artist");
       }, TimeOut);
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error
-        ? err.message
-        : "Unknown error";
+      const errorMessage = err instanceof Error ? err.message : "Unknown error";
 
-      const responseData = (err as {response?: {data?: {message?: string}}})?.response?.data;
+      const responseData = (
+        err as {response?: {data?: {message?: string}}}
+      )?.response?.data;
 
-      const displayMessage = responseData?.message ||
+      const displayMessage =
+        responseData?.message ||
         `Fehler beim ${isEditMode ? "Aktualisieren" : "Erstellen"} des Künstlers`;
 
       setError(displayMessage);
@@ -218,16 +304,88 @@ export function CreateObject() {
         err,
         {
           name,
-          photoUrl,
           description,
-          linksCount: links.filter((l) => l.trim() !== "").length,
           errorMessage,
           responseData,
         },
       );
     } finally {
       setLoading(false);
+      setUploadProgress("");
     }
+  };
+
+  // Main photo file handler
+  const handleMainPhotoChange = (file: File | null) => {
+    if (!file) {
+      setMainPhotoFile(null);
+      setMainPhotoPreview("");
+
+      return;
+    }
+
+    // Validate file type
+    if (!file.type.startsWith("image/")) {
+      setError("Bitte wählen Sie eine Bilddatei aus");
+
+      return;
+    }
+
+    // Validate file size (max 10MB)
+    const MAX_SIZE = MAX_QUANTITY * MAX_PIXELS * MAX_PIXELS;
+    if (file.size > MAX_SIZE) {
+      setError("Datei ist zu groß. Maximale Größe: 10MB");
+
+      return;
+    }
+
+    setMainPhotoFile(file);
+
+    // Create preview
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setMainPhotoPreview(reader.result as string);
+    };
+    reader.readAsDataURL(file);
+
+    setError("");
+  };
+
+  // Additional photos handler
+  const handleAdditionalPhotosChange = (files: FileList | null) => {
+    if (!files || files.length === 0) {
+      return;
+    }
+
+    const filesArray = Array.from(files);
+    const MAX_SIZE = MAX_QUANTITY * MAX_PIXELS * MAX_PIXELS;
+
+    // Validate files
+    for (const file of filesArray) {
+      if (!file.type.startsWith("image/")) {
+        setError("Alle Dateien müssen Bilder sein");
+
+        return;
+      }
+      if (file.size > MAX_SIZE) {
+        setError(`Datei ${file.name} ist zu groß. Maximale Größe: 10MB`);
+
+        return;
+      }
+    }
+
+    setAdditionalPhotoFiles((prev) => [...prev, ...filesArray]);
+    setError("");
+  };
+
+  // Remove additional photo
+  const removeAdditionalPhoto = (index: number) => {
+    setAdditionalPhotoFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Remove existing photo (in edit mode)
+  const removeExistingPhoto = (index: number) => {
+    setPhotos((prev) => prev.filter((_, i) => i !== index));
   };
 
   // Handlers for links
@@ -244,8 +402,6 @@ export function CreateObject() {
   const removeLink = (index: number) => {
     const newLinks = links.filter((_, i) => i !== index);
 
-    // If there are no links left after deletion, add one empty field
-    // Only in creation mode (not in editing mode)
     if (newLinks.length === 0 && !isEditMode) {
       setLinks([""]);
     } else {
@@ -255,7 +411,7 @@ export function CreateObject() {
     logger.info("Link removed", {index, remainingLinks: newLinks.length});
   };
 
-  // Drag & Drop handlers
+  // Drag & Drop handlers for main photo
   const handleDragEnter = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     e.stopPropagation();
@@ -286,9 +442,10 @@ export function CreateObject() {
     e.stopPropagation();
     setIsDragging(false);
 
-    // In this case, we're not uploading files directly,
-    // but simply showing the user that they can paste a URL
-    setError("Bitte geben Sie die Foto-URL manuell in das Feld ein");
+    const files = e.dataTransfer.files;
+    if (files && files.length > 0) {
+      handleMainPhotoChange(files[0]);
+    }
   };
 
   const handleDropZoneClick = () => {
@@ -297,13 +454,14 @@ export function CreateObject() {
     }
   };
 
-  // File selection handler (can be extended to upload to server
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files?.[0]) {
-      // TODO: here is possible to upload file to server
-      // and get image URL
-      setError("File uploading function is not implemented yet. Use direct URL.");
+      handleMainPhotoChange(e.target.files[0]);
     }
+  };
+
+  const handleAdditionalPhotosInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    handleAdditionalPhotosChange(e.target.files);
   };
 
   if (initialLoading) {
@@ -328,6 +486,11 @@ export function CreateObject() {
       {success && <div className={styles.successMessage}>
         {success}
       </div>}
+      {uploadProgress && (
+        <div className={styles.successMessage}>
+          {uploadProgress}
+        </div>
+      )}
 
       <form
         onSubmit={handleSubmit}
@@ -352,38 +515,63 @@ export function CreateObject() {
           />
         </div>
 
-        {/* URL foto */}
+        {/* Genre */}
         <div className={styles.formGroup}>
           <label
-            htmlFor="photoUrl"
+            htmlFor="genre"
             className={styles.formLabel}
           >
-            Foto-URL *
+            Genre (optional)
           </label>
           <input
-            type="url"
-            id="photoUrl"
-            value={photoUrl}
-            onChange={(e) => setPhotoUrl(e.target.value)}
+            type="text"
+            id="genre"
+            value={genre}
+            onChange={(e) => setGenre(e.target.value)}
             className={styles.formInput}
-            placeholder="https://example.com/photo.jpg"
-            required
+            placeholder="z.B. Popmusik, Rock, Jazz"
           />
-          {photoUrl && (
-            <div className={styles.photoPreview}>
-              <img
-                src={photoUrl}
-                alt="Vorschau"
-                className={styles.previewImage}
-                onError={() => setError("Fehler beim Laden des Bildes. Überprüfen Sie die URL.")}
-              />
-            </div>
-          )}
         </div>
 
-        {/* Drag & Drop zone (for future implementation) */}
+        {/* Languages */}
+        <div className={styles.formGroup}>
+          <label
+            htmlFor="languages"
+            className={styles.formLabel}
+          >
+            Sprachen (optional)
+          </label>
+          <input
+            type="text"
+            id="languages"
+            value={languages}
+            onChange={(e) => setLanguages(e.target.value)}
+            className={styles.formInput}
+            placeholder="z.B. Deutsch und Englisch"
+          />
+        </div>
+
+        {/* Country */}
+        <div className={styles.formGroup}>
+          <label
+            htmlFor="country"
+            className={styles.formLabel}
+          >
+            Land (optional)
+          </label>
+          <input
+            type="text"
+            id="country"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            className={styles.formInput}
+            placeholder="z.B. Deutschland"
+          />
+        </div>
+
+        {/* Main Photo Upload */}
         <div className={styles.sectionTitle}>
-          Foto hochladen (optional)
+          Hauptfoto hochladen *
         </div>
         <div
           ref={dropZoneRef}
@@ -409,10 +597,101 @@ export function CreateObject() {
               style={{display: "none"}}
             />
             <p className={styles.dropZoneHint}>
-              Oder geben Sie die Foto-URL im obigen Feld ein
+              Unterstützte Formate: JPG, PNG, WEBP (Max. 10MB)
             </p>
           </div>
         </div>
+
+        {mainPhotoPreview && (
+          <div className={styles.photoPreview}>
+            <img
+              src={mainPhotoPreview}
+              alt="Hauptfoto Vorschau"
+              className={styles.previewImage}
+            />
+          </div>
+        )}
+
+        {/* Additional Photos */}
+        <div className={styles.sectionTitle}>
+          Zusätzliche Fotos für Karussell (optional)
+        </div>
+
+        {/* Display existing photos in edit mode */}
+        {photos.length > 0 && (
+          <div>
+            <p className={styles.formLabel}>
+              Vorhandene Fotos:
+            </p>
+            {photos.map((photo, index) => (
+              <div
+                key={`existing-${index}`}
+                className={styles.linkGroup}
+              >
+                <input
+                  type="text"
+                  value={photo}
+                  readOnly
+                  className={styles.formInput}
+                />
+                <button
+                  type="button"
+                  onClick={() => removeExistingPhoto(index)}
+                  className={styles.removeLinkBtn}
+                  aria-label="Foto entfernen"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Display new photos to upload */}
+        {additionalPhotoFiles.length > 0 && (
+          <div>
+            <p className={styles.formLabel}>
+              Neue Fotos zum Hochladen:
+            </p>
+            {additionalPhotoFiles.map((file, index) => (
+              <div
+                key={`new-${index}`}
+                className={styles.linkGroup}
+              >
+                <input
+                  type="text"
+                  value={file.name}
+                  readOnly
+                  className={styles.formInput}
+                />
+                <button
+                  type="button"
+                  onClick={() => removeAdditionalPhoto(index)}
+                  className={styles.removeLinkBtn}
+                  aria-label="Foto entfernen"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <input
+          ref={additionalPhotosInputRef}
+          type="file"
+          multiple
+          onChange={handleAdditionalPhotosInputChange}
+          accept="image/jpeg,image/png,image/jpg,image/webp"
+          style={{display: "none"}}
+        />
+        <button
+          type="button"
+          onClick={() => additionalPhotosInputRef.current?.click()}
+          className={styles.addLinkBtn}
+        >
+          + Zusätzliche Fotos auswählen
+        </button>
 
         {/* Description */}
         <div className={styles.formGroup}>
@@ -449,8 +728,6 @@ export function CreateObject() {
               className={styles.formInput}
               placeholder={`Link ${index + MIN_LINKS_COUNT} (z.B. https://instagram.com/...)`}
             />
-            {/* In edit mode you can delete all links,
-                in creation mode - leave at least one empty field */}
             {(isEditMode || links.length > MIN_LINKS_COUNT) && (
               <button
                 type="button"
@@ -487,9 +764,7 @@ export function CreateObject() {
             disabled={loading}
           >
             {loading
-              ? isEditMode
-                ? "Wird aktualisiert..."
-                : "Wird erstellt..."
+              ? uploadProgress || "Wird verarbeitet..."
               : isEditMode
                 ? "Künstler aktualisieren"
                 : "Künstler erstellen"}

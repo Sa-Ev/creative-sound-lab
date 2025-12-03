@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import {PrismaClient} from 'src/generated/prisma/client';
 import {AuditEvent, logError, logSuccess, logWarning} from 'src/utils/auditLogger';
 
@@ -10,6 +11,10 @@ export interface ArtistLinks {
 export interface ArtistCreateData {
   name: string;
   photoUrl: string;
+  photos?: string[];
+  genre?: string;
+  languages?: string;
+  country?: string;
   description: string;
   links?: ArtistLinks;
 }
@@ -23,6 +28,10 @@ export interface ArtistLinksUpdate {
 export interface ArtistUpdateData {
   name?: string;
   photoUrl?: string;
+  photos?: string[];
+  genre?: string;
+  languages?: string;
+  country?: string;
   description?: string;
   links?: ArtistLinksUpdate;
 }
@@ -31,12 +40,17 @@ export type ArtistWithLinks = {
   id: number;
   name: string;
   photoUrl: string;
+  photos?: string[] | null;
+  genre?: string | null;
+  languages?: string | null;
+  country?: string | null;
   description: string;
   createdAt: Date;
   updatedAt: Date;
   links: {
     id: number;
     url: string;
+    platform?: string;
     artistId: number;
   }[];
 };
@@ -96,6 +110,10 @@ export const createArtist = async (
       data: {
         name: artistData.name,
         photoUrl: artistData.photoUrl,
+        photos: artistData.photos,
+        genre: artistData.genre,
+        languages: artistData.languages,
+        country: artistData.country,
         description: artistData.description,
         links: artistData.links?.urls
           ? {create: artistData.links.urls.map((url) => ({url}))}
@@ -148,6 +166,10 @@ export const updateArtist = async (
       data: {
         name: artistData.name,
         photoUrl: artistData.photoUrl,
+        photos: artistData.photos,
+        genre: artistData.genre,
+        languages: artistData.languages,
+        country: artistData.country,
         description: artistData.description,
       },
     });
@@ -189,15 +211,92 @@ export const updateArtist = async (
 
 export const deleteArtist = async (id: number): Promise<void> => {
   if (!id || isNaN(id)) {
-    // eslint-disable-next-line max-len
-    logWarning(AuditEvent.ARTIST_VALIDATION_ERROR, undefined, {details: {operation: 'deleteArtist', reason: 'Invalid artist ID', artistId: id}});
+
+    logWarning(
+      AuditEvent.ARTIST_VALIDATION_ERROR,
+      undefined,
+      {
+        details: {
+          operation: 'deleteArtist',
+          reason: 'Invalid artist ID',
+          artistId: id,
+        },
+      });
     throw new Error('Invalid artist ID');
   }
 
   try {
+    // Get artist data before deletion to access image URLs
+    console.log('🗑️ [artistService] Getting artist data for deletion, id:', id);
+    const artist = await prisma.artist.findUnique({
+      where: {id},
+      select: {photoUrl: true, photos: true},
+    });
+
+    if (!artist) {
+      throw new Error('Artist not found');
+    }
+
+    console.log('🗑️ [artistService] Artist found, photoUrl:', artist.photoUrl);
+    console.log('🗑️ [artistService] Additional photos:', artist.photos?.length || 0);
+
+    // Delete from database first
     await prisma.artistLink.deleteMany({where: {artistId: id}});
     await prisma.artist.delete({where: {id}});
-    logSuccess(AuditEvent.ARTIST_DELETED, undefined, {details: {artistId: id}});
+    console.log('✅ [artistService] Artist deleted from database');
+
+    // Delete images from Cloudinary
+    const {deleteImage} = await import('src/utils/cloudinaryUtils');
+    console.log('📦 [artistService] Imported deleteImage function');
+
+    // Delete main photo
+    if (artist.photoUrl) {
+      console.log('🗑️ [artistService] Attempting to delete main photo:', artist.photoUrl);
+      try {
+        await deleteImage(artist.photoUrl, 'artists');
+        console.log('✅ [artistService] Main photo deleted successfully');
+      } catch {
+        console.log('❌ [artistService] Failed to delete main photo');
+        logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+          details: {
+            operation: 'deleteImage',
+            reason: 'Failed to delete main photo from Cloudinary',
+            photoUrl: artist.photoUrl,
+          },
+        });
+      }
+    }
+
+    // Delete additional photos
+    if (artist.photos && artist.photos.length > 0) {
+      console.log('🗑️ [artistService] Deleting additional photos, count:', artist.photos.length);
+      for (const photoUrl of artist.photos) {
+        // Skip main photo if it's in the photos array
+        if (photoUrl !== artist.photoUrl) {
+          try {
+            console.log('🗑️ [artistService] Deleting photo:', photoUrl);
+            await deleteImage(photoUrl, 'artists');
+            console.log('✅ [artistService] Photo deleted');
+          } catch {
+            console.log('❌ [artistService] Failed to delete photo:', photoUrl);
+            logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+              details: {
+                operation: 'deleteImage',
+                reason: 'Failed to delete additional photo from Cloudinary',
+                photoUrl,
+              },
+            });
+          }
+        }
+      }
+    }
+    const IMAGE_COUNT = 1;
+    logSuccess(AuditEvent.ARTIST_DELETED, undefined, {
+      details: {
+        artistId: id,
+        deletedImages: artist.photos?.length || IMAGE_COUNT,
+      },
+    });
   } catch (err) {
     logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
       details: {operation: 'deleteArtist', artistId: id},
@@ -206,3 +305,94 @@ export const deleteArtist = async (id: number): Promise<void> => {
     throw new Error('Failed to delete artist');
   }
 };
+
+/// export const deleteArtist = async (id: number): Promise<void> => {
+//   if (!id || isNaN(id)) {
+
+//     logWarning(
+//       AuditEvent.ARTIST_VALIDATION_ERROR,
+//       undefined, {
+//         details: {
+//           operation: 'deleteArtist',
+//           reason: 'Invalid artist ID',
+//           artistId: id,
+//         },
+//       });
+//     throw new Error('Invalid artist ID');
+//   }
+
+//   try {
+//     // Get artist data before deletion to access image URLs
+//     const artist = await prisma.artist.findUnique({
+//       where: {id},
+//       select: {photoUrl: true, photos: true},
+//     });
+
+//     if (!artist) {
+//       throw new Error('Artist not found');
+//     }
+
+//     // Delete from database first
+//     await prisma.artistLink.deleteMany({where: {artistId: id}});
+//     await prisma.artist.delete({where: {id}});
+
+//     // Delete images from Cloudinary
+//     const {deleteImage} = await import('src/utils/cloudinaryUtils');
+
+//     // Delete main photo
+//     if (artist.photoUrl) {
+//       console.log('🗑️ [artistService] Attempting to delete main photo:', artist.photoUrl);
+//       try {
+//         await deleteImage(artist.photoUrl, 'artists');
+//         console.log('✅ [artistService] Main photo deleted successfully');
+//       } catch {
+//         console.log('❌ [artistService] Failed to delete main photo');
+//         // Log but don't fail if image deletion fails
+//         logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+//           details: {
+//             operation: 'deleteImage',
+//             reason: 'Failed to delete main photo from Cloudinary',
+//             photoUrl: artist.photoUrl,
+//           },
+//         });
+//       }
+//     }
+
+//     // Delete additional photos
+//     if (artist.photos && artist.photos.length > 0) {
+//       for (const photoUrl of artist.photos) {
+//         // Skip main photo if it's in the photos array
+//         if (photoUrl !== artist.photoUrl) {
+//           try {
+//             await deleteImage(photoUrl, 'artists');
+
+//           } catch {
+//             // Log but don't fail if image deletion fails
+//             logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+//               details: {
+//                 operation: 'deleteImage',
+//                 reason: 'Failed to delete additional photo from Cloudinary',
+//                 photoUrl,
+//               },
+//             });
+//           }
+//         }
+//       }
+//     }
+
+//     const IMAGE_COUNT = 1;
+//     logSuccess(AuditEvent.ARTIST_DELETED, undefined, {
+//       details: {
+//         artistId: id,
+//         deletedImages: artist.photos?.length || IMAGE_COUNT,
+//       },
+//     });
+//   } catch (err) {
+//     logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+//       details: {operation: 'deleteArtist', artistId: id},
+//       error: err,
+//     });
+//     throw new Error('Failed to delete artist');
+//   }
+// };
+

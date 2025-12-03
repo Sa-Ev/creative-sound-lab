@@ -143,6 +143,35 @@
   display: block;
 }
 
+.removePhotoBtn {
+  margin-top: $space-3;
+  padding: $space-2 $space-4;
+  background-color: transparent;
+  border: 2px solid #f44336;
+  border-radius: $radius-sm;
+  color: #f44336;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-fast;
+  width: 100%;
+
+  &:hover {
+    background-color: #f44336;
+    color: $color-text-primary;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @include respond(sm) {
+    padding: $space-2 $space-3;
+    font-size: 13px;
+  }
+}
+
 // Drag & Drop zone
 .dropZone {
   border: 2px dashed rgba($color-text-primary, 0.5);

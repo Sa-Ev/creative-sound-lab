@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {Link} from "react-router-dom";
 import {axiosInstance} from "src/api/axiosInstance";
-import styles from "src/pages/admin/Auth/Auth.module.scss";
+import styles from "src/pages/admin/auth/Auth.module.scss";
 
 export function ForgotPassword() {
   const [email, setEmail] = useState<string>("");

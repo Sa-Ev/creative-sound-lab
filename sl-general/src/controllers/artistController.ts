@@ -12,6 +12,10 @@ export type ArtistWithLinks = {
   id: number;
   name: string;
   photoUrl: string;
+  photos?: string[] | null;
+  genre?: string | null;
+  languages?: string | null;
+  country?: string | null;
   description: string;
   createdAt: Date;
   updatedAt: Date;

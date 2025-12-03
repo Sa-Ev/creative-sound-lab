@@ -14,7 +14,7 @@ export const dispatchLoginEvent = (): void => {
 
 // Sending logout event
 export const dispatchLogoutEvent = (): void => {
-  // Очистка sessionStorage
+  // Clear sessionStorage
   sessionStorage.removeItem("adminToken");
   sessionStorage.removeItem("adminInfo");
   window.dispatchEvent(authEvents.logout);

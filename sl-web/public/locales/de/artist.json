@@ -1,0 +1,30 @@
+{
+  "artist": {
+    "loading": "Künstlerdaten werden geladen...",
+    "backToList": "Zurück zur Künstlerliste",
+    "description": "Beschreibung",
+    "errors": {
+      "title": "Fehler",
+      "idNotFound": "Künstler-ID nicht gefunden",
+      "loadFailed": "Fehler beim Laden der Künstlerdaten",
+      "notFound": "Künstler nicht gefunden"
+    },
+    "carousel": {
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "goTo": "Gehe zu Bild"
+    },
+    "booking": {
+      "title": "Buchen Sie einen Auftragnehmer für Ihr Projekt",
+      "description": "Wir arbeiten ausschließlich mit bewährten Top-Künstlern zusammen. Buchen Sie einen Künstler und kreieren Sie einen Sound, der einer professionellen Bühne würdig ist.",
+      "button": "Buchen Sie einen Künstler"
+    },
+    "social": {
+      "title": "Hören Sie auf Plattformen"
+    }
+  },
+  "breadcrumbs": {
+    "home": "Startseite",
+    "artists": "Leistungen"
+  }
+}

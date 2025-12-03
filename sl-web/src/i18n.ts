@@ -10,7 +10,7 @@ void i18n
   .init({
     fallbackLng: "de",
     supportedLngs: ["de", "en"],
-    ns: ["common", "nav", "home", "about", "thankyou", "notFound"],
+    ns: ["common", "nav", "home", "about", "thankyou", "notFound", "artist"],
     defaultNS: "common",
     detection: {
       order: ["localStorage", "navigator"],

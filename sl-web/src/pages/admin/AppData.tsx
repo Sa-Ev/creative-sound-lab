@@ -1,9 +1,9 @@
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {axiosInstance} from "src/api/axiosInstance";
-import {Login} from "src/pages/admin/Auth/Login";
-import {Register} from "src/pages/admin/Auth/Register";
-import styles from "src/pages/admin/Auth/Auth.module.scss";
+import {Login} from "src/pages/admin/auth/Login";
+import {Register} from "src/pages/admin/auth/Register";
+import styles from "src/pages/admin/auth/Auth.module.scss";
 
 /**
  * Main component for admin login and registration

@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import {axiosInstance} from "src/api/axiosInstance";
-import styles from "src/pages/admin/Auth/Auth.module.scss";
+import styles from "src/pages/admin/auth/Auth.module.scss";
 
 const MIN_PASSWORD_LENGTH = 8;
 const PASSWORD_STRENGTH_LEVELS = {

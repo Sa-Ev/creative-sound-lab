@@ -6,10 +6,10 @@ import {Header} from "src/components/header/Header";
 import {ProtectedRoute} from "src/components/ProtectedRoute";
 import {AboutPage} from "src/pages/about/AboutPage";
 import {AppData} from "src/pages/admin/AppData";
-import {ChangePassword} from "src/pages/admin/Auth/ChangePassword";
-import {ForgotPassword} from "src/pages/admin/Auth/ForgotPassword";
-import {CreateObject} from "src/pages/admin/CreateObject/CreateObject";
-import {ArtistDetailPage} from "src/pages/artist/ArtistDetailPage";
+import {ChangePassword} from "src/pages/admin/auth/ChangePassword";
+import {ForgotPassword} from "src/pages/admin/auth/ForgotPassword";
+import {CreateObject} from "src/pages/admin/createObject/CreateObject";
+import {ArtistPage} from "src/pages/artist/ArtistPage";
 import {BookArtistPage} from "src/pages/bookArtist/BookArtistPage";
 import {ContactsPage} from "src/pages/contacts/ContactsPage";
 import {HomePage} from "src/pages/homepage/Homepage";
@@ -108,7 +108,7 @@ export function App() {
           />
           <Route
             path={PATHS.artist}
-            element={<ArtistDetailPage />}
+            element={<ArtistPage />}
           />
           <Route
             path={PATHS.contacts}

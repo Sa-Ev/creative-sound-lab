@@ -1,6 +1,6 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import styles from 'src/components/AboutUsSectionTwo/AboutUsSectionTwo.module.scss';
+import React from "react";
+import {useTranslation} from "react-i18next";
+import styles from "src/components/AboutUsSectionTwo/AboutUsSectionTwo.module.scss";
 
 export function AboutUsSectionTwo() {
   const {t: translate} = useTranslation("about");

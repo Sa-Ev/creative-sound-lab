@@ -3,17 +3,17 @@
 // Контейнер кнопки Admin
 .adminDropdown {
   position: fixed;
-  top:102px;// Под Header (высота Header ~100px + отступ)
+  top: $space-16;
   right: $space-8;
   z-index: $z-modal;
 
-  @include respond(lg) {
-    top: 80px;
-    right: $space-6;
-  }
+  // @include respond(lg) {
+  //   top: $space-16;
+  //   right: $space-6;
+  // }
 
   @include respond(sm) {
-    top: 70px;
+    top: $space-16;
     right: $space-4;
   }
 }
@@ -23,7 +23,7 @@
   padding: $space-2 $space-4;
   background-color: $color-background-main;
   color: $color-text-primary;
-  border: 3px solid $color-text-primary;
+  border: $border-width-m solid $color-brand-accent;
   border-radius: $radius-md;
   font-size: 16px;
   font-weight: 600;

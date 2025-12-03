@@ -3,7 +3,7 @@ import {Link, useNavigate} from "react-router-dom";
 import {axiosInstance} from "src/api/axiosInstance";
 import {dispatchLoginEvent, setupAutoLogout} from "src/services/authService";
 import {logger} from "src/utils/logger";
-import styles from "src/pages/admin/Auth/Auth.module.scss";
+import styles from "src/pages/admin/auth/Auth.module.scss";
 
 export function Login() {
   const [login, setLogin] = useState<string>("");
