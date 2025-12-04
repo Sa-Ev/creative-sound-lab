@@ -1,10 +1,41 @@
-$color-background-main: #000;
-$color-background-surface: #0b0b0b;
+// ===================== Colors =====================
+$color-background-main: #010102;
+$color-background-surface: #111212;
 $color-text-primary: #fff;
 $color-text-secondary: #363636;
 $color-brand-accent: #d713fa;
 $color-overlay-dark: rgb(0 0 0 / 60%);
-$hover-darken-amount: 20%;
+
+// ===================== Additional Colors from Figma =====================
+
+// Brand and accent tones
+$color-brand-accent-figma: #ba13d8;
+$color-accent-warm: #e4ab02;
+
+// Extended neutrals
+$color-gray-figma: #5d5d5d;
+$color-background-extra-dark: #111212;
+$color-background-deep-black: #010102;
+
+// Gradients
+$color-gradient-accent: linear-gradient(90deg, #ba13d8 0%, #e4ab02 100%);
+
+// Overlays
+$color-overlay-40: rgb(1 1 2 / 40%); // 40% overlay
+
+// Utility color (white)
+$color-white-figma: #fff;
+
+// ===================== Typography =====================
+$font-family-base: "Inter", sans-serif;
+$font-family-main: "Inter", sans-serif;
+
+// Font feature improvements (для Inter, как в футере)
+$font-synthesis-none: none;
+$font-feature-settings-main: "cv11", "ss01";
+$font-variation-settings-main: "slnt" 0;
+
+// Font sizes
 $font-size-xxl: 60px;
 $font-size-xl: 50px;
 $font-size-l: 40px;
@@ -14,14 +45,24 @@ $font-size-sl: 18px;
 $font-size-sm: 16px;
 $font-size-ss: 14px;
 $font-size-ssx: 12px;
+
+// Font weights
 $font-weight-regular: 400;
 $font-weight-normal: 500;
 $font-weight-medium: 600;
 $font-weight-bold: 700;
+
+// Line heights
 $line-height-heading: 60px;
 $line-height-md: 1.4;
 $line-height-base: 1.5;
+$line-height-tight: 27px;
+$line_height-sm: 18px;
+
+// Letter spacing
 $letter-spacing-md: 2%;
+
+// ===================== Spacing =====================
 $space-1: 4px;
 $space-2: 8px;
 $space-3: 12px;
@@ -36,45 +77,98 @@ $space-11: 60px;
 $space-12: 80px;
 $space-13: 100px;
 $space-14: 120px;
+
+// ===================== Layout =====================
 $container-max: 1320px;
 $container-max-wide: 1440px;
 $container-pad-desktop: 60px;
 $container-pad-tablet: 24px;
 $container-pad-mobile: 16px;
+
+// ===================== Header =====================
 $header-width-desktop: 155px;
 $header-width-tablet: 118px;
 $header-width-mobile: 118px;
+
+// Header heights
+$header-height-desktop: 150px;
+$header-height-tablet: 120px;
+$header-height-mobile: 120px;
+
+// Logo sizes
+$header-logo-height-desktop: 60px;
+$header-logo-height-tablet: 46px;
+$header-logo-height-mobile: 39px;
+
+// Burger sizes
+$header-burger-width: 40px;
+$header-burger-height: 36px;
+$header-burger-gap: 6px;
+$header-burger-line-width: 24px;
+$header-burger-line-height: 2px;
+
+// ===================== Drawer Menu =====================
+$drawer-width-tablet: 374px;
+$drawer-height-tablet: 522px;
+$drawer-width-mobile: 279px;
+$drawer-height-mobile: 477px;
+
+// ===================== Hero =====================
 $hero-height-desktop: 750px;
 $hero-height-tablet: 295px;
 $hero-height-mobile: 280px;
+
+// ===================== Cart =====================
 $cart-height-desktop: 350px;
 $cart-width-desktop: 500px;
-$radius-sm: 6px;
-$radius-md: 8px;
-$radius-lg: 12px;
-$border-radius-l: 16px;
-$border-width-sm: 1px;
-$z-header: 1000;
-$z-overlay: 1100;
-$z-modal: 1200;
-$z-base: 0;
-$z-content: 1;
-$z-floating: 2;
-$z-background: -1;
-$transition-fast: 0.2s ease;
-$transition-base: 0.25s ease;
-$transition-slow: 0.3s ease;
-$shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
-$shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
-$shadow-lg: -8px 0 24px rgb(0 0 0 / 35%);
+
+// ===================== Footer =====================
+$footer-left-min: 280px;
+$footer-left-max: 400px;
+$footer-logo-width: 118px;
+$footer-logo-height: 46px;
+
+// ===================== Buttons =====================
 $button-height-md: 40px;
 $button-gap: $space-2;
 $button-padding-y: $space-2;
 $button-padding-x: $space-4;
 $button-width-md: 170px;
-$footer-left-min: 280px;
-$footer-left-max: 400px;
-$footer-logo-width: 118px;
-$footer-logo-height: 46px;
+
+// ===================== Border & Radius =====================
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$border-radius-l: 16px;
+$border-width-sm: 1px;
+
+// ===================== Icon =====================
 $icon-size-md: 20px;
-$line_height-sm: 18px;
+
+// ===================== Z-index =====================
+$z-base: 0;
+$z-content: 1;
+$z-floating: 2;
+$z-background: -1;
+$z-header: 1000;
+$z-overlay: 1100;
+$z-modal: 1200;
+
+// ===================== Transitions =====================
+$transition-fast: 0.2s ease;
+$transition-base: 0.25s ease;
+$transition-slow: 0.3s ease;
+
+// ===================== Shadows =====================
+$shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
+$shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
+$shadow-lg: -8px 0 24px rgb(0 0 0 / 35%);
+
+// ===================== Misc =====================
+$hover-darken-amount: 20%;
+
+// ===================== Font Rendering Optimization (Inter) =====================
+
+$font-smoothing-webkit: antialiased;
+$font-smoothing-moz: grayscale;
+$text-rendering-optimized: optimizelegibility;

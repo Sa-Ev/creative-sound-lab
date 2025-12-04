@@ -86,3 +86,9 @@
     }
   }
 }
+
+@mixin text-smooth {
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
