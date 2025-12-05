@@ -1,0 +1,139 @@
+@use "src/styles/mixins" as mixin;
+@use "src/styles/main" as *;
+
+.card {
+  margin: $card-margin-desktop-factor;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: $card-height-desktop-factor;
+  width: $card-width-desktop-factor;
+  scroll-snap-align: center;
+  flex-shrink: 0;
+}
+
+.header {
+  margin: $card-header-margin-factor;
+}
+
+.photoWrapper {
+  width: $card-photo-wrapper-size-factor;
+  height: $card-photo-wrapper-size-factor;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: $card-photo-whapper-margin-bottom-factor;
+}
+
+.authorPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.authorInfo {
+  margin-bottom: $card-photo-whapper-margin-bottom-factor;
+}
+
+.authorName {
+  font-family: Inter, sans-serif;
+  margin-bottom: $card-photo-whapper-margin-bottom-factor;
+  font-size: $font-sm-factor;
+  font-weight: bold;
+}
+
+.authorTitle {
+  font-family: Inter, sans-serif;
+  @include inter-font-feature;
+
+  font-size: $font-ss-factor;
+  color: #666;
+  margin: $card-author-title-margin-top-factor 0 0;
+}
+
+.commentText {
+  font-family: Inter, sans-serif;
+  @include inter-font-feature;
+
+  font-size: $font-s-factor;
+  color: #333;
+  margin-top: $card-margin-desktop-factor;
+}
+
+.ratingWrapper {
+  margin-top: $card-raiting-margin-top-factor;
+}
+
+// --------------------- Media Queries (LLG 800px-576px) ------------------ //
+@include respond(llg) {
+  .card {
+    margin: $card-margin-tablet-factor;
+    height: $card-height-tablet-factor;
+    width: $card-width-tablet-factor;
+  }
+
+  .header {
+    margin: $card-header-margin-factor-tablet;
+  }
+
+  .photoWrapper {
+    width: $card-photo-wrapper-size-tablet-factor;
+    height: $card-photo-wrapper-size-tablet-factor;
+    margin-bottom: $card-photo-margin-bottom-factor-tablet;
+  }
+
+  .authorInfo {
+    margin-bottom: $card-photo-margin-bottom-factor-tablet;
+  }
+
+  .authorName {
+    font-size: $font-sm-factor-tablet;
+    margin-bottom: $card-photo-margin-bottom-factor-tablet;
+  }
+
+  .authorTitle {
+    font-size: $font-ss-factor-tablet;
+  }
+
+  .commentText {
+    font-size: $font-s-factor-tablet;
+    margin-top: $card-margin-tablet-factor;
+  }
+}
+
+// --------------------- Media Queries (SM 576px and below) ------------------ //
+@include respond(sm) {
+  .card {
+    margin: $card-margin-mobile-factor;
+    height: $card-height-mobile-factor;
+    width: $card-width-mobile-factor;
+  }
+
+  .header {
+    margin: $card-header-margin-factor-mobile;
+  }
+
+  .photoWrapper {
+    width: $card-photo-wrapper-size-mobile-factor;
+    height: $card-photo-wrapper-size-mobile-factor;
+    margin-bottom: $card-photo-margin-bottom-factor-mobile;
+  }
+
+  .authorInfo {
+    margin-bottom: $card-photo-margin-bottom-factor-mobile;
+  }
+
+  .authorName {
+    font-size: $font-sm-factor-mobile;
+    margin-bottom: $card-photo-margin-bottom-factor-mobile;
+  }
+
+  .authorTitle {
+    font-size: $font-ss-factor-mobile;
+  }
+
+  .commentText {
+    font-size: $font-s-factor-mobile;
+    margin-top: $card-margin-mobile-factor;
+  }
+}

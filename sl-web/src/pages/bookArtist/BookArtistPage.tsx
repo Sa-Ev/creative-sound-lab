@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import heroFoto from "src/assets/images/sl_artist.avif";
 import {PATHS} from "src/routes/routes";
@@ -11,6 +12,7 @@ interface Artist {
 }
 
 export function BookArtistPage() {
+  const {t} = useTranslation("bookArtist");
   const [artists, setArtists] = useState<Artist[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -21,11 +23,11 @@ export function BookArtistPage() {
       try {
         const apiUrl = import.meta.env.VITE_API_URL;
         if (!apiUrl) {
-          throw new Error("API URL ist nicht konfiguriert");
+          throw new Error(t("errors.apiUrlNotConfigured"));
         }
         const response = await fetch(`${apiUrl}/artists`);
         if (!response.ok) {
-          throw new Error("Fehler beim Laden der Künstler");
+          throw new Error(t("errors.loadingArtists"));
         }
         const data = await response.json();
         setArtists(data);
@@ -36,19 +38,21 @@ export function BookArtistPage() {
       }
     }
     fetchArtists();
-  }, []);
+  }, [t]);
 
   if (loading) {
     return (
       <p>
-        Lade Künstler....
+        {t("loading.artists")}
       </p>
     );
   }
+
   if (error) {
     return (
       <p>
-        Fehler:
+        {t("errors.error")}
+        {" "}
         {error}
       </p>
     );
@@ -59,19 +63,19 @@ export function BookArtistPage() {
       <div className={styles.hero}>
         <img
           src={heroFoto}
-          alt="Hero"
+          alt={t("hero.alt")}
           className={styles.heroImage}
         />
         <h1 className={styles.heroTitle}>
-          Künstler
+          {t("artists.title")}
         </h1>
       </div>
 
       <h6 className={styles.text}>
-        Beispiele unserer Arbeit
+        {t("artists.examples")}
       </h6>
       <h1 className={styles.title}>
-        Künstler
+        {t("artists.title")}
       </h1>
 
       <div className={styles.grid}>
@@ -83,13 +87,13 @@ export function BookArtistPage() {
             <div className={styles.imageWrapper}>
               <img
                 src={artist.photoUrl}
-                alt={`Foto von ${artist.name}`}
+                alt={t("artists.photoAlt", {name: artist.name})}
                 className={styles.photo}
                 loading="lazy"
               />
               <div className={styles.overlay}>
                 <p className={styles.hoverText}>
-                  Biografie, Musik und die Möglichkeit, den Künstler für Ihr Event zu buchen – alles auf einen&nbsp;Klick.
+                  {t("artists.hoverText")}
                 </p>
                 <button
                   className={styles.button}
@@ -97,7 +101,7 @@ export function BookArtistPage() {
                     navigate(PATHS.artist.replace(":id", artist.id.toString()))
                   }
                 >
-                  Mehr & Booking
+                  {t("artists.moreAndBooking")}
                 </button>
               </div>
               <h2 className={styles.name}>

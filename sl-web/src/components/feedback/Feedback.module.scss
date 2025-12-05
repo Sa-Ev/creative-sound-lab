@@ -1,0 +1,144 @@
+@use "src/styles/mixins" as mixin;
+@use "src/styles/main" as *;
+
+.feedbackSection {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 $home-feedback-margin-left-right-desktop-factor
+    $home-feedback-margin-bottom-desktop-factor;
+}
+
+.feedbackGrid {
+  display: flex;
+  width: 100%;
+}
+
+.sliderControls {
+  gap: $controls-padding-factor-desktop;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: $feedback-slider-margin-top-desktop-factor;
+}
+
+.scrollButton {
+  position: static;
+  top: unset;
+  transform: none;
+  width: $scroll-button-size-factor;
+  height: $scroll-button-size-factor;
+  border-radius: 8px;
+  background-color: white;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  z-index: 1;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+
+  .arrowIcon {
+    width: $arrow-icon-size-factor-desktop;
+    height: $arrow-icon-size-factor-desktop;
+    display: block;
+    margin: auto;
+  }
+
+  &:hover {
+    background-color: black;
+    border-color: black;
+
+    .arrowIcon {
+      filter: invert(1) grayscale(100%) brightness(200%);
+    }
+  }
+}
+
+.sliderContainer {
+  width: $slider-width-factor;
+  height: $runner-size-factor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.track {
+  position: relative;
+  height: $track-height-factor;
+  background-color: #ccc;
+  width: 100%;
+  border-radius: $track-height-factor / 2;
+  cursor: pointer;
+}
+
+.runner {
+  position: absolute;
+  top: 50%;
+  background-color: var(--color-primary, $color-background-surface);
+  box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+  transition: transform 0.3s ease-out;
+  width: $runner-size-factor;
+  height: $runner-size-factor;
+  border-radius: 50%;
+}
+
+/* ------------------ Media Queries (LLG 800-576px) ------------------ */
+
+@include respond(llg) {
+  .feedbackSection {
+    margin: 0 $home-feedback-margin-left-right-tablet-factor
+      $home-feedback-margin-bottom-tablet-factor;
+
+    *.feedbackGrid {
+      gap: $home-feedback-between-card-tablet-factor;
+    }
+  }
+
+  .scrollButton {
+    width: $scroll-button-size-factor-tablet;
+    height: $scroll-button-size-factor-tablet;
+
+    .arrowIcon {
+      width: $arrow-icon-size-factor-tablet;
+      height: $arrow-icon-size-factor-tablet;
+      display: block;
+      margin: auto;
+    }
+  }
+}
+
+// ------------------ Media Queries (SM 575px and below) ------------------ //
+
+@include respond(sm) {
+  .feedbackSection {
+    overflow: hidden;
+    margin: 0 $home-feedback-margin-left-right-mobile-factor
+      $home-feedback-margin-bottom-mobile-factor;
+  }
+
+  .feedbackGrid {
+    gap: $home-feedback-between-card-mobile-factor;
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .sliderControls {
+    gap: $controls-padding-factor-mobile;
+    margin-top: $feedback-slider-margin-top-mobile-factor;
+  }
+
+  .scrollButton {
+    width: $scroll-button-size-factor-mobile;
+    height: $scroll-button-size-factor-mobile;
+
+    .arrowIcon {
+      width: $arrow-icon-size-factor-mobile;
+      height: $arrow-icon-size-factor-mobile;
+      display: block;
+      margin: auto;
+    }
+  }
+}

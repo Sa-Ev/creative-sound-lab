@@ -4,7 +4,8 @@ import titleImage from "src/assets/images/AboutUs_1.avif";
 import {AboutUsGallery} from "src/components/aboutUsGallery/AboutUsGallery";
 import {AboutUsSectionOne} from "src/components/aboutUsSectionOne/AboutUsSectionOne";
 import {AboutUsSectionTwo} from "src/components/aboutUsSectionTwo/AboutUsSectionTwo";
-import styles from "src/pages/About/AboutPage.module.scss";
+import {RevealWrapper} from "src/components/revealWrapper/RevealWrapper";
+import styles from "src/pages/about/AboutPage.module.scss";
 
 export function AboutPage() {
   const {t: translate} = useTranslation("about");
@@ -38,12 +39,15 @@ export function AboutPage() {
           {pageTitle}
         </p>
       </div>
-
-      <AboutUsSectionOne />
-
-      <AboutUsSectionTwo />
-
-      <AboutUsGallery />
+      <RevealWrapper direction="right">
+        <AboutUsSectionOne />
+      </RevealWrapper>
+      <RevealWrapper direction="left">
+        <AboutUsSectionTwo />
+      </RevealWrapper>
+      <RevealWrapper direction="right">
+        <AboutUsGallery />
+      </RevealWrapper>
     </div>
   );
 }

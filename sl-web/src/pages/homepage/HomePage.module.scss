@@ -1,3 +1,77 @@
+@use "src/styles/mixins" as mixin;
+@use "src/styles/main" as *;
+
 .Home-page {
   display: block;
+}
+
+.UnderTitle {
+  margin: $undertitel-margin-top-desktop-factor auto
+    $undertitel-margin-bottom-desktop-factor auto;
+  text-align: center;
+  width: 100%;
+  font-weight: $font-weight-medium;
+}
+
+.UnderTitlep1 {
+  font-family: Inter, sans-serif;
+  margin: 0;
+  font-size: $font-ms-factor;
+  color: $color-text-grey;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-base;
+}
+
+.UnderTitleLink {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.UnderTitlep2 {
+  font-family: Montserrat, sans-serif;
+  font-weight: $font-weight-normal;
+  margin: 0;
+  font-size: $font-ml-factor;
+  color: $color-text-secondary;
+}
+
+.PartnerContainer {
+  display: flex;
+  gap: $partner-gap-desktop-factor;
+  margin-top: $partner-margin-top-desktop-factor;
+}
+
+/* ------------------ Media Queries (LLG) ------------------ */
+
+@include respond(llg) {
+  .UnderTitle {
+    margin: $undertitel-margin-top-tablet-factor auto
+      $undertitel-margin-bottom-tablet-factor auto;
+  }
+
+  .UnderTitlep1 {
+    font-size: $font-s-factor-tablet;
+  }
+
+  .UnderTitlep2 {
+    font-size: $font-m-factor-tablet;
+  }
+}
+
+/* ------------------ Media Queries (SM) ------------------ */
+
+@include respond(sm) {
+  .UnderTitle {
+    margin: $undertitel-margin-top-mobile-factor auto
+      $undertitel-margin-bottom-mobile-factor auto;
+  }
+
+  .UnderTitlep1 {
+    font-size: $font-s-factor-mobile;
+  }
+
+  .UnderTitlep2 {
+    font-size: $font-m-factor-mobile;
+  }
 }

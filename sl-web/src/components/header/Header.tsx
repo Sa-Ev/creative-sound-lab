@@ -73,7 +73,7 @@ export function Header() {
             {t("services")}
           </NavLink>
           <NavLink
-            to={buildPath("projects")}
+            to={buildPath("artists")}
             className={linkClass}
           >
             {t("projects")}
@@ -157,7 +157,7 @@ export function Header() {
               {t("services")}
             </NavLink>
             <NavLink
-              to={buildPath("projects")}
+              to={buildPath("artists")}
               className={linkClass}
             >
               {t("projects")}

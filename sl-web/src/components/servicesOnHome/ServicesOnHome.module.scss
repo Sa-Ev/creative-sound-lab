@@ -1,0 +1,108 @@
+@use "src/styles/mixins" as mixin;
+@use "src/styles/main" as *;
+
+.servicesContainer {
+  margin: 0 $home-services-margin-left-right-desktop-factor;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, $home-services-cart-width-factor);
+  grid-template-rows: repeat(2, $home-services-cart-height-factor);
+  gap: $home-services-gap-desktop-factor;
+  justify-content: center;
+}
+
+.cardLink {
+  display: block;
+  text-decoration: none;
+  overflow: hidden;
+  border-radius: $space-4;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  font-family: Montserrat, sans-serif;
+  position: absolute;
+  bottom: $home-services-cart-titel-bottom-factor;
+  left: $home-services-cart-titel-left-right-factor;
+  right: $home-services-cart-titel-left-right-factor;
+  color: $color-text-primary;
+  font-size: $font-m-factor;
+  font-weight: $font-weight-medium;
+  pointer-events: none;
+}
+
+/* ------------------ Media Queries (LLG 800px-576px) ------------------ */
+
+@include respond(llg) {
+  *.servicesContainer {
+    margin: 0 $home-services-margin-left-right-tablet-factor;
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, $home-services-cart-width-tablet-factor);
+    grid-template-rows: repeat(3, $home-services-cart-height-tablet-factor);
+  }
+
+  .caption {
+    font-family: Montserrat, sans-serif;
+    position: absolute;
+    bottom: $home-services-cart-titel-bottom-tablet-factor;
+    left: $home-services-cart-titel-left-right-tablet-factor;
+    right: $home-services-cart-titel-left-right-tablet-factor;
+    color: $color-text-primary;
+    font-size: $font-m-factor-tablet;
+    font-weight: $font-weight-medium;
+    pointer-events: none;
+  }
+}
+
+/* ------------------ Media Queries (SM) ------------------ */
+
+@include respond(sm) {
+  .servicesContainer {
+    margin: 0 $home-services-margin-left-right-mobile-factor;
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(1, $home-services-cart-width-mobile-factor);
+    grid-template-rows: repeat(6, $home-services-cart-height-mobile-factor);
+  }
+
+  .caption {
+    font-family: Montserrat, sans-serif;
+    position: absolute;
+    bottom: $home-services-cart-titel-bottom-mobile-factor;
+    left: $home-services-cart-titel-left-right-mobile-factor;
+    right: $home-services-cart-titel-left-right-mobile-factor;
+    color: $color-text-primary;
+    font-size: $font-m-factor-mobile;
+    font-weight: $font-weight-medium;
+    pointer-events: none;
+  }
+}

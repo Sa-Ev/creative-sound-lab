@@ -1,5 +1,15 @@
 {
   "hero": {
-    "title": "TLSG – where your musical dreams come true."
-  }
+    "title": "TLSG - where your musical dreams come true."
+  },
+  "undertitle1": "what we do",
+  "undertitle2": "Services",
+  "Leistungen1_caption": "Recording studio",
+  "Leistungen2_caption": "Video production",
+  "Leistungen3_caption": "Digital & web",
+  "Leistungen4_caption": "Songwriting & special songs",
+  "Leistungen5_caption": "Booking & events",
+  "Leistungen6_caption": "Release distribution",
+  "undertitle3": "Customer reviews",
+  "undertitle4": "What our customers say about us"
 }
