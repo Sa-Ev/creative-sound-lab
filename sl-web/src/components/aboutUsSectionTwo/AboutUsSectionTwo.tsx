@@ -1,6 +1,8 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import styles from "src/components/AboutUsSectionTwo/AboutUsSectionTwo.module.scss";
+import section2Image from "src/assets/images/AboutUs_3.avif";
+import {BackgroundTextOverlay} from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay";
+import styles from "src/components/aboutUsSectionTwo/AboutUsSectionTwo.module.scss";
 
 export function AboutUsSectionTwo() {
   const {t: translate} = useTranslation("about");
@@ -25,11 +27,7 @@ export function AboutUsSectionTwo() {
   return (
     <div className={styles.Section2}>
       <div className={styles.Section2Content}>
-        <img
-          className={styles.Section2BackgroundImage}
-          src="src/assets/images/AboutUs_BackgroundText.avif"
-          alt="BackgroundText"
-        />
+        <BackgroundTextOverlay className={styles.Section2BackgroundImage} />
         <div className={styles.Section2TitleTexth1}>
           {Section2Headding}
         </div>
@@ -41,11 +39,12 @@ export function AboutUsSectionTwo() {
       </div>
       <div className={styles.Section2ImageContainer}>
         <img
-          src="src/assets/images/AboutUs_3.avif"
+          src={section2Image}
           alt="Section2_img"
           className={styles.Section2Image}
         />
       </div>
     </div>
+
   );
 }

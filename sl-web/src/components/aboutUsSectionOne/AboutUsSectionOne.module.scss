@@ -26,6 +26,7 @@
 .Section1Content {
   height: 100%;
   font-family: Inter, sans-serif;
+
   @include inter-font-feature;
 
   flex: 1 1 60%;
@@ -71,6 +72,7 @@
 
 .Section1Text {
   font-family: Inter, sans-serif;
+
   @include inter-font-feature;
 
   font-size: $font-sm-factor;

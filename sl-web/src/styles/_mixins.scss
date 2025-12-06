@@ -47,6 +47,7 @@
 @mixin radius($size: $radius-md) {
   border-radius: $size;
 }
+
 @mixin inter-font-feature {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -55,6 +56,7 @@
   font-feature-settings: "cv11", "ss01";
   font-variation-settings: "slnt" 0;
 }
+
 @mixin shadow($level: md) {
   @if $level == sm {
     box-shadow: $shadow-sm;

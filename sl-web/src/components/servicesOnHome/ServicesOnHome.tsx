@@ -1,42 +1,47 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
+import Bookingevents from "src/assets/images/Bookingevents.avif";
+import Digitalweb from "src/assets/images/digitalweb.avif";
+import Releasedistribution from "src/assets/images/Releasedistribution.avif";
+import Songwritting from "src/assets/images/Songwritting.avif";
+import Tonnstudio from "src/assets/images/Tonnstudio.avif";
+import Videoproduction from "src/assets/images/Videoproduction.avif";
 import styles from "src/components/servicesOnHome/ServicesOnHome.module.scss";
 
 const services = [
   {
     key: "Leistungen1_caption",
     link: "/services/ton-studio",
-    imageSrc: "src/assets/images/Tonnstudio.avif",
+    imageSrc: Tonnstudio,
   },
   {
     key: "Leistungen2_caption",
     link: "/services/video-production",
-    imageSrc: "src/assets/images/Videoproduction.avif",
+    imageSrc: Videoproduction,
   },
   {
     key: "Leistungen3_caption",
     link: "/services/digital-web",
-    imageSrc: "src/assets/images/digitalweb.avif",
+    imageSrc: Digitalweb,
   },
   {
     key: "Leistungen4_caption",
     link: "/services/song-writing",
-    imageSrc: "src/assets/images/Songwritting.avif",
+    imageSrc: Songwritting,
   },
   {
     key: "Leistungen5_caption",
     link: "/services/booking-events",
-    imageSrc: "src/assets/images/Bookingevents.avif",
+    imageSrc: Bookingevents,
   },
   {
     key: "Leistungen6_caption",
     link: "/services/release-distribution",
-    imageSrc: "src/assets/images/Releasedistribution.avif",
+    imageSrc: Releasedistribution,
   },
 ];
 
 export function ServicesOnHome() {
-
   const {t: translate} = useTranslation("home");
 
   return (
@@ -47,7 +52,6 @@ export function ServicesOnHome() {
             key={service.key}
             href={service.link}
             className={styles.cardLink}
-
           >
             <div className={styles.imageWrapper}>
 

@@ -44,6 +44,7 @@
 
 .authorTitle {
   font-family: Inter, sans-serif;
+
   @include inter-font-feature;
 
   font-size: $font-ss-factor;
@@ -53,6 +54,7 @@
 
 .commentText {
   font-family: Inter, sans-serif;
+
   @include inter-font-feature;
 
   font-size: $font-s-factor;

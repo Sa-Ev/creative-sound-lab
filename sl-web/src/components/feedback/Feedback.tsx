@@ -7,40 +7,48 @@ import {FeedbackItem} from "src/components/feedback/Types";
 import styles from "src/components/feedback/Feedback.module.scss";
 
 const PERCENT_CONVERSION_FACTOR = 100;
+const MINIMUM_DISPLAY_COUNT = 1;
+const DEFAULT_ITEMS_TO_SHOW = 3;
+const SWIPE_THRESHOLD_PIXELS = 50;
+const INITIAL_INDEX = 0;
+
 const typedFeedbacks: FeedbackItem[] = allFeedbacks as FeedbackItem[];
 
 const getRunnerPosition = (currentIndex: number, total: number): number => {
-  if (total <= 1) {
+  if (total <= MINIMUM_DISPLAY_COUNT) {
     return 0;
   }
 
-  return (currentIndex / (total - 1)) * PERCENT_CONVERSION_FACTOR;
+  return (currentIndex / (total - MINIMUM_DISPLAY_COUNT)) * PERCENT_CONVERSION_FACTOR;
 };
 
 export function Feedback() {
-  const [startIndex, setStartIndex] = useState(0);
-  const [touchStartX, setTouchStartX] = useState(0);
-  const itemsToShow = 3;
+  const [startIndex, setStartIndex] = useState(INITIAL_INDEX);
+  const [touchStartX, setTouchStartX] = useState(INITIAL_INDEX);
+  const itemsToShow = DEFAULT_ITEMS_TO_SHOW;
   const totalFeedbacks = typedFeedbacks.length;
-  const SWIPE_THRESHOLD = 50;
 
   const displayedFeedbacks: FeedbackItem[] = useMemo(() => {
     const feedbacks: FeedbackItem[] = [];
-    for (let i = 0; i < itemsToShow; i++) {
+
+    for (let i = INITIAL_INDEX; i < itemsToShow; i++) {
       const index = (startIndex + i) % totalFeedbacks;
-      feedbacks.push(typedFeedbacks[index]);
+
+      if (typedFeedbacks[index]) {
+        feedbacks.push(typedFeedbacks[index]);
+      }
     }
 
     return feedbacks;
   }, [startIndex, totalFeedbacks, itemsToShow]);
 
   const handleNext = () => {
-    setStartIndex((prevIndex) => (prevIndex + 1) % totalFeedbacks);
+    setStartIndex((prevIndex) => (prevIndex + MINIMUM_DISPLAY_COUNT) % totalFeedbacks);
   };
 
   const handlePrev = () => {
     setStartIndex((prevIndex) => {
-      return (prevIndex - 1 + totalFeedbacks) % totalFeedbacks;
+      return (prevIndex - MINIMUM_DISPLAY_COUNT + totalFeedbacks) % totalFeedbacks;
     });
   };
 
@@ -49,25 +57,23 @@ export function Feedback() {
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === 0) {
+    if (touchStartX === INITIAL_INDEX) {
       return;
     }
 
     const touchEndX = e.changedTouches[0].clientX;
     const deltaX = touchStartX - touchEndX;
 
-    if (deltaX > SWIPE_THRESHOLD) {
-      // Свайп влево (Next)
+    if (deltaX > SWIPE_THRESHOLD_PIXELS) {
       handleNext();
-    } else if (deltaX < -SWIPE_THRESHOLD) {
-      // Свайп вправо (Prev)
+    } else if (deltaX < -SWIPE_THRESHOLD_PIXELS) {
       handlePrev();
     }
 
-    setTouchStartX(0);
+    setTouchStartX(INITIAL_INDEX);
   };
 
-  if (totalFeedbacks === 0) {
+  if (totalFeedbacks === INITIAL_INDEX) {
     return (
       <div>
         no feedbacks
@@ -84,9 +90,9 @@ export function Feedback() {
     const clickX = e.clientX - rect.left;
     const trackWidth = rect.width;
 
-    const newIndex = Math.round((clickX / trackWidth) * (totalFeedbacks - 1));
+    const newIndex = Math.round((clickX / trackWidth) * (totalFeedbacks - MINIMUM_DISPLAY_COUNT));
 
-    if (newIndex >= 0 && newIndex < totalFeedbacks) {
+    if (newIndex >= INITIAL_INDEX && newIndex < totalFeedbacks) {
       setStartIndex(newIndex);
     }
   };
@@ -145,7 +151,6 @@ export function Feedback() {
             className={styles.arrowIcon}
           />
         </button>
-
       </div>
     </div>
   );

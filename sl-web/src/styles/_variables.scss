@@ -175,8 +175,7 @@ $runner-size: 16;
 $track-height: 4;
 $scroll-button-size: 48;
 $controls-padding: 60;
-$controls-total-width: $slider-width + ($controls-padding * 2) +
-  ($scroll-button-size * 2);
+$controls-total-width: $slider-width + ($controls-padding * 2) + ($scroll-button-size * 2);
 
 // -----------------feedback-card----------------//
 
@@ -236,12 +235,10 @@ $absolut-font-size-ml: 40;
 $home-services-margin-left-right-desktop-factor: (
     $home-services-margin-left-right-desktop / $desktop-width
   ) * 100vw;
-$home-services-gap-desktop-factor: ($home-services-gap-desktop / $desktop-width) *
-  100vw;
-$home-services-cart-height-factor: ($home-services-cart-height / $desktop-width) *
-  100vw;
-$home-services-cart-width-factor: ($home-services-cart-width / $desktop-width) *
-  100vw;
+$home-services-gap-desktop-factor: ($home-services-gap-desktop / $desktop-width) * 100vw;
+$home-services-cart-height-factor: ($home-services-cart-height / $desktop-width) * 100vw;
+$home-services-cart-width-factor: ($home-services-cart-width / $desktop-width
+  ) * 100vw;
 $home-services-cart-titel-bottom-factor: (
     $home-services-cart-titel-bottom / $desktop-width
   ) * 100vw;
@@ -263,8 +260,8 @@ $feedback-slider-margin-top-desktop-factor: (
 $arrow-icon-size-factor-desktop: ($arrow-icon-size / $desktop-width) * 100vw;
 $runner-size-factor: ($runner-size / $desktop-width) * 100vw;
 $track-height-factor: ($track-height / $desktop-width) * 100vw;
-$card-photo-wrapper-size-factor: ($card-photo-wrapper-size / $desktop-width) *
-  100vw;
+$card-photo-wrapper-size-factor: ($card-photo-wrapper-size / $desktop-width
+  ) * 100vw;
 $card-photo-whapper-margin-bottom-factor: (
     $card-photo-whapper-margin-bottom / $desktop-width
   ) * 100vw;
@@ -272,8 +269,7 @@ $card-photo-padding-factor: ($card-photo-padding / $desktop-width) * 100vw;
 $card-author-title-margin-top-factor: (
     $card-author-title-margin-top / $desktop-width
   ) * 100vw;
-$card-raiting-margin-top-factor: ($card-raiting-margin-top / $desktop-width) *
-  100vw;
+$card-raiting-margin-top-factor: ($card-raiting-margin-top / $desktop-width) * 100vw;
 $card-margin-desktop-factor: ($card-margin-desktop / $desktop-width) * 100vw;
 $card-height-desktop-factor: ($card-height-desktop / $desktop-width) * 100vw;
 $card-width-desktop-factor: ($card-width-desktop / $desktop-width) * 100vw;
@@ -282,17 +278,10 @@ $partner-margin-top-desktop-factor: (
     $partner-margin-top-desktop / $desktop-width
   ) * 100vw;
 $partner-gap-desktop-factor: ($partner-gap-desktop / $desktop-width) * 100vw;
-$partner-logo-gap-desktop-factor: ($partner-logo-gap-desktop / $desktop-width) *
-  100vw;
-$partner-logo-margin-top-desktop-factor: (
-    $partner-logo-margin-top-desktop / $desktop-width
-  ) * 100vw;
-$partner-logo-margin-bottom-desktop-factor: (
-    $partner-logo-margin-bottom-desktop / $desktop-width
-  ) * 100vw;
-$partner-logo-image-size-desktop-factor: (
-    $partner-logo-image-size-desktop / $desktop-width
-  ) * 100vw;
+$partner-logo-gap-desktop-factor: ($partner-logo-gap-desktop / $desktop-width) * 100vw;
+$partner-logo-margin-top-desktop-factor: ($partner-logo-margin-top-desktop / $desktop-width) * 100vw;
+$partner-logo-margin-bottom-desktop-factor: ($partner-logo-margin-bottom-desktop / $desktop-width) * 100vw;
+$partner-logo-image-size-desktop-factor: ($partner-logo-image-size-desktop / $desktop-width) * 100vw;
 $partner-logo-title-width-desktop-factor: (
     $partner-logo-title-width-desktop / $desktop-width
   ) * 100vw;
@@ -319,8 +308,7 @@ $about-between-text-margin-factor-l-desktop: (
     $about-between-text-margin-l / $desktop-width
   ) * 100vw;
 $font-s-factor: ($absolut-font-size-s / $desktop-width) * 100vw;
-$about-cart-margin-factor-desktop: ($about-margin-cart-desktop / $desktop-width) *
-  100vw;
+$about-cart-margin-factor-desktop: ($about-margin-cart-desktop / $desktop-width) * 100vw;
 $absolut-font-size-factor-m: ($absolut-font-size-m / $desktop-width) * 100vw;
 $about-between-text-margin-factor-m: (
     $about-between-text-margin-m / $desktop-width
@@ -390,8 +378,7 @@ $home-feedback-between-card-tablet-factor: (
 $card-margin-tablet-factor: ($card-margin-tablet / $tablet-width) * 100vw;
 $card-height-tablet-factor: ($card-height-tablet / $tablet-width) * 100vw;
 $card-width-tablet-factor: ($card-width-tablet / $tablet-width) * 100vw;
-$card-header-margin-factor-tablet: ($card-header-margin-tablet / $tablet-width) *
-  100vw;
+$card-header-margin-factor-tablet: ($card-header-margin-tablet / $tablet-width) * 100vw;
 $card-photo-wrapper-size-tablet-factor: (
     $card-photo-wrapper-size-tablet / $tablet-width
   ) * 100vw;
@@ -418,10 +405,8 @@ $about-margin-factor-cart-between-tablet: (
 $about-between-text-margin-factor-l-tablet: (
     $about-between-text-margin-l / $tablet-width
   ) * 100vw;
-$about-cart-margin-factor-tablet: ($about-cart-margin-tablet / $tablet-width) *
-  100vw;
-$about-between-text-margin-factor-m-tablet: (
-    $about-between-text-margin-m / $tablet-width
+$about-cart-margin-factor-tablet: ($about-cart-margin-tablet / $tablet-width) * 100vw;
+$about-between-text-margin-factor-m-tablet: ($about-between-text-margin-m / $tablet-width
   ) * 100vw;
 $font-sm-factor-tablet: ($absolut-font-size-sm / $tablet-width) * 100vw;
 $font-ss-factor-tablet: ($absolut-font-size-ss / $tablet-width) * 100vw;
@@ -429,8 +414,7 @@ $font-l-factor-tablet: ($absolut-font-size-l / $tablet-width) * 100vw;
 $font-m-factor-tablet: ($absolut-font-size-m / $tablet-width) * 100vw;
 $font-ms-factor-tablet: ($absolut-font-size-ms / $tablet-width) * 100vw;
 $font-s-factor-tablet: ($absolut-font-size-s / $tablet-width) * 100vw;
-$undertitel-margin-top-tablet-factor: (
-    $undertitel-margin-top-tablet / $tablet-width
+$undertitel-margin-top-tablet-factor: ($undertitel-margin-top-tablet / $tablet-width
   ) * 100vw;
 $undertitel-margin-bottom-tablet-factor: (
     $undertitel-margin-bottom-tablet / $tablet-width
@@ -447,8 +431,7 @@ $gallery-height-picture-tablet-large-factor: (
 $gallery-height-picture-tablet-small-factor: (
     $gallery-height-picture-tablet-small / $tablet-width
   ) * 100vw;
-$gallery-margin-top-tablet-factor: ($gallery-margin-top-tablet / $tablet-width) *
-  100vw;
+$gallery-margin-top-tablet-factor: ($gallery-margin-top-tablet / $tablet-width) * 100vw;
 $gallery-margin-bottom-tablet-factor: (
     $gallery-margin-bottom-tablet / $tablet-width
   ) * 100vw;
@@ -475,21 +458,18 @@ $home-services-margin-left-right-mobile-factor: (
     $home-services-margin-left-right-mobile / $mobile-width
   ) * 100vw;
 $home-services-margin-bottom-mobile-factor: (
-    $home-services-margin-bottom-mobile/ $mobile-width
+    $home-services-margin-bottom-mobile / $mobile-width
   ) * 100vw;
 $home-services-cart-titel-bottom-mobile-factor: (
     $home-services-cart-titel-bottom / $mobile-width
   ) * 100vw;
-$home-services-cart-titel-left-right-mobile-factor: (
-    $home-services-cart-titel-left-right / $mobile-width
+$home-services-cart-titel-left-right-mobile-factor: ($home-services-cart-titel-left-right / $mobile-width
   ) * 100vw;
 $about-offset-factor-left-right-mobile: (
     $about-cart-padding-left-right-mobile / $mobile-width
   ) * 100vw;
-$about-cart-margin-factor-mobile: ($about-cart-margin-mobile / $mobile-width) *
-  100vw;
-$home-feedback-margin-left-right-mobile-factor: (
-    $home-feedback-margin-left-right-mobile / $mobile-width
+$about-cart-margin-factor-mobile: ($about-cart-margin-mobile / $mobile-width) * 100vw;
+$home-feedback-margin-left-right-mobile-factor: ($home-feedback-margin-left-right-mobile / $mobile-width
   ) * 100vw;
 $home-feedback-margin-bottom-mobile-factor: (
     $home-feedback-margin-bottom-mobile / $mobile-width
@@ -506,8 +486,7 @@ $arrow-icon-size-factor-mobile: ($arrow-icon-size / $mobile-width) * 100vw;
 $card-margin-mobile-factor: ($card-margin-mobile / $mobile-width) * 100vw;
 $card-height-mobile-factor: ($card-height-mobile / $mobile-width) * 100vw;
 $card-width-mobile-factor: ($card-width-mobile / $mobile-width) * 100vw;
-$card-header-margin-factor-mobile: ($card-header-margin-mobile / $mobile-width) *
-  100vw;
+$card-header-margin-factor-mobile: ($card-header-margin-mobile / $mobile-width) * 100vw;
 $card-photo-wrapper-size-mobile-factor: (
     $card-photo-wrapper-size-mobile / $mobile-width
   ) * 100vw;
@@ -556,8 +535,8 @@ $gallery-height-picture-mobile-large-factor: (
 $gallery-height-picture-mobile-small-factor: (
     $gallery-height-picture-mobile-small / $mobile-width
   ) * 100vw;
-$gallery-margin-top-mobile-factor: ($gallery-margin-top-mobile / $mobile-width) *
-  100vw;
+$gallery-margin-top-mobile-factor: ($gallery-margin-top-mobile / $mobile-width
+  ) * 100vw;
 $gallery-margin-bottom-mobile-factor: (
     $gallery-margin-bottom-mobile / $mobile-width
   ) * 100vw;

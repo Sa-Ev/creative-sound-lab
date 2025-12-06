@@ -1,6 +1,7 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import section1Image from "src/assets/images/AboutUs_2.avif";
+import {BackgroundTextOverlay} from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay";
 import styles from "src/components/aboutUsSectionOne/AboutUsSectionOne.module.scss";
 
 export function AboutUsSectionOne() {
@@ -19,11 +20,8 @@ export function AboutUsSectionOne() {
         />
       </div>
       <div className={styles.Section1Content}>
-        <img
-          className={styles.Section1BackgroundImage}
-          src="src/assets/images/AboutUs_BackgroundText.avif"
-          alt="BackgroundText"
-        />
+        <BackgroundTextOverlay className={styles.Section1BackgroundImage} />
+        <div className={styles.Section1TitleText} />
         <div className={styles.Section1TitleText}>
           <div className={styles.Section1TitleTexth1}>
 
