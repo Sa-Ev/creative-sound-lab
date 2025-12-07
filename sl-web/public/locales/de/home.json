@@ -1,15 +1,28 @@
 {
+  "seoTitle": "TLSG – Professionelle Musik-, Video- & Webproduktion",
+  "seoDescription": "Entdecke die hochwertigen Musik-, Video- und Webproduktions-Dienstleistungen von TLSG. Wir machen deine kreativen Ideen zur Realität.",
+
   "hero": {
     "title": "TLSG - hier werden deine musikalischen Träume Wirklichkeit."
   },
-  "undertitle1": "was wir tun",
-  "undertitle2": "Leistungen",
+
+  "servicesIntroTitle": "Entdecke unsere vielfältigen kreativen Leistungen",
+  "servicesIntroText": "Wir sind ein Full-Service-Studio und bieten dir professionelle Unterstützung in jeder Phase deines Projekts.",
+  "servicesLinkText": "Alle Leistungen im Überblick",
+
   "Leistungen1_caption": "Tonstudio",
   "Leistungen2_caption": "Videoproduktion",
   "Leistungen3_caption": "Digital & Web",
   "Leistungen4_caption": "Songwriting & besondere Lieder",
   "Leistungen5_caption": "Buchung & Events",
   "Leistungen6_caption": "Release-Distribution",
+
+  "feedbackIntroTitle": "Kundenstimmen & Erfolgsgeschichten",
+  "feedbackIntroText": "Lies, was unsere Kunden über unsere Musik-, Video- und Web-Produktionen sagen.",
+
+  
+  "undertitle1": "was wir tun",
+  "undertitle2": "Leistungen",
   "undertitle3": "Kundenbewertungen",
   "undertitle4": "Was unsere Kunden über uns sagen"
 }

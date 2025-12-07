@@ -1,15 +1,28 @@
 {
+  "seoTitle": "TLSG – Professional Music, Video & Web Production",
+  "seoDescription": "Discover the high-quality music, video, and web production services offered by TLSG. We turn your creative ideas into reality.",
+
   "hero": {
-    "title": "TLSG - where your musical dreams come true."
+    "title": "TLSG - where your musical dreams become reality."
   },
+
+  "servicesIntroTitle": "Discover Our Diverse Creative Services",
+  "servicesIntroText": "We are a full-service studio, offering professional support throughout every phase of your project.",
+  "servicesLinkText": "View All Services",
+
+  "Leistungen1_caption": "Recording Studio",
+  "Leistungen2_caption": "Video Production",
+  "Leistungen3_caption": "Digital & Web",
+  "Leistungen4_caption": "Songwriting & Special Songs",
+  "Leistungen5_caption": "Booking & Events",
+  "Leistungen6_caption": "Release Distribution",
+
+  "feedbackIntroTitle": "Customer Voices & Success Stories",
+  "feedbackIntroText": "Read what our customers are saying about our music, video, and web productions.",
+
+
   "undertitle1": "what we do",
   "undertitle2": "Services",
-  "Leistungen1_caption": "Recording studio",
-  "Leistungen2_caption": "Video production",
-  "Leistungen3_caption": "Digital & web",
-  "Leistungen4_caption": "Songwriting & special songs",
-  "Leistungen5_caption": "Booking & events",
-  "Leistungen6_caption": "Release distribution",
-  "undertitle3": "Customer reviews",
+  "undertitle3": "Customer Reviews",
   "undertitle4": "What our customers say about us"
 }
