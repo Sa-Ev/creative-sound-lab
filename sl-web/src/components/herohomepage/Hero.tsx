@@ -12,7 +12,7 @@ export function Hero() {
         <img
           className={styles.image}
           src={heroImg}
-          alt="Recording Studio"
+          alt={t("hero.imageAlt")}
         />
       </section>
       <h1 className={styles.title}>

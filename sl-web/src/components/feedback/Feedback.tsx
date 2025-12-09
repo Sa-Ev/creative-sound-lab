@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from "react";
+import React, {useCallback, useMemo, useState} from "react";
 import ArrowLeftIcon from "src/assets/icons/HomeFeedbackLeft.svg";
 import ArrowRightIcon from "src/assets/icons/HomeFeedbackRight.svg";
 import {FeedbackCard} from "src/components/feedback/FeedbackCard";
@@ -12,6 +12,8 @@ const DEFAULT_ITEMS_TO_SHOW = 3;
 const SWIPE_THRESHOLD_PIXELS = 50;
 const INITIAL_INDEX = 0;
 
+type TouchPosition = number | null;
+
 const typedFeedbacks: FeedbackItem[] = allFeedbacks as FeedbackItem[];
 
 const getRunnerPosition = (currentIndex: number, total: number): number => {
@@ -24,40 +26,36 @@ const getRunnerPosition = (currentIndex: number, total: number): number => {
 
 export function Feedback() {
   const [startIndex, setStartIndex] = useState(INITIAL_INDEX);
-  const [touchStartX, setTouchStartX] = useState(INITIAL_INDEX);
+  const [touchStartX, setTouchStartX] = useState<TouchPosition>(null);
   const itemsToShow = DEFAULT_ITEMS_TO_SHOW;
   const totalFeedbacks = typedFeedbacks.length;
 
-  const displayedFeedbacks: FeedbackItem[] = useMemo(() => {
-    const feedbacks: FeedbackItem[] = [];
-
+  const displayedFeedbacks = useMemo(() => {
+    const slicedFeedbacks = [];
     for (let i = INITIAL_INDEX; i < itemsToShow; i++) {
       const index = (startIndex + i) % totalFeedbacks;
-
-      if (typedFeedbacks[index]) {
-        feedbacks.push(typedFeedbacks[index]);
-      }
+      slicedFeedbacks.push(typedFeedbacks[index]);
     }
 
-    return feedbacks;
+    return slicedFeedbacks;
   }, [startIndex, totalFeedbacks, itemsToShow]);
 
-  const handleNext = () => {
+  const handleNext = useCallback((): void => {
     setStartIndex((prevIndex) => (prevIndex + MINIMUM_DISPLAY_COUNT) % totalFeedbacks);
-  };
+  }, [totalFeedbacks]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback((): void => {
     setStartIndex((prevIndex) => {
       return (prevIndex - MINIMUM_DISPLAY_COUNT + totalFeedbacks) % totalFeedbacks;
     });
-  };
+  }, [totalFeedbacks]);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>): void => {
     setTouchStartX(e.touches[0].clientX);
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === INITIAL_INDEX) {
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>): void => {
+    if (touchStartX === null) {
       return;
     }
 
@@ -70,7 +68,7 @@ export function Feedback() {
       handlePrev();
     }
 
-    setTouchStartX(INITIAL_INDEX);
+    setTouchStartX(null);
   };
 
   if (totalFeedbacks === INITIAL_INDEX) {
@@ -85,7 +83,7 @@ export function Feedback() {
 
   const runnerPosition = getRunnerPosition(currentIndicatorIndex, totalFeedbacks);
 
-  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleTrackClick = useCallback((e: React.MouseEvent<HTMLDivElement>): void => {
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const trackWidth = rect.width;
@@ -95,7 +93,7 @@ export function Feedback() {
     if (newIndex >= INITIAL_INDEX && newIndex < totalFeedbacks) {
       setStartIndex(newIndex);
     }
-  };
+  }, [totalFeedbacks]);
 
   return (
     <div className={styles.feedbackSection}>
@@ -105,7 +103,7 @@ export function Feedback() {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        {displayedFeedbacks.map(feedback => (
+        {displayedFeedbacks.map((feedback: FeedbackItem) => (
           <FeedbackCard
             key={feedback.id}
             feedback={feedback}
@@ -118,10 +116,12 @@ export function Feedback() {
         <button
           className={styles.scrollButton}
           onClick={handlePrev}
+          aria-label="Показать предыдущий отзыв"
+          type="button"
         >
           <img
             src={ArrowLeftIcon}
-            alt="Previous"
+            alt="Стрелка влево"
             className={styles.arrowIcon}
           />
         </button>
@@ -130,6 +130,11 @@ export function Feedback() {
           <div
             className={styles.track}
             onClick={handleTrackClick}
+            role="slider"
+            aria-valuenow={currentIndicatorIndex}
+            aria-valuemin={INITIAL_INDEX}
+            aria-valuemax={totalFeedbacks - MINIMUM_DISPLAY_COUNT}
+            aria-label="Навигация по отзывам"
           >
             <div
               className={styles.runner}
@@ -144,10 +149,12 @@ export function Feedback() {
         <button
           className={styles.scrollButton}
           onClick={handleNext}
+          aria-label="Показать следующий отзыв"
+          type="button"
         >
           <img
             src={ArrowRightIcon}
-            alt="Next"
+            alt="Стрелка вправо"
             className={styles.arrowIcon}
           />
         </button>

@@ -1,9 +1,10 @@
 {
   "seoTitle": "TLSG – Professional Music, Video & Web Production",
   "seoDescription": "Discover the high-quality music, video, and web production services offered by TLSG. We turn your creative ideas into reality.",
-
+  
   "hero": {
-    "title": "TLSG - where your musical dreams become reality."
+    "title": "TLSG - where your musical dreams become reality.",
+    "imageAlt": "Recording Studio"
   },
 
   "servicesIntroTitle": "Discover Our Diverse Creative Services",
@@ -20,7 +21,12 @@
   "feedbackIntroTitle": "Customer Voices & Success Stories",
   "feedbackIntroText": "Read what our customers are saying about our music, video, and web productions.",
 
-
+  "partner": {
+    "makarovLogoAlt": "Makarov Studios Logo",
+    "makarovTextAlt": "Makarov Studios Text",
+    "linkDescription": "Go to Makarov Studios Website"
+  },
+  
   "undertitle1": "what we do",
   "undertitle2": "Services",
   "undertitle3": "Customer Reviews",
