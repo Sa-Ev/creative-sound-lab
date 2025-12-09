@@ -1,0 +1,103 @@
+@use "sass:color";
+@use "src/styles/main" as *;
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgb(0 0 0 / 50%);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modalContent {
+  background-color: $color-background-page;
+  padding: $space-6 $space-8;
+  border-radius: $radius-md;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+
+  //   text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  position: relative;
+  opacity: 0.7;
+
+  @include respond(sm) {
+    padding: $space-4 $space-5;
+  }
+}
+
+.modalTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-align: center;
+}
+
+.modalInput {
+  width: 100%;
+  padding: $space-2 $space-3;
+  border: 1px solid $color-text-secondary;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+
+  &:focus {
+    outline: none;
+    border-color: $color-brand-accent;
+    box-shadow: 0 0 0 2px rgba($color-brand-accent, 0.3);
+  }
+}
+
+.modalButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-3;
+
+  @include respond(sm) {
+    flex-direction: column;
+    gap: $space-2;
+  }
+}
+
+.modalButton {
+  padding: $space-2 $space-4;
+  border: none;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.modalButtonPrimary {
+  background-color: transparent;
+  border: 1px solid $color-brand-accent;
+  color: $color-text-secondary;
+
+  &:hover {
+    background-color: color.adjust($color-brand-accent, $lightness: -10%);
+    color: $color-text-primary;
+  }
+}
+
+.modalButtonSecondary {
+  background-color: transparent;
+  border: 1px solid $color-text-secondary;
+  color: $color-text-secondary;
+
+  &:hover {
+    background-color: rgba($color-text-secondary, 0.1);
+  }
+}

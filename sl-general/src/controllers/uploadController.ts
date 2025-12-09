@@ -67,3 +67,32 @@ export const uploadMultipleImages = async (req: Request, res: Response) => {
     res.status(HTTP_STATUS.SERVER_ERROR).json({error: 'Failed to upload images'});
   }
 };
+
+export const deleteImageController = async (req: Request, res: Response) => {
+  try {
+    const {imageUrl} = req.body;
+
+    if (!imageUrl) {
+      return res.status(HTTP_STATUS.BAD_REQUEST)
+        .json({error: 'No imageUrl provided'});
+    }
+
+    const {deleteImage} = await import('src/utils/cloudinaryUtils');
+    await deleteImage(imageUrl, 'artists');
+
+    logSuccess(AuditEvent.ARTIST_DELETED, req, {
+      details: {
+        operation: 'deleteImage',
+        imageUrl,
+      },
+    });
+
+    res.status(HTTP_STATUS.OK).json({message: 'Image deleted successfully'});
+  } catch (err) {
+    logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
+      details: {operation: 'deleteImage'},
+      error: err,
+    });
+    res.status(HTTP_STATUS.SERVER_ERROR).json({error: 'Failed to delete image'});
+  }
+};

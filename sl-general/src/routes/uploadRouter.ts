@@ -22,4 +22,10 @@ router.post(
   uploadController.uploadMultipleImages,
 );
 
+router.delete(
+  '/image',
+  protectArtistRoutes,
+  uploadController.deleteImageController,
+);
+
 export {router as uploadRouter};

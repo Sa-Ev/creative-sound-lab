@@ -1,6 +1,5 @@
 @use "src/styles/main" as *;
 
-// Container for all auth forms
 .authContainer {
   @include flex-center;
 
@@ -9,7 +8,6 @@
   padding: $space-4;
 }
 
-// White box for auth form
 .authBox {
   width: 100%;
   max-width: $container-min;
@@ -24,7 +22,6 @@
   }
 }
 
-// Form title
 .authTitle {
   color: $color-text-primary;
   font-size: $font-size-lg;
@@ -39,7 +36,6 @@
   }
 }
 
-// Text in form
 .authText {
   color: $color-text-primary;
   font-size: $font-size-sm;
@@ -47,28 +43,24 @@
   margin-bottom: $space-4;
 }
 
-// Form
 .authForm {
   display: flex;
   flex-direction: column;
   gap: $space-5;
 }
 
-// Form field group
 .formGroup {
   display: flex;
   flex-direction: column;
   gap: $space-2;
 }
 
-// Field label
 .formLabel {
   color: $color-text-primary;
   font-size: $font-size-sm;
   font-weight: $font-weight-normal;
 }
 
-// Input field
 .formInput {
   width: 100%;
   padding: $space-3;
@@ -146,7 +138,6 @@
   font-weight: $font-weight-normal;
 }
 
-// Password requirements
 .passwordRequirements {
   margin-top: $space-4;
   padding: $space-4;
@@ -182,7 +173,6 @@
   }
 }
 
-// Button for send form
 .submitButton {
   width: 100%;
   padding: $space-3 $space-5;
@@ -213,12 +203,9 @@
   }
 }
 
-// Cancel button
 .cancelButton {
   width: 100%;
   padding: $space-2 $space-4;
-
-  // background-color: transparent;
   border: 2px solid $color-text-primary;
   border-radius: $radius-sm;
   color: $color-text-primary;
@@ -240,7 +227,6 @@
   }
 }
 
-// Action button group
 .formActions {
   display: flex;
   flex-direction: column;
@@ -248,7 +234,6 @@
   margin-top: $space-2;
 }
 
-// Form footer (links)
 .authFooter {
   margin-top: $space-5;
   text-align: center;
@@ -267,7 +252,6 @@
   }
 }
 
-// Error messages
 .errorMessage {
   padding: $space-3;
   background-color: rgba(#f44336, 0.1);
@@ -279,14 +263,12 @@
   text-align: center;
 }
 
-// Error text below#f44336 the field
 .errorText {
   color: $color-text-error;
   font-size: $font-size-ssx;
   margin-top: $space-1;
 }
 
-// Success message
 .successMessage {
   padding: $space-3;
   background-color: rgba($color-background-message, 0.1);
@@ -298,7 +280,6 @@
   text-align: center;
 }
 
-// Info message
 .infoMessage {
   margin-top: $space-2;
   font-size: $font-size-ss;

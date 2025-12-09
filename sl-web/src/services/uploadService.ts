@@ -62,3 +62,16 @@ export const uploadMultipleImages = async (
 
   return response.data.images;
 };
+
+export const deleteImageFromCloudinary = async (imageUrl: string): Promise<void> => {
+  const token = sessionStorage.getItem("adminToken");
+  if (!token) {
+    throw new Error("Authentication required");
+  }
+
+  await axios.delete(`${API_URL}/api/upload/image`, {
+    headers: {Authorization: `Bearer ${token}`},
+    data: {imageUrl},
+  });
+};
+

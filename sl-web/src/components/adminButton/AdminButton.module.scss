@@ -3,7 +3,8 @@
 // Контейнер кнопки Admin
 .adminDropdown {
   position: fixed;
-  top: $space-16;
+
+  // top: $space-16;
   right: $space-8;
   z-index: $z-modal;
 
@@ -12,25 +13,26 @@
   //   right: $space-6;
   // }
 
-  @include respond(sm) {
-    top: $space-16;
-    right: $space-4;
-  }
+  // @include respond(sm) {
+  //    top: $space-16;
+  //   right: $space-4;
+  // }
 }
 
 // Кнопка Admin
 .adminButton {
+  margin-top: $space-1;
   padding: $space-2 $space-4;
   background-color: $color-background-main;
   color: $color-text-primary;
-  border: $border-width-m solid $color-brand-accent;
+  border: $border-width-m solid $color-text-primary;
   border-radius: $radius-md;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 1px;
   cursor: pointer;
   transition: all $transition-base;
-  box-shadow: $shadow-md;
+  box-shadow: $shadow-mm;
 
   &:hover {
     background-color: $color-brand-accent;

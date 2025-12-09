@@ -1,6 +1,8 @@
 import {useEffect, useRef, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import {axiosInstance} from "src/api/axiosInstance";
+import {useAlert, usePrompt} from "src/components/modals/modalAPI";
 import {dispatchLogoutEvent} from "src/services/authService";
 import styles from "src/components/AdminButton/AdminButton.module.scss";
 
@@ -12,8 +14,12 @@ export function AdminButton({onLogout}: AdminButtonProps) {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const {t} = useTranslation("AdminButton");
 
-  // Close the menu when clicking outside of it
+  const alert = useAlert();
+  const prompt = usePrompt();
+
+  // Close menu when clicking outside of it
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -28,10 +34,12 @@ export function AdminButton({onLogout}: AdminButtonProps) {
     };
   }, []);
 
-  // Admin deregistration handler
   const handleDeleteAdmin = async (): Promise<void> => {
-    const confirmPassword = window.prompt(
-      "Um das Löschen zu bestätigen, geben Sie Ihr Passwort ein:",
+    /// const confirmPassword = await prompt(
+    //   "Um das Löschen zu bestätigen, geben Sie Ihr Passwort ein:",
+    // );
+    const confirmPassword = await prompt(
+      t("adminButton.confirmDelete"), "", t("adminButton.inputTitle"),
     );
 
     if (!confirmPassword) {
@@ -48,19 +56,26 @@ export function AdminButton({onLogout}: AdminButtonProps) {
 
       sessionStorage.removeItem("adminToken");
       sessionStorage.removeItem("adminInfo");
-      alert("Adminregistrierung entfernt");
+      /// await alert("Adminregistrierung entfernt");
+      await alert(t("adminButton.registrationRemoved"));
+      t("adminButton.infoTitle");
       navigate("/app-data");
     } catch (error: unknown) {
       // Check that is object and it has a response
       if (typeof error === "object" && error !== null && "response" in error) {
         const axiosError = error as { response?: { data?: { message?: string } } };
-        alert(
+        await alert(
           axiosError.response?.data?.message ||
-          "Ein unbekannter Fehler ist aufgetreten.",
+          // "Ein unbekannter Fehler ist aufgetreten."
+          t("adminButton.unknownError"),
+          t("adminButton.infoTitle"),
         );
       } else {
         // If is not axios error, handle it as standard error
-        alert((error as Error).message || "Ein unbekannter Fehler ist aufgetreten.");
+        /// alert((error as Error).message || "Ein unbekannter Fehler ist aufgetreten.");
+        alert((error as Error).message || t("adminButton.unknownError"),
+          t("adminButton.infoTitle"),
+        );
       }
     }
   };
@@ -96,7 +111,8 @@ export function AdminButton({onLogout}: AdminButtonProps) {
         aria-label="Admin Menu"
         aria-expanded={isMenuOpen}
       >
-        ADMIN
+        {/* ADMIN */}
+        {t("adminButton.menu")}
       </button>
 
       {isMenuOpen && (
@@ -105,28 +121,32 @@ export function AdminButton({onLogout}: AdminButtonProps) {
             className={styles.adminDropdownItem}
             onClick={handleChangePassword}
           >
-            Passwort ändern
+            {/* Passwort ändern */}
+            {t("adminButton.changePassword")}
           </button>
 
           <button
             className={styles.adminDropdownItem}
             onClick={handleCreateObject}
           >
-            Objekt erstellen
+            {/* Objekt erstellen */}
+            {t("adminButton.createObject")}
           </button>
 
           <button
             className={styles.adminDropdownItem}
             onClick={handleDeleteAdmin}
           >
-            Registrierung löschen
+            {/* Registrierung löschen */}
+            {t("adminButton.deleteRegistration")}
           </button>
 
           <button
             className={styles.adminDropdownItem}
             onClick={handleLogout}
           >
-            Ausloggen
+            {/* Ausloggen */}
+            {t("adminButton.logout")}
           </button>
         </div>
       )}

@@ -1,4 +1,5 @@
 import {ChangeEvent, DragEvent, FormEvent, useEffect, useRef, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {useNavigate, useParams} from "react-router-dom";
 import {
   createArtist,
@@ -7,7 +8,7 @@ import {
   updateArtist,
   UpdateArtistData,
 } from "src/services/artistService";
-import {uploadImage, uploadMultipleImages} from "src/services/uploadService";
+import {deleteImageFromCloudinary, uploadImage, uploadMultipleImages} from "src/services/uploadService";
 import {logger} from "src/utils/logger";
 import styles from "src/pages/admin/createObject/CreateObject.module.scss";
 
@@ -19,6 +20,7 @@ export function CreateObject() {
   const navigate = useNavigate();
   const {id} = useParams<{id: string}>();
   const isEditMode = !!id;
+  const {t} = useTranslation("createObject");
 
   // States of form
   const [name, setName] = useState<string>("");
@@ -101,7 +103,8 @@ export function CreateObject() {
             photosCount: artist.photos?.length || MIN_LINKS_COUNT,
           });
         } catch (err) {
-          setError("Fehler beim Laden der Künstlerdaten");
+          ///setError("Fehler beim Laden der Künstlerdaten");
+          setError(t("createObject.errors.loadFailed"));
           logger.error("Fehler beim Laden der Künstlerdaten", err);
         } finally {
           setInitialLoading(false);
@@ -114,20 +117,23 @@ export function CreateObject() {
   // Validation of required fields
   const validateForm = (): boolean => {
     if (!name.trim()) {
-      setError("Bitte geben Sie den Namen des Künstlers ein");
+      /// setError("Bitte geben Sie den Namen des Künstlers ein");
+      setError(t("createObject.errors.nameRequired"));
 
       return false;
     }
 
     // Check if we have main photo (either file or existing URL in edit mode)
     if (!mainPhotoFile && !photoUrl) {
-      setError("Bitte laden Sie ein Hauptfoto hoch");
+      /// setError("Bitte laden Sie ein Hauptfoto hoch");
+      setError(t("createObject.errors.photoRequired"));
 
       return false;
     }
 
     if (!description.trim()) {
-      setError("Bitte geben Sie eine Beschreibung ein");
+      /// setError("Bitte geben Sie eine Beschreibung ein");
+      setError(t("createObject.errors.descriptionRequired"));
 
       return false;
     }
@@ -138,7 +144,8 @@ export function CreateObject() {
       try {
         new URL(link);
       } catch {
-        setError(`Ungültige Link-URL: ${link}`);
+        /// setError(`Ungültige Link-URL: ${link}`);
+        setError(t("createObject.errors.invalidUrl", {url: link}));
 
         return false;
       }
@@ -166,6 +173,17 @@ export function CreateObject() {
 
       // Upload main photo if new file is selected
       if (mainPhotoFile) {
+        // If replacing main photo in edit mode, delete the old one first
+        if (isEditMode && photoUrl) {
+          try {
+            logger.info("Deleting old main photo before replacement", {oldPhotoUrl: photoUrl});
+            await deleteImageFromCloudinary(photoUrl);
+            logger.info("Old main photo deleted successfully");
+          } catch (err) {
+            logger.error("Failed to delete old main photo", err, {oldPhotoUrl: photoUrl});
+          }
+        }
+
         logger.info("Uploading main photo", {fileName: mainPhotoFile.name});
         const uploadedMainPhoto = await uploadImage(mainPhotoFile);
         finalPhotoUrl = uploadedMainPhoto.url;
@@ -190,7 +208,6 @@ export function CreateObject() {
         isEditMode ? "Künstler wird aktualisiert..." : "Künstler wird erstellt...",
       );
 
-      // Filtering empty links
       const filledLinks = links.filter((link) => link.trim() !== "");
 
       if (isEditMode && id) {
@@ -261,7 +278,8 @@ export function CreateObject() {
 
         await updateArtist(Number(id), updateData);
         logger.info("Artist updated successfully", {id, name});
-        setSuccess("Künstler erfolgreich aktualisiert!");
+        /// setSuccess("Künstler erfolgreich aktualisiert!");
+        setSuccess(t("createObject.success.updated"));
       } else {
         // Creating a new artist
         const createData: CreateArtistData = {
@@ -278,7 +296,8 @@ export function CreateObject() {
         logger.info("Creating a new artist", {createData});
         await createArtist(createData);
         logger.info("Artist successfully created", {name});
-        setSuccess("Künstler erfolgreich erstellt!");
+        /// setSuccess("Künstler erfolgreich erstellt!");
+        setSuccess(t("createObject.success.created"));
       }
 
       const TimeOut = 2000;
@@ -295,8 +314,8 @@ export function CreateObject() {
 
       const displayMessage =
         responseData?.message ||
-        `Fehler beim ${isEditMode ? "Aktualisieren" : "Erstellen"} des Künstlers`;
-
+        /// `Fehler beim ${isEditMode ? "Aktualisieren" : "Erstellen"} des Künstlers`;
+        t(isEditMode ? "createObject.errors.updateFailed" : "createObject.errors.createFailed");
       setError(displayMessage);
 
       logger.error(
@@ -315,7 +334,6 @@ export function CreateObject() {
     }
   };
 
-  // Main photo file handler
   const handleMainPhotoChange = (file: File | null) => {
     if (!file) {
       setMainPhotoFile(null);
@@ -326,7 +344,8 @@ export function CreateObject() {
 
     // Validate file type
     if (!file.type.startsWith("image/")) {
-      setError("Bitte wählen Sie eine Bilddatei aus");
+      /// setError("Bitte wählen Sie eine Bilddatei aus");
+      setError(t("createObject.errors.invalidFileType"));
 
       return;
     }
@@ -334,7 +353,8 @@ export function CreateObject() {
     // Validate file size (max 10MB)
     const MAX_SIZE = MAX_QUANTITY * MAX_PIXELS * MAX_PIXELS;
     if (file.size > MAX_SIZE) {
-      setError("Datei ist zu groß. Maximale Größe: 10MB");
+      /// setError("Datei ist zu groß. Maximale Größe: 10MB");
+      setError(t("createObject.errors.fileTooLarge"));
 
       return;
     }
@@ -351,7 +371,6 @@ export function CreateObject() {
     setError("");
   };
 
-  // Remove main photo
   const handleRemoveMainPhoto = () => {
     setMainPhotoFile(null);
     setMainPhotoPreview("");
@@ -359,7 +378,6 @@ export function CreateObject() {
     setError("");
   };
 
-  // Additional photos handler
   const handleAdditionalPhotosChange = (files: FileList | null) => {
     if (!files || files.length === 0) {
       return;
@@ -368,15 +386,16 @@ export function CreateObject() {
     const filesArray = Array.from(files);
     const MAX_SIZE = MAX_QUANTITY * MAX_PIXELS * MAX_PIXELS;
 
-    // Validate files
     for (const file of filesArray) {
       if (!file.type.startsWith("image/")) {
-        setError("Alle Dateien müssen Bilder sein");
+        /// setError("Alle Dateien müssen Bilder sein");
+        setError(t("createObject.errors.allFilesMustBeImages"));
 
         return;
       }
       if (file.size > MAX_SIZE) {
-        setError(`Datei ${file.name} ist zu groß. Maximale Größe: 10MB`);
+        /// setError(`Datei ${file.name} ist zu groß. Maximale Größe: 10MB`);
+        setError(t("createObject.errors.fileNameTooLarge", {name: file.name}));
 
         return;
       }
@@ -386,17 +405,46 @@ export function CreateObject() {
     setError("");
   };
 
-  // Remove additional photo
   const removeAdditionalPhoto = (index: number) => {
     setAdditionalPhotoFiles((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // Remove existing photo (in edit mode)
-  const removeExistingPhoto = (index: number) => {
-    setPhotos((prev) => prev.filter((_, i) => i !== index));
+  // Remove existing photo (in edit mode) - WITH CLOUDINARY DELETION
+  const removeExistingPhoto = async (index: number) => {
+    const photoToDelete = photos[index];
+
+    if (!photoToDelete) {
+      return;
+    }
+
+    try {
+      logger.info("Attempting to delete photo from Cloudinary", {
+        photoUrl: photoToDelete,
+        index,
+      });
+
+      // Delete from Cloudinary first
+      await deleteImageFromCloudinary(photoToDelete);
+
+      logger.info("Photo deleted from Cloudinary successfully", {photoUrl: photoToDelete});
+
+      // Remove from local state
+      setPhotos((prev) => prev.filter((_, i) => i !== index));
+      /// setSuccess("Foto erfolgreich gelöscht");
+      setSuccess(t("createObject.photos.photoDeleted"));
+
+      // Clear success message after 3 seconds
+      const MESSAGE_TIME = 3000;
+      setTimeout(() => {
+        setSuccess("");
+      }, MESSAGE_TIME);
+    } catch (err) {
+      logger.error("Failed to delete photo from Cloudinary", err, {photoUrl: photoToDelete});
+      /// setError("Fehler beim Löschen des Fotos aus Cloudinary");
+      setError(t("createObject.errors.deletePhotoFailed"));
+    }
   };
 
-  // Handlers for links
   const handleLinkChange = (index: number, value: string) => {
     const newLinks = [...links];
     newLinks[index] = value;
@@ -473,19 +521,20 @@ export function CreateObject() {
   };
 
   // Check if form can be submitted
-  // const canSubmit = () => {
-  //   // In edit mode: must have either existing photo OR new photo
-  //   // In create mode: must have new photo
-  //   const hasMainPhoto = isEditMode ? (photoUrl || mainPhotoFile) : mainPhotoFile;
+  const canSubmit = () => {
+    // In edit mode: must have either existing photo OR new photo
+    // In create mode: must have new photo
+    const hasMainPhoto = isEditMode ? (photoUrl || mainPhotoFile) : mainPhotoFile;
 
-  //   return hasMainPhoto && !loading;
-  // };
+    return hasMainPhoto && !loading;
+  };
 
   if (initialLoading) {
     return (
       <div className={styles.createObjectContainer}>
         <div className={styles.loading}>
-          Künstlerdaten werden geladen...
+          {/* Künstlerdaten werden geladen... */}
+          {t("createObject.loading")}
         </div>
       </div>
     );
@@ -494,7 +543,8 @@ export function CreateObject() {
   return (
     <div className={styles.createObjectContainer}>
       <h2 className={styles.title}>
-        {isEditMode ? "Künstler bearbeiten" : "Neuen Künstler erstellen"}
+        {/* {isEditMode ? "Künstler bearbeiten" : "Neuen Künstler erstellen"} */}
+        {isEditMode ? t("createObject.title.edit") : t("createObject.title.create")}
       </h2>
 
       {error && <div className={styles.errorMessage}>
@@ -519,7 +569,8 @@ export function CreateObject() {
             htmlFor="name"
             className={styles.formLabel}
           >
-            Name *
+            {/* Name * */}
+            {t("createObject.fields.name.label")}
           </label>
           <input
             type="text"
@@ -527,7 +578,8 @@ export function CreateObject() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             className={styles.formInput}
-            placeholder="z.B. Max Mustermann"
+            /// placeholder="z.B. Max Mustermann"
+            placeholder={t("createObject.fields.name.placeholder")}
             required
           />
         </div>
@@ -538,7 +590,8 @@ export function CreateObject() {
             htmlFor="genre"
             className={styles.formLabel}
           >
-            Genre (optional)
+            {/* Genre (optional) */}
+            {t("createObject.fields.genre.label")}
           </label>
           <input
             type="text"
@@ -546,7 +599,8 @@ export function CreateObject() {
             value={genre}
             onChange={(e) => setGenre(e.target.value)}
             className={styles.formInput}
-            placeholder="z.B. Popmusik, Rock, Jazz"
+            /// placeholder="z.B. Popmusik, Rock, Jazz"
+            placeholder={t("createObject.fields.genre.placeholder")}
           />
         </div>
 
@@ -556,7 +610,8 @@ export function CreateObject() {
             htmlFor="languages"
             className={styles.formLabel}
           >
-            Sprachen (optional)
+            {/* Sprachen (optional) */}
+            {t("createObject.fields.languages.label")}
           </label>
           <input
             type="text"
@@ -564,7 +619,8 @@ export function CreateObject() {
             value={languages}
             onChange={(e) => setLanguages(e.target.value)}
             className={styles.formInput}
-            placeholder="z.B. Deutsch und Englisch"
+            /// placeholder="z.B. Deutsch und Englisch"
+            placeholder={t("createObject.fields.languages.placeholder")}
           />
         </div>
 
@@ -574,7 +630,8 @@ export function CreateObject() {
             htmlFor="country"
             className={styles.formLabel}
           >
-            Land (optional)
+            {/* Land (optional) */}
+            {t("createObject.fields.country.label")}
           </label>
           <input
             type="text"
@@ -582,13 +639,15 @@ export function CreateObject() {
             value={country}
             onChange={(e) => setCountry(e.target.value)}
             className={styles.formInput}
-            placeholder="z.B. Deutschland"
+            /// placeholder="z.B. Deutschland"
+            placeholder={t("createObject.fields.country.placeholder")}
           />
         </div>
 
         {/* Main Photo Upload */}
         <div className={styles.sectionTitle}>
-          Hauptfoto hochladen *
+          {/* Hauptfoto hochladen * */}
+          {t("createObject.photos.mainTitle")}
         </div>
 
         {/* Show current main photo if exists and no new file selected */}
@@ -603,9 +662,11 @@ export function CreateObject() {
               type="button"
               onClick={handleRemoveMainPhoto}
               className={styles.removePhotoBtn}
-              aria-label="Hauptfoto entfernen"
+              /// aria-label="Hauptfoto entfernen"
+              aria-label={t("createObject.photos.removeMain")}
             >
-              ✕ Hauptfoto entfernen
+              {/* ✕ Hauptfoto entfernen */}
+              {t("createObject.photos.removeMain")}
             </button>
           </div>
         )}
@@ -626,7 +687,8 @@ export function CreateObject() {
                 <span className={styles.dropZoneIcon}>
                   📁
                 </span>
-                Bild hierher ziehen oder klicken zum Auswählen
+                {/* Bild hierher ziehen oder klicken zum Auswählen */}
+                {t("createObject.photos.dropZone")}
               </p>
               <input
                 ref={fileInputRef}
@@ -636,7 +698,8 @@ export function CreateObject() {
                 style={{display: "none"}}
               />
               <p className={styles.dropZoneHint}>
-                Unterstützte Formate: JPG, PNG, WEBP (Max. 10MB)
+                {/* Unterstützte Formate: JPG, PNG, WEBP (Max. 10MB) */}
+                {t("createObject.photos.dropZoneHint")}
               </p>
             </div>
           </div>
@@ -649,7 +712,8 @@ export function CreateObject() {
             onClick={() => fileInputRef.current?.click()}
             className={styles.addLinkBtn}
           >
-            Hauptfoto ersetzen
+            {/* Hauptfoto ersetzen */}
+            {t("createObject.photos.replaceMain")}
           </button>
         )}
 
@@ -663,14 +727,16 @@ export function CreateObject() {
 
         {/* Additional Photos */}
         <div className={styles.sectionTitle}>
-          Zusätzliche Fotos für Karussell (optional)
+          {/* Zusätzliche Fotos für Karussell (optional) */}
+          {t("createObject.photos.additionalTitle")}
         </div>
 
         {/* Display existing photos in edit mode */}
         {photos.length > 0 && (
           <div>
             <p className={styles.formLabel}>
-              Vorhandene Fotos:
+              {/* Vorhandene Fotos: */}
+              {t("createObject.photos.existingPhotos")}
             </p>
             {photos.map((photo, index) => (
               <div
@@ -687,7 +753,8 @@ export function CreateObject() {
                   type="button"
                   onClick={() => removeExistingPhoto(index)}
                   className={styles.removeLinkBtn}
-                  aria-label="Foto entfernen"
+                  /// aria-label="Foto entfernen"
+                  aria-label={t("createObject.photos.removePhoto")}
                 >
                   ✕
                 </button>
@@ -700,7 +767,8 @@ export function CreateObject() {
         {additionalPhotoFiles.length > 0 && (
           <div>
             <p className={styles.formLabel}>
-              Neue Fotos zum Hochladen:
+              {/* Neue Fotos zum Hochladen: */}
+              {t("createObject.photos.newPhotos")}
             </p>
             {additionalPhotoFiles.map((file, index) => (
               <div
@@ -717,7 +785,8 @@ export function CreateObject() {
                   type="button"
                   onClick={() => removeAdditionalPhoto(index)}
                   className={styles.removeLinkBtn}
-                  aria-label="Foto entfernen"
+                  /// aria-label="Foto entfernen"
+                  aria-label={t("createObject.photos.removePhoto")}
                 >
                   ✕
                 </button>
@@ -739,7 +808,8 @@ export function CreateObject() {
           onClick={() => additionalPhotosInputRef.current?.click()}
           className={styles.addLinkBtn}
         >
-          + Zusätzliche Fotos auswählen
+          {/* + Zusätzliche Fotos auswählen */}
+          {t("createObject.photos.selectAdditional")}
         </button>
 
         {/* Description */}
@@ -748,14 +818,16 @@ export function CreateObject() {
             htmlFor="description"
             className={styles.formLabel}
           >
-            Beschreibung *
+            {/* Beschreibung * */}
+            {t("createObject.fields.description.label")}
           </label>
           <textarea
             id="description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className={styles.formTextarea}
-            placeholder="Biografie des Künstlers..."
+            /// placeholder="Biografie des Künstlers..."
+            placeholder={t("createObject.fields.description.placeholder")}
             rows={6}
             required
           />
@@ -763,7 +835,8 @@ export function CreateObject() {
 
         {/* Links */}
         <div className={styles.sectionTitle}>
-          Links (optional)
+          {/* Links (optional) */}
+          {t("createObject.links.title")}
         </div>
         {links.map((link, index) => (
           <div
@@ -775,14 +848,16 @@ export function CreateObject() {
               value={link}
               onChange={(e) => handleLinkChange(index, e.target.value)}
               className={styles.formInput}
-              placeholder={`Link ${index + MIN_LINKS_COUNT} (z.B. https://instagram.com/...)`}
+              /// placeholder={`Link ${index + MIN_LINKS_COUNT} (z.B. https://instagram.com/...)`}
+              placeholder={t("createObject.links.placeholder", {number: index + MIN_LINKS_COUNT})}
             />
             {(isEditMode || links.length > MIN_LINKS_COUNT) && (
               <button
                 type="button"
                 onClick={() => removeLink(index)}
                 className={styles.removeLinkBtn}
-                aria-label="Link entfernen"
+                /// aria-label="Link entfernen"
+                aria-label={t("createObject.links.remove")}
               >
                 ✕
               </button>
@@ -794,7 +869,8 @@ export function CreateObject() {
           onClick={addLink}
           className={styles.addLinkBtn}
         >
-          + Link hinzufügen
+          {/* + Link hinzufügen */}
+          {t("createObject.links.add")}
         </button>
 
         {/* Action buttons */}
@@ -805,18 +881,21 @@ export function CreateObject() {
             onClick={() => navigate("/book-artist")}
             disabled={loading}
           >
-            Abbrechen
+            {/* Abbrechen */}
+            {t("createObject.buttons.cancel")}
           </button>
           <button
             type="submit"
             className={styles.submitButton}
-            /// disabled={!canSubmit()}
+            disabled={!canSubmit()}
           >
             {loading
-              ? uploadProgress || "Wird verarbeitet..."
+              ? uploadProgress || t("createObject.buttons.processing")
               : isEditMode
-                ? "Künstler aktualisieren"
-                : "Künstler erstellen"}
+                /// ? "Künstler aktualisieren"
+                /// : "Künstler erstellen"}
+                ? t("createObject.buttons.update")
+                : t("createObject.buttons.create")}
           </button>
         </div>
       </form>

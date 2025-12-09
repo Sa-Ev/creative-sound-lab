@@ -12,6 +12,7 @@ import ok from "src/assets/svg/ok.svg";
 import Spotify from "src/assets/svg/Spotify.svg";
 import vk from "src/assets/svg/vk.svg";
 import Youtube from "src/assets/svg/Youtube.svg";
+import {useAlert, useConfirm} from "src/components/modals/modalAPI";
 import {Artist, deleteArtist, getArtistById} from "src/services/artistService";
 import {logger} from "src/utils/logger";
 import styles from "src/pages/artist/ArtistPage.module.scss";
@@ -19,7 +20,8 @@ import styles from "src/pages/artist/ArtistPage.module.scss";
 export function ArtistPage() {
   const {id} = useParams<{id: string}>();
   const navigate = useNavigate();
-  const {t} = useTranslation();
+  const {t: tArtist} = useTranslation("artist");
+  const {t: tAdmin} = useTranslation("AdminButton");
 
   const [artist, setArtist] = useState<Artist | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -28,6 +30,9 @@ export function ArtistPage() {
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState<number>(0);
   const [deleting, setDeleting] = useState<boolean>(false);
 
+  const alert = useAlert();
+  const confirm = useConfirm();
+
   useEffect(() => {
     // Check if user is admin
     const token = sessionStorage.getItem("adminToken");
@@ -35,7 +40,7 @@ export function ArtistPage() {
 
     const loadArtistData = async () => {
       if (!id) {
-        setError(t("artist.errors.idNotFound"));
+        setError(tArtist("artist.errors.idNotFound"));
         setLoading(false);
 
         return;
@@ -48,7 +53,7 @@ export function ArtistPage() {
         setArtist(artistData);
         logger.info("Artist data loaded successfully", {artistName: artistData.name});
       } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : t("artist.errors.loadFailed");
+        const errorMessage = err instanceof Error ? err.message : tArtist("artist.errors.loadFailed");
         setError(errorMessage);
         logger.error("Error loading artist data", err, {id});
       } finally {
@@ -57,7 +62,7 @@ export function ArtistPage() {
     };
 
     loadArtistData();
-  }, [id, t]);
+  }, [id, tArtist]);
   const ARTIST_PHOTO = 1;
   const handlePrevPhoto = () => {
     const photos = artist?.photos;
@@ -86,7 +91,6 @@ export function ArtistPage() {
   };
 
   const handleBookArtist = () => {
-    // Navigate to booking page or open booking form
     navigate(`/book-artist/${id}`);
   };
 
@@ -102,10 +106,12 @@ export function ArtistPage() {
     }
 
     // Confirm deletion
-    const confirmDelete = window.confirm(
-      `Möchten Sie den Künstler "${artist.name}" wirklich löschen?\n\n` +
-      "Dies wird auch alle zugehörigen Links entfernen.\n\n" +
-      "Diese Aktion kann nicht rückgängig gemacht werden.",
+    const confirmDelete = await confirm(
+      // `Möchten Sie den Künstler "${artist.name}" wirklich löschen?\n\n` +
+      // "Dies wird auch alle zugehörigen Links entfernen.\n\n" +
+      // "Diese Aktion kann nicht rückgängig gemacht werden.",
+      tAdmin("adminButton.deleteConfirm", {name: artist.name}),
+      tAdmin("adminButton.confirmTitle"),
     );
 
     if (!confirmDelete) {
@@ -121,17 +127,23 @@ export function ArtistPage() {
       logger.info("Artist deleted successfully", {id, name: artist.name});
 
       // Show success message
-      alert(`Künstler "${artist.name}" wurde erfolgreich gelöscht.`);
+      // await alert(`Künstler "${artist.name}" wurde erfolgreich gelöscht.`);
+      await alert(tAdmin("adminButton.deleteSuccess", {name: artist.name}),
+        tAdmin("adminButton.infoTitle"),
+      );
 
       // Redirect to artists list
       navigate("/book-artist");
 
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Fehler beim Löschen des Künstlers";
+      /// const errorMessage = err instanceof Error ? err.message : "Fehler beim Löschen des Künstlers";
+      const errorMessage = err instanceof Error ? err.message : tAdmin("adminButton.deleteError");
       setError(errorMessage);
       logger.error("Error deleting artist", err, {id, name: artist.name});
 
-      alert(`Fehler beim Löschen: ${errorMessage}`);
+      /// await alert(`Fehler beim Löschen: ${errorMessage}`);
+      await alert(`${tAdmin("adminButton.deleteError")}: ${errorMessage}`);
+      tAdmin("adminButton.infoTitle");
     } finally {
       setDeleting(false);
     }
@@ -176,7 +188,7 @@ export function ArtistPage() {
     return (
       <div className={styles.container}>
         <div className={styles.loading}>
-          {t("artist.loading")}
+          {tArtist("artist.loading")}
         </div>
       </div>
     );
@@ -187,7 +199,7 @@ export function ArtistPage() {
       <div className={styles.container}>
         <div className={styles.error}>
           <h2>
-            {t("artist.errors.title")}
+            {tArtist("artist.errors.title")}
           </h2>
           <p>
             {error}
@@ -196,7 +208,7 @@ export function ArtistPage() {
             onClick={() => navigate("/book-artist")}
             className={styles.backButton}
           >
-            {t("back To List")}
+            {tArtist("artist.backToList")}
           </button>
         </div>
       </div>
@@ -208,13 +220,13 @@ export function ArtistPage() {
       <div className={styles.container}>
         <div className={styles.error}>
           <h2>
-            {t("artist.errors.notFound")}
+            {tArtist("artist.errors.notFound")}
           </h2>
           <button
             onClick={() => navigate("/book-artist")}
             className={styles.backButton}
           >
-            {t("back To List")}
+            {tArtist("artist.backToList")}
           </button>
         </div>
       </div>
@@ -237,14 +249,16 @@ export function ArtistPage() {
               className={styles.editButton}
               disabled={deleting}
             >
-              Bearbeiten
+              {/* Bearbeiten */}
+              {tAdmin("adminButton.edit")}
             </button>
             <button
               onClick={handleDelete}
               className={styles.deleteButton}
               disabled={deleting}
             >
-              {deleting ? "Wird gelöscht..." : "Löschen"}
+              {/* {deleting ? "Wird gelöscht..." : "Löschen"} */}
+              {deleting ? tAdmin("adminButton.deleting") : tAdmin("adminButton.delete")}
             </button>
           </div>
         )}
@@ -254,7 +268,8 @@ export function ArtistPage() {
             onClick={() => navigate("/")}
             className={styles.breadcrumbLink}
           >
-            {t("Startseite")}
+            {/* {t("Startseite")} */}
+            {tArtist("breadcrumbs.home")}
           </button>
           <span className={styles.breadcrumbSeparator}>
             ›
@@ -263,7 +278,8 @@ export function ArtistPage() {
             onClick={() => navigate("/book-artist")}
             className={styles.breadcrumbLink}
           >
-            {t("Leistungen")}
+            {/* {t("Leistungen")} */}
+            {tArtist("breadcrumbs.artists")}
           </button>
           <span className={styles.breadcrumbSeparator}>
             ›
@@ -281,7 +297,7 @@ export function ArtistPage() {
             <button
               onClick={handlePrevPhoto}
               className={styles.carouselButton}
-              aria-label={t("artist.carousel.previous")}
+              aria-label={tArtist("artist.carousel.previous")}
             >
               ‹
             </button>
@@ -305,7 +321,7 @@ export function ArtistPage() {
                   className={`${styles.indicator} ${
                     index === currentPhotoIndex ? styles.indicatorActive : ""
                   }`}
-                  aria-label={`${t("artist.carousel.goTo")} ${index + ARTIST_PHOTO}`}
+                  aria-label={`${tArtist("artist.carousel.goTo")} ${index + ARTIST_PHOTO}`}
                 />
               ))}
             </div>
@@ -315,7 +331,7 @@ export function ArtistPage() {
             <button
               onClick={handleNextPhoto}
               className={styles.carouselButton}
-              aria-label={t("artist.carousel.next")}
+              aria-label={tArtist("artist.carousel.next")}
             >
               ›
             </button>
@@ -376,13 +392,6 @@ export function ArtistPage() {
 
           {/* Booking Section */}
           <div className={styles.bookingSection}>
-            {/* <div className={styles.bookingcontainer}>
-              <img
-                src={BookingSectionBackground}
-                alt=""
-                className={styles.bookingBackground}
-              />
-            </div> */}
             <img
               src={BookingSectionBackground}
               alt=""
@@ -390,16 +399,19 @@ export function ArtistPage() {
             />
             <div className={styles.booking}>
               <h2 className={styles.bookingTitle}>
-                Buchen Sie einen Auftragnehmer für Ihr Projekt
+                {/* Buchen Sie einen Auftragnehmer für Ihr Projekt */}
+                {tArtist("artist.booking.title")}
               </h2>
               <p className={styles.bookingText}>
-                Wir arbeiten ausschließlich mit bewährten Top-Künstlern zusammen. Buchen Sie einen Künstler und kreieren Sie einen Sound, der einer professionellen Bühne würdig ist.
+                {/* Wir arbeiten ausschließlich mit bewährten Top-Künstlern zusammen. Buchen Sie einen Künstler und kreieren Sie einen Sound, der einer professionellen Bühne würdig ist. */}
+                {tArtist("artist.booking.description")}
               </p>
               <button
                 onClick={handleBookArtist}
                 className={styles.bookButton}
               >
-                Buchen Sie einen Künstler
+                {/* Buchen Sie einen Künstler */}
+                {tArtist("artist.booking.button")}
               </button>
             </div>
           </div>
@@ -408,7 +420,7 @@ export function ArtistPage() {
           {(socialLinks.spotify || socialLinks.youtube || socialLinks.instagram) && (
             <div className={styles.socialSection}>
               <h2 className={styles.sectionTitle}>
-                {t("artist.social.title")}
+                {tArtist("artist.social.title")}
               </h2>
               <div className={styles.socialLinks}>
                 {socialLinks.spotify && (
@@ -419,7 +431,6 @@ export function ArtistPage() {
                     className={styles.socialButton}
                   >
                     <span className={styles.socialIcon}>
-                      {/* 🎵 */}
                       <img
                         src={Spotify}
                         alt=""
@@ -454,7 +465,6 @@ export function ArtistPage() {
                     className={styles.socialButton}
                   >
                     <span className={styles.socialIcon}>
-                      {/* ▶️ */}
                       <img
                         src={Youtube}
                         alt=""

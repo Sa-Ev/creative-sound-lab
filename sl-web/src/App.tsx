@@ -3,6 +3,7 @@ import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import {AdminButton} from "src/components/adminButton/AdminButton";
 import {Footer} from "src/components/footer/Footer";
 import {Header} from "src/components/header/Header";
+import {ModalProvider} from "src/components/modals/ModalProvider";
 import {ProtectedRoute} from "src/components/ProtectedRoute";
 import {AboutPage} from "src/pages/about/AboutPage";
 import {AppData} from "src/pages/admin/AppData";
@@ -57,113 +58,115 @@ export function App() {
   };
 
   return (
-    <Router>
-      <Header />
-      {isAdmin && <AdminButton onLogout={handleLogout} />}
-      <Suspense fallback={null}>
-        <Routes>
-          <Route
-            path={PATHS.home}
-            element={<HomePage />}
-          />
-          <Route
-            path={PATHS.about}
-            element={<AboutPage />}
-          />
-          <Route
-            path={PATHS.services}
-            element={<ServicesPage />}
-          />
-          <Route
-            path={PATHS.servicesTonStudio}
-            element={<TonStudioPage />}
-          />
-          <Route
-            path={PATHS.servicesVideoProduction}
-            element={<VideoProductionPage />}
-          />
-          <Route
-            path={PATHS.servicesDigitalWeb}
-            element={<DigitalWebPage />}
-          />
-          <Route
-            path={PATHS.servicesSongWriting}
-            element={<SongWritingPage />}
-          />
-          <Route
-            path={PATHS.servicesBookingEvents}
-            element={<BookingEventsPage />}
-          />
-          <Route
-            path={PATHS.servicesReleaseDistribution}
-            element={<ReleaseDistributionPage />}
-          />
-          <Route
-            path={PATHS.servicesPromotion}
-            element={<PromotionPage />}
-          />
-          <Route
-            path={PATHS.bookArtist}
-            element={<BookArtistPage />}
-          />
-          <Route
-            path={PATHS.artist}
-            element={<ArtistPage />}
-          />
-          <Route
-            path={PATHS.contacts}
-            element={<ContactsPage />}
-          />
-          <Route
-            path={PATHS.projects}
-            element={<ProjectsPage />}
-          />
-          <Route
-            path={PATHS.reviews}
-            element={<ReviewsPage />}
-          />
-          <Route
-            path={PATHS.legalNotice}
-            element={<LegalNoticePage />}
-          />
-          <Route
-            path={PATHS.privacy}
-            element={<PrivacyPolicyPage />}
-          />
-          <Route
-            path={PATHS.thankyou}
-            element={<ThankYouPage />}
-          />
-          {/* Admin routes */}
-          <Route
-            path="/app-data"
-            element={<AppData />}
-          />
-          <Route
-            path="/app-data/forgot-password"
-            element={<ForgotPassword />}
-          />
-          <Route
-            path="/app-data/change-password"
-            element={<ProtectedRoute>
-              <ChangePassword />
-            </ProtectedRoute>}
-          />
-          <Route
-            path="/app-data/create-object"
-            element={<ProtectedRoute>
-              <CreateObject />
-            </ProtectedRoute>}
-          />
-          <Route
-            path="/app-data/edit-object/:id"
-            element={<ProtectedRoute>
-              <CreateObject />
-            </ProtectedRoute>}
-          />
-        </Routes>
-      </Suspense>
-      <Footer />
-    </Router>
+    <ModalProvider>
+      <Router>
+        <Header />
+        {isAdmin && <AdminButton onLogout={handleLogout} />}
+        <Suspense fallback={null}>
+          <Routes>
+            <Route
+              path={PATHS.home}
+              element={<HomePage />}
+            />
+            <Route
+              path={PATHS.about}
+              element={<AboutPage />}
+            />
+            <Route
+              path={PATHS.services}
+              element={<ServicesPage />}
+            />
+            <Route
+              path={PATHS.servicesTonStudio}
+              element={<TonStudioPage />}
+            />
+            <Route
+              path={PATHS.servicesVideoProduction}
+              element={<VideoProductionPage />}
+            />
+            <Route
+              path={PATHS.servicesDigitalWeb}
+              element={<DigitalWebPage />}
+            />
+            <Route
+              path={PATHS.servicesSongWriting}
+              element={<SongWritingPage />}
+            />
+            <Route
+              path={PATHS.servicesBookingEvents}
+              element={<BookingEventsPage />}
+            />
+            <Route
+              path={PATHS.servicesReleaseDistribution}
+              element={<ReleaseDistributionPage />}
+            />
+            <Route
+              path={PATHS.servicesPromotion}
+              element={<PromotionPage />}
+            />
+            <Route
+              path={PATHS.bookArtist}
+              element={<BookArtistPage />}
+            />
+            <Route
+              path={PATHS.artist}
+              element={<ArtistPage />}
+            />
+            <Route
+              path={PATHS.contacts}
+              element={<ContactsPage />}
+            />
+            <Route
+              path={PATHS.projects}
+              element={<ProjectsPage />}
+            />
+            <Route
+              path={PATHS.reviews}
+              element={<ReviewsPage />}
+            />
+            <Route
+              path={PATHS.legalNotice}
+              element={<LegalNoticePage />}
+            />
+            <Route
+              path={PATHS.privacy}
+              element={<PrivacyPolicyPage />}
+            />
+            <Route
+              path={PATHS.thankyou}
+              element={<ThankYouPage />}
+            />
+            {/* Admin routes */}
+            <Route
+              path="/app-data"
+              element={<AppData />}
+            />
+            <Route
+              path="/app-data/forgot-password"
+              element={<ForgotPassword />}
+            />
+            <Route
+              path="/app-data/change-password"
+              element={<ProtectedRoute>
+                <ChangePassword />
+              </ProtectedRoute>}
+            />
+            <Route
+              path="/app-data/create-object"
+              element={<ProtectedRoute>
+                <CreateObject />
+              </ProtectedRoute>}
+            />
+            <Route
+              path="/app-data/edit-object/:id"
+              element={<ProtectedRoute>
+                <CreateObject />
+              </ProtectedRoute>}
+            />
+          </Routes>
+        </Suspense>
+        <Footer />
+      </Router>
+    </ModalProvider>
   );
 }

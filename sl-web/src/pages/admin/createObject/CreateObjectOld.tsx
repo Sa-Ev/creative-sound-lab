@@ -8,7 +8,7 @@ import {
   updateArtist,
   UpdateArtistData,
 } from "src/services/artistService";
-import {uploadImage, uploadMultipleImages} from "src/services/uploadService";
+import {deleteImageFromCloudinary, uploadImage, uploadMultipleImages} from "src/services/uploadService";
 import {logger} from "src/utils/logger";
 import styles from "src/pages/admin/CreateObject/CreateObject.module.scss";
 
@@ -384,8 +384,39 @@ export function CreateObject() {
   };
 
   // Remove existing photo (in edit mode)
-  const removeExistingPhoto = (index: number) => {
-    setPhotos((prev) => prev.filter((_, i) => i !== index));
+  // Remove existing photo (in edit mode) - WITH CLOUDINARY DELETION
+  const removeExistingPhoto = async (index: number) => {
+    const photoToDelete = photos[index];
+
+    if (!photoToDelete) {
+      return;
+    }
+
+    try {
+      logger.info("Attempting to delete photo from Cloudinary", {
+        photoUrl: photoToDelete,
+        index,
+      });
+
+      // Delete from Cloudinary first
+      await deleteImageFromCloudinary(photoToDelete);
+
+      logger.info("Photo deleted from Cloudinary successfully", {photoUrl: photoToDelete});
+
+      // Remove from local state
+      setPhotos((prev) => prev.filter((_, i) => i !== index));
+
+      setSuccess("Foto erfolgreich gelöscht");
+
+      // Clear success message after 3 seconds
+      const MESSAGE_TIME = 3000;
+      setTimeout(() => {
+        setSuccess("");
+      }, MESSAGE_TIME);
+    } catch (err) {
+      logger.error("Failed to delete photo from Cloudinary", err, {photoUrl: photoToDelete});
+      setError("Fehler beim Löschen des Fotos aus Cloudinary");
+    }
   };
 
   // Handlers for links
