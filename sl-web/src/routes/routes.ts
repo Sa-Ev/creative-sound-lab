@@ -11,7 +11,7 @@ export const PATHS = {
   servicesReleaseDistribution: "/services/release-distribution",
   servicesPromotion: "/services/promotion",
 
-  bookArtist: "/book-artist",
+  artists: "/artists",
   artist: "/artist/:id",
   contacts: "/contacts",
   artists: "/artists",
@@ -25,13 +25,13 @@ export const PATHS = {
 } as const;
 
 export type PathKey = keyof typeof PATHS;
-  type PathValue<K extends PathKey> = (typeof PATHS)[K];
+type PathValue<K extends PathKey> = (typeof PATHS)[K];
 
 export function buildPath<K extends PathKey>(key: K): PathValue<K>;
 export function buildPath<K extends PathKey>(
-    key: K,
-    params: Record<string, string | number>
-  ): string;
+  key: K,
+  params: Record<string, string | number>
+): string;
 
 export function buildPath<K extends PathKey>(
   key: K,
