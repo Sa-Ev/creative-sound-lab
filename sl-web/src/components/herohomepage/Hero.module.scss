@@ -1,4 +1,5 @@
 @use "src/styles/main" as *;
+@use "src/styles/mixins" as mixin;
 
 .hero {
   position: relative;
@@ -7,7 +8,7 @@
   overflow: hidden;
 
   .image {
-    width: 100%;
+    width: $max-width;
     height: auto;
     display: block;
     object-fit: cover;
@@ -28,23 +29,22 @@
 }
 
 .title {
-  padding: 65px 60px 80px;
+  padding: $hero-title-padding-top-desktop-factor $hero-title-padding-left-right-desktop-factor 0;
   text-align: center;
-  font-size: clamp(50px, 3vw, 30px);
-  font-weight: 600;
+  font-size: $font-l-factor;
+  font-weight: $font-weight-medium;
   color: $color-background-surface;
 }
 
-@media (width <= 768px) {
+@media (width <= 1000px) {
   .title {
-    padding: 60px;
-    font-size: 32px;
+    font-size: $font-msl-factor-tablet;
   }
 }
 
 @media (width <= 576px) {
   .title {
-    padding: 50px 60px;
-    font-size: 24px;
+    padding: $hero-title-padding-top-bottom-mobile-factor $hero-title-padding-left-right-mobile-factor;
+    font-size: $font-m-factor-mobile;
   }
 }

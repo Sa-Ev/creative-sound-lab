@@ -1,5 +1,6 @@
+
 import React from "react";
-import {Helmet} from "react-helmet-async"; // 1. Импорт Helmet
+import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
 import {ExplodeInWrapper} from "src/components/explodeInWrapper/ExplodeInWrapper";
 import {Feedback} from "src/components/feedback/Feedback";
@@ -12,13 +13,17 @@ import styles from "src/pages/homepage/HomePage.module.scss";
 export function HomePage() {
   const {t: translate} = useTranslation("home");
 
-  // Переводы для SEO и подзаголовков
-  const seoTitle = translate("seoTitle"); // 'SL Agency — Music, Video & Web Production'
-  const seoDescription = translate("seoDescription"); // 'Официальный сайт SL Agency, предоставляющей услуги...'
-  const servicesIntroTitle = translate("servicesIntroTitle"); // 'Изучите наши Music production services'
-  const servicesIntroText = translate("servicesIntroText"); // Текст, который был 'undertitle1'
-  const feedbackIntroTitle = translate("feedbackIntroTitle"); // 'Creative partners' или аналогичный
-  const feedbackIntroText = translate("feedbackIntroText"); // Текст, который был 'undertitle4'
+  const seoTitle = translate("seoTitle");
+  const seoDescription = translate("seoDescription");
+  const servicesIntroTitle = translate("servicesIntroTitle");
+  const servicesIntroText = translate("servicesIntroText");
+  const feedbackIntroTitle = translate("feedbackIntroTitle");
+  const feedbackIntroText = translate("feedbackIntroText");
+
+  const underTitle1 = translate("undertitle1");
+  const underTitle2 = translate("undertitle2");
+  const underTitle3 = translate("undertitle3");
+  const underTitle4 = translate("undertitle4");
 
   return (
     <>
@@ -38,7 +43,7 @@ export function HomePage() {
           <Hero />
         </main>
 
-        <section className={styles.UnderTitle}>
+        <section className={styles.visuallyHidden}>
 
           <h2 className={styles.UnderTitlep1}>
             {servicesIntroTitle}
@@ -57,14 +62,28 @@ export function HomePage() {
           </a>
         </section>
 
-        {/* Секция 2: Услуги */}
+        <section className={styles.UnderTitle}>
+
+          <h2 className={styles.UnderTitlep1}>
+            {underTitle1}
+          </h2>
+          <a
+            href="/services"
+            className={styles.UnderTitleLink}
+          >
+            <p className={styles.UnderTitlep2}>
+              {underTitle2}
+            </p>
+          </a>
+        </section>
+
         <section className={styles.ServicesContainer}>
           <ExplodeInWrapper>
             <ServicesOnHome />
           </ExplodeInWrapper>
         </section>
 
-        <section className={styles.UnderTitle}>
+        <section className={styles.visuallyHidden}>
 
           <h2 className={styles.UnderTitlep1}>
             {feedbackIntroTitle}
@@ -75,9 +94,24 @@ export function HomePage() {
           </p>
         </section>
 
+        <section className={styles.UnderTitle}>
+
+          <h2 className={styles.UnderTitlep1}>
+            {underTitle3}
+          </h2>
+          <a
+            href="/services"
+            className={styles.UnderTitleLink}
+          >
+            <p className={styles.UnderTitlep2}>
+              {underTitle4}
+            </p>
+          </a>
+        </section>
+
         <section className={styles.FeedbackContainer}>
           {" "}
-          {/* Семантический тег <section> */}
+
           <RevealWrapper direction="left">
             <Feedback />
           </RevealWrapper>
@@ -85,7 +119,6 @@ export function HomePage() {
 
         <section className={styles.PartnerContainer}>
           {" "}
-          {/* Семантический тег <section> */}
           <RevealWrapper direction="right">
             <Partner />
           </RevealWrapper>
