@@ -28,6 +28,7 @@ import {TonStudioPage} from "src/pages/services/tonStudio/TonStudioPage";
 import {VideoProductionPage} from "src/pages/services/videoProduсtion/VideoProduсtionPage";
 import {ThankYouPage} from "src/pages/thankyou/ThankYouPage";
 import {PATHS} from "src/routes/routes";
+import {ScrollToTop} from "src/utils/ScrollToTop/ScrollToTop";
 
 export function App() {
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
@@ -60,6 +61,7 @@ export function App() {
   return (
     <ModalProvider>
       <Router>
+        <ScrollToTop />
         <Header />
         {isAdmin && <AdminButton onLogout={handleLogout} />}
         <Suspense fallback={null}>

@@ -1,14 +1,15 @@
-/* eslint-disable max-len */
-
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate, useParams} from "react-router-dom";
 import BookingSectionBackground from "src/assets/images/BookingSectionBackground.png";
 import facebook from "src/assets/svg/facebook.svg";
 import InstaCol from "src/assets/svg/InstaCol.svg";
+import leftImage from "src/assets/svg/leftImage.svg";
 import mapPointer from "src/assets/svg/mapPointer.svg";
 import microphone from "src/assets/svg/microphone.svg";
 import ok from "src/assets/svg/ok.svg";
+import rightImage from "src/assets/svg/rightImage.svg";
+import Separator from "src/assets/svg/Separator.svg";
 import Spotify from "src/assets/svg/Spotify.svg";
 import vk from "src/assets/svg/vk.svg";
 import Youtube from "src/assets/svg/Youtube.svg";
@@ -18,7 +19,7 @@ import {logger} from "src/utils/logger";
 import styles from "src/pages/artist/ArtistPage.module.scss";
 
 export function ArtistPage() {
-  const {id} = useParams<{id: string}>();
+  const {id} = useParams<{ id: string }>();
   const navigate = useNavigate();
   const {t: tArtist} = useTranslation("artist");
   const {t: tAdmin} = useTranslation("AdminButton");
@@ -29,6 +30,8 @@ export function ArtistPage() {
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState<number>(0);
   const [deleting, setDeleting] = useState<boolean>(false);
+
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const alert = useAlert();
   const confirm = useConfirm();
@@ -90,6 +93,30 @@ export function ArtistPage() {
     });
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) {
+      return;
+    }
+
+    const touchEndX = e.changedTouches[0].clientX;
+    const diffX = touchStartX - touchEndX;
+    const swipeThreshold = 50;
+
+    if (diffX > swipeThreshold) {
+
+      handleNextPhoto();
+    } else if (diffX < -swipeThreshold) {
+
+      handlePrevPhoto();
+    }
+
+    setTouchStartX(null);
+  };
+
   const handleBookArtist = () => {
     navigate(`/book-artist/${id}`);
   };
@@ -107,9 +134,6 @@ export function ArtistPage() {
 
     // Confirm deletion
     const confirmDelete = await confirm(
-      // `Möchten Sie den Künstler "${artist.name}" wirklich löschen?\n\n` +
-      // "Dies wird auch alle zugehörigen Links entfernen.\n\n" +
-      // "Diese Aktion kann nicht rückgängig gemacht werden.",
       tAdmin("adminButton.deleteConfirm", {name: artist.name}),
       tAdmin("adminButton.confirmTitle"),
     );
@@ -126,8 +150,6 @@ export function ArtistPage() {
 
       logger.info("Artist deleted successfully", {id, name: artist.name});
 
-      // Show success message
-      // await alert(`Künstler "${artist.name}" wurde erfolgreich gelöscht.`);
       await alert(tAdmin("adminButton.deleteSuccess", {name: artist.name}),
         tAdmin("adminButton.infoTitle"),
       );
@@ -136,12 +158,10 @@ export function ArtistPage() {
       navigate("/book-artist");
 
     } catch (err) {
-      /// const errorMessage = err instanceof Error ? err.message : "Fehler beim Löschen des Künstlers";
       const errorMessage = err instanceof Error ? err.message : tAdmin("adminButton.deleteError");
       setError(errorMessage);
       logger.error("Error deleting artist", err, {id, name: artist.name});
 
-      /// await alert(`Fehler beim Löschen: ${errorMessage}`);
       await alert(`${tAdmin("adminButton.deleteError")}: ${errorMessage}`);
       tAdmin("adminButton.infoTitle");
     } finally {
@@ -272,7 +292,11 @@ export function ArtistPage() {
             {tArtist("breadcrumbs.home")}
           </button>
           <span className={styles.breadcrumbSeparator}>
-            ›
+            <img
+              src={Separator}
+              alt=""
+              className={styles.icon_separator}
+            />
           </span>
           <button
             onClick={() => navigate("/book-artist")}
@@ -282,7 +306,11 @@ export function ArtistPage() {
             {tArtist("breadcrumbs.artists")}
           </button>
           <span className={styles.breadcrumbSeparator}>
-            ›
+            <img
+              src={Separator}
+              alt=""
+              className={styles.icon_separator}
+            />
           </span>
           <span className={styles.breadcrumbCurrent}>
             {artist.name}
@@ -296,13 +324,22 @@ export function ArtistPage() {
           {photos.length > ARTIST_PHOTO && (
             <button
               onClick={handlePrevPhoto}
-              className={styles.carouselButton}
+              className={`${styles.carouselButton} ${styles.carouselButtonLeft}`}
               aria-label={tArtist("artist.carousel.previous")}
             >
-              ‹
+              <img
+                className={styles.icon_leftImage}
+                src={leftImage}
+                alt=""
+              />
             </button>
           )}
-          <div className={styles.carousel}>
+
+          <div
+            className={styles.carousel}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <div className={styles.photoContainer}>
               <img
                 src={photos[currentPhotoIndex]}
@@ -318,8 +355,7 @@ export function ArtistPage() {
                 <button
                   key={index}
                   onClick={() => setCurrentPhotoIndex(index)}
-                  className={`${styles.indicator} ${
-                    index === currentPhotoIndex ? styles.indicatorActive : ""
+                  className={`${styles.indicator} ${index === currentPhotoIndex ? styles.indicatorActive : ""
                   }`}
                   aria-label={`${tArtist("artist.carousel.goTo")} ${index + ARTIST_PHOTO}`}
                 />
@@ -330,10 +366,15 @@ export function ArtistPage() {
           {photos.length > ARTIST_PHOTO && (
             <button
               onClick={handleNextPhoto}
-              className={styles.carouselButton}
+              className={`${styles.carouselButton} ${styles.carouselButtonRight}`}
               aria-label={tArtist("artist.carousel.next")}
             >
-              ›
+
+              <img
+                className={styles.icon_rightImage}
+                src={rightImage}
+                alt=""
+              />
             </button>
           )}
         </div>
@@ -358,7 +399,6 @@ export function ArtistPage() {
               {artist.description}
             </p>
 
-            {/* Languages and Country */}
             {(artist.languages || artist.country) && (
               <div className={styles.languagesCountry}>
                 {artist.languages && (
@@ -366,7 +406,7 @@ export function ArtistPage() {
                     <img
                       src={microphone}
                       alt=""
-                      className={styles.icon}
+                      className={styles.iconLanguagesCountry}
                     />
                     <span className={styles.text}>
                       {artist.languages}
@@ -379,7 +419,7 @@ export function ArtistPage() {
                     <img
                       src={mapPointer}
                       alt=""
-                      className={styles.icon}
+                      className={styles.iconLanguagesCountry}
                     />
                     <span className={styles.text}>
                       {artist.country}
@@ -399,18 +439,16 @@ export function ArtistPage() {
             />
             <div className={styles.booking}>
               <h2 className={styles.bookingTitle}>
-                {/* Buchen Sie einen Auftragnehmer für Ihr Projekt */}
+
                 {tArtist("artist.booking.title")}
               </h2>
               <p className={styles.bookingText}>
-                {/* Wir arbeiten ausschließlich mit bewährten Top-Künstlern zusammen. Buchen Sie einen Künstler und kreieren Sie einen Sound, der einer professionellen Bühne würdig ist. */}
                 {tArtist("artist.booking.description")}
               </p>
               <button
                 onClick={handleBookArtist}
                 className={styles.bookButton}
               >
-                {/* Buchen Sie einen Künstler */}
                 {tArtist("artist.booking.button")}
               </button>
             </div>

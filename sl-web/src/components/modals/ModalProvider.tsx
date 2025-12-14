@@ -99,7 +99,7 @@ export function ModalProvider({children}: { children: ReactNode }) {
             {!modal.title && modal.type === "alert" && <h3 className={styles.modalTitle}>
               Info
             </h3>}
-            {modal.message && <p>
+            {modal.message && <p className={styles.message}>
               {modal.message}
             </p>}
 

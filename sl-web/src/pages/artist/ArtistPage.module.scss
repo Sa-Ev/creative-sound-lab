@@ -18,6 +18,10 @@
     // padding-top: $space-4;
     padding-bottom: $space-6;
   }
+
+  @include respond(xs) {
+    padding: auto;
+  }
 }
 
 // Header with Breadcrumbs and Admin Actions
@@ -26,7 +30,6 @@
   flex-direction: column;
   justify-content: space-between;
   margin: $space-1 $space-8 $space-8 $space-11;
-  gap: $space-4;
 
   // @include respond(md) {
   //   align-items: stretch;
@@ -44,19 +47,28 @@
   justify-content: start;
   align-items: center;
   gap: $space-2;
+  margin-top: $space-8;
   font-size: $font-size-ss;
+  font-family: Inter, sans-serif;
   color: rgba($color-text-secondary, 0.7);
 
-  @include respond(sm) {
-    font-size: $font-size-ssx;
-    flex-wrap: wrap;
+  @include respond(md) {
+    // font-size: $font-size-ssx;
+    // flex-wrap: wrap;
+    display: none;
   }
 }
+
+// .breadcrumbSeparator {
+// width: $space-1;
+// height: $space-1;
+// }
 
 .breadcrumbLink {
   background: none;
   border: none;
-  color: rgba($color-text-secondary, 0.7);
+  color: $color-text-item;
+  line-height: $space-5;
   cursor: pointer;
 
   @include transition(color);
@@ -73,12 +85,13 @@
 .breadcrumbSeparator {
   color: rgba($color-text-secondary, 0.7);
   user-select: none;
+  width: $space-6;
 }
 
 .breadcrumbCurrent {
-  color: ($color-text-secondary, 0.7);
-
-  // font-weight: $font-weight-normal;
+  color: $color-background-booking;
+  font-weight: $font-weight-normal;
+  line-height: $space-5;
 }
 
 // Admin Actions
@@ -151,7 +164,7 @@
   }
 
   &:hover:not(:disabled) {
-    background-color: #f44336;
+    background-color: $color-text-error;
     color: $color-text-primary;
     transform: translateY(-$space-0-5);
   }
@@ -163,61 +176,67 @@
 
 // Main Content
 .content {
-  // display: grid;
-  // grid-template-columns: 1fr 1fr;
-  gap: $space-10;
   background-color: $color-background-page;
 
   // border: 3px solid $color-text-primary;
   // @include radius($radius-md);
   // padding: $space-8;
 
-  @include respond(lg) {
-    grid-template-columns: 1fr;
-    gap: $space-8;
-  }
+  // @include respond(lg) {
+  //   grid-template-columns: 1fr;
+  //   gap: $space-8;
+  // }
 
-  @include respond(md) {
-    padding: $space-6;
-    gap: $space-6;
+  @media (width <= $container-md) and (width >= $container-sm) {
+    margin: 0 $space-8;
   }
 
   @include respond(sm) {
-    padding: $space-4;
-    border-width: 2px;
-    gap: $space-5;
+    margin: 0 $space-5;
+
+    // border-width: 2px;
+    // gap: $space-5;
   }
 }
 
 // Carousel Section
 .carouselSection {
+  // padding-inline: 40px;
   // display: flex;
-  // flex-direction: column;
-  // gap: $space-4;
+  // justify-content: center;
+  // gap: $space-5;
+  // align-items: center;
+  margin: 0 auto;
   position: relative;
-  width: 100%;
-  padding-inline: $space-15;
+  max-width: $container-l;
 
-  @media (width <= $container-lg) and (width >= $container-sm) {
-    $numerator: 100vw - #{$container-sm};
-    $denominator: #{$container-lg} - #{$container-sm};
-    $ratio: $numerator / $denominator;
+  // overflow: hidden;
 
-    padding-inline: calc(#{$space-5} + (#{$space-15} - #{$space-5}) * $ratio);
+  // Padding для кнопок: 20px при >= 1440px
+  // @media (width >= $container-max-wide) {
+  //   padding: 0 calc(#{$space-8} + #{$space-5});
+  // }
 
-    // padding-inline: calc(#{$space-5} + (#{$space-15} - #{$space-5}) * ((100vw - #{$container-sm}) / (#{$container-lg} - #{$container-sm})));
-  }
+  //  @media (width < $container-max-wide) and (width > $container-md) {
+  // $numerator: 100vw - #{$container-md};
+  // $denominator: #{$container-max-wide} - #{$container-md};
+  // $ratio: $numerator / $denominator;
+
+  // padding: 0 calc(#{$space-8} + #{$space-5} * ((100vw - #{$container-md}) / (#{$container-max-wide} - #{$container-md})));
+
+  //   // padding-inline: calc(#{$space-5} + (#{$space-15} - #{$space-5}) * ((100vw - #{$container-sm}) / (#{$container-lg} - #{$container-sm})));
+  //  }
 
   // Ниже 768px — 40px
-  @include respond(md) {
-    padding-inline: $space-5;
-  }
+  // @include respond(md) {
+  //   padding-inline: $space-5;
+  // }
 
-  @include respond(lg) {
-    // max-width: 600px;
-    margin: 0 auto;
-    width: 100%;
-  }
+  // @include respond(lg) {
+  //   // max-width: 600px;
+  //   margin: 0 auto;
+  //   width: 100%;
+  // }
 }
 
 .carousel {
@@ -229,40 +248,49 @@
 
   @include radius($border-radius-l);
 
-  // border: 2px solid $color-brand-accent;
+  @media (width <= $container-l) and (width >= $container-md) {
+    margin: 0 $space-8;
+  }
 
-  @include respond(sm) {
+  //  768px----576px
+  @media (width <= $container-md) and (width >= $container-sm) {
+    margin: 0;
+    aspect-ratio: 7 / 4;
+  }
+
+  @media (width <= $container-sm) {
+    margin: 0 $space-1;
     aspect-ratio: 7 / 4;
   }
 }
 
 .photoContainer {
   width: 100%;
-
-  // height: 100%;
-  // position: relative;
 }
 
 .photo {
   width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
+}
+
+.icon_leftImage,
+.icon_rightImage {
+  width: 24px;
+  height: 24px;
+  transition: filter $transition-fast;
 }
 
 .carouselButton {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba($color-text-primary, 0.8);
-  color: $color-background-main;
-
-  // border: 1px solid #363636;
-  width: $space-9;
-  height: $space-9;
-  border-radius: 24%;
-  font-size: $space-9;
+  background-color: transparent;
+  width: $space-8;
+  height: $space-7;
+  border: none;
+  border-radius: $radius-sm;
   cursor: pointer;
 
   @include transition(all, $transition-fast);
@@ -270,35 +298,67 @@
 
   z-index: $z-floating;
 
-  &:first-of-type {
-    left: $space-3;
-    border: none;
-  }
-
-  &:last-of-type {
-    right: $space-3;
-    border: none;
+  @media (width <= 768px) {
+    display: none;
   }
 
   &:hover {
-    background-color: $color-brand-accent;
+    background-color: $color-background-header;
+    opacity: 0.5;
+    color: white;
     transform: translateY(-50%) scale(1.1);
-  }
 
-  @include respond(sm) {
-    width: 40px;
-    height: 40px;
-    font-size: 24px;
-
-    &:first-of-type {
-      left: $space-2;
-    }
-
-    &:last-of-type {
-      right: $space-2;
+    .icon_leftImage,
+    .icon_rightImage {
+      filter: brightness(0) invert(1);
     }
   }
 }
+
+.carouselButtonLeft {
+  // При ширине >= 1440px
+  @media (width >= $container-max-wide) {
+    left: calc(
+      50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5}
+    );
+  }
+
+  // От 1098px до 1440px
+  @media (width < $container-max-wide) and (width >= $carousel-width-desktop) {
+    left: 0;
+  }
+
+  // От 768px до 1098px - кнопки вплотную к carousel (gap = 0)
+  @media (width < $carousel-width-desktop) and (width > $container-md) {
+    left: 0;
+  }
+}
+
+.carouselButtonRight {
+  // При ширине >= 1440px
+  @media (width >= $container-max-wide) {
+    right: calc(
+      50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5}
+    );
+  }
+
+  // От 1098px до 1440px
+  @media (width < $container-max-wide) and (width >= $carousel-width-desktop) {
+    right: 0;
+  }
+
+  // От 768px до 1098px - кнопки вплотную к carousel (gap = 0)
+  @media (width < $carousel-width-desktop) and (width > $container-md) {
+    right: 0;
+  }
+}
+
+// .icon_leftImage,
+// .icon_rightImage {
+//   width: 24px;
+//   height: 24px;
+//   transition: filter $transition-fast;
+// }
 
 .carouselIndicators {
   display: flex;
@@ -343,6 +403,12 @@
   display: flex;
   flex-direction: column;
   gap: $space-6;
+
+  @include respond(md) {
+    gap: $space-5;
+
+    // margin: 0 $space-6;
+  }
 
   @include respond(sm) {
     gap: $space-5;
@@ -401,10 +467,10 @@
   font-family: Inter, sans-serif;
   margin: 0;
 
-  @include respond(sm) {
-    font-size: $font-size-ss;
-    line-height: 1.6;
-  }
+  // @include respond(sm) {
+  //   font-size: $font-size-ss;
+  //   line-height: 1.6;
+  // }
 }
 
 .languagesCountry {
@@ -464,7 +530,7 @@
   }
 
   @include respond(sm) {
-    margin-top: $space-5;
+    margin-top: $space-8;
 
     // padding: $space-4;
   }
@@ -499,12 +565,12 @@
   color: $color-background-booking;
   font-size: $font-size-md;
   font-weight: $font-weight-medium;
-  margin: 0 0 $space-3;
+  margin: 0 $space-3 $space-3;
 
-  @include respond(sm) {
-    font-size: $font-size-sl;
-    margin-bottom: $space-2;
-  }
+  // @include respond(sm) {
+  //   font-size: $font-size-sl;
+  //   margin-bottom: $space-2;
+  // }
 }
 
 .bookingText {
@@ -520,21 +586,25 @@
 }
 
 .bookButton {
-  padding: $space-4 $space-8;
+  padding: $space-2 $space-4;
   background-color: $color-background-booking;
+  font-size: $font-size-sl;
+  font-family: Inter, sans-serif;
   color: $color-text-primary;
   border: none;
 
   @include radius($radius-sm);
 
-  font-size: font-size-sl;
-  font-weight: $font-weight-normal;
+  // font-size: font-size-sl;
+  // font-weight: $font-weight-normal;
   cursor: pointer;
 
   @include transition(all, $transition-fast);
 
   &:hover {
-    background-color: $color-brand-accent;
+    background-color: $color-background-booking;
+    color: $color-text-primary;
+    border: $border-width-m solid $color-brand-accent;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba($color-brand-accent, 0.3);
   }
@@ -546,7 +616,7 @@
   @include respond(sm) {
     padding: $space-3 $space-6;
     font-size: $font-size-ss;
-    width: 100%;
+    width: 50%;
   }
 }
 
@@ -563,16 +633,17 @@
   display: flex;
   justify-content: center;
   gap: $space-3;
-  flex-wrap: wrap;
+
+  // flex-wrap: wrap;
 
   @include respond(sm) {
-    flex-direction: column;
+    // flex-direction: column;
     gap: $space-2;
   }
 }
 
 .socialButton {
-  // flex: 1;
+  flex: 1;
   min-width: 140px;
   padding: $space-3 $space-4;
   background-color: transparent;
@@ -602,9 +673,12 @@
   }
 
   @include respond(sm) {
-    min-width: unset;
-    padding: $space-3;
+    min-width: 130px;
+    padding: 0;
+    border: none;
     font-size: $font-size-ss;
+
+    // width: 100%;
   }
 }
 

@@ -80,6 +80,10 @@
     @media (width <= 1080px) {
       @content;
     }
+  } @else if $breakpoint == l {
+    @media (width <= 1180px) {
+      @content;
+    }
   } @else if $breakpoint == xxl {
     @media (width <= 1440px) {
       @content;
