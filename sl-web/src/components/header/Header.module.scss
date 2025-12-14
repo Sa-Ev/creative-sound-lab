@@ -111,11 +111,12 @@
   align-items: center;
   gap: $space-2;
   cursor: pointer;
+  margin-top: $space-6;
 }
 
 .langOption {
-  width: 34px;
-  height: 27px;
+  width: $lang-switch-width;
+  height: $lang-switch-height;
   text-align: center;
   cursor: pointer;
   transition: color $transition-base;
@@ -141,9 +142,9 @@
 .divider {
   display: inline-block;
   width: $border-width-sm;
-  height: $space-6;
+  height: $lang-divider-height-desktop;
   background: $color-text-primary;
-  margin: 0 $space-2;
+  margin: 0 $space-3;
   vertical-align: middle;
 }
 
@@ -196,7 +197,7 @@
     inset: 0;
     z-index: $z-overlay;
     background: $color-overlay-dark;
-    backdrop-filter: blur(1px);
+    backdrop-filter: blur($overlay-blur-strength);
   }
 }
 
@@ -206,7 +207,7 @@
   top: 0;
   right: 0;
   height: 100%;
-  width: min(85vw, $drawer-width-tablet);
+  width: min($drawer-width-percentage, $drawer-width-tablet);
   background: $color-background-surface;
   transform: translateX(100%);
   transition: transform $transition-slow;
@@ -306,7 +307,7 @@
   .divider {
     display: inline-block;
     width: $border-width-sm;
-    height: $space-8;
+    height: $lang-divider-height-mobile;
     background: $color-text-primary;
     margin: 0 $space-3;
     vertical-align: middle;
@@ -371,5 +372,15 @@
   .container {
     padding: 0 $container-pad-desktop;
     height: $header-height-mobile;
+  }
+}
+
+/* === FIX: drawer stays mobile size below breakpoint === */
+@media (max-width: $header-mobile-breakpoint) {
+  .drawerPanel {
+    width: $drawer-width-mobile !important;
+    height: $drawer-height-mobile !important;
+    max-width: $drawer-width-mobile !important;
+    max-height: $drawer-height-mobile !important;
   }
 }

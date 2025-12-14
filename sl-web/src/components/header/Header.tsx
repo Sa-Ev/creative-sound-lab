@@ -12,6 +12,7 @@ export function Header(): JSX.Element {
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
+  // 🔒 Disable scroll when menu is open
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
@@ -20,6 +21,7 @@ export function Header(): JSX.Element {
     };
   }, [isMenuOpen]);
 
+  // ⌨️ Close on ESC key
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -33,6 +35,7 @@ export function Header(): JSX.Element {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen, closeMenu]);
 
+  // 🚪 Close when navigating
   useEffect(() => closeMenu(), [location.pathname, closeMenu]);
 
   const handleLanguageChange = (lang: string): void => {
@@ -46,9 +49,31 @@ export function Header(): JSX.Element {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Studio Light",
-    url: "https://yourwebsite.com",
-    logo: "https://yourwebsite.com" + logo,
+    name: "TLSG Studio",
+    alternateName: "Das kreative Labor von Sergiy Grachov",
+    description:
+      "TLSG Studio — kreative Design- und Technologiestudio mit Sitz in Münster, Deutschland.",
+    url: "https://placeholder.com", // Заменить на реальный домен
+    logo: "https://placeholder.com/assets/logos/SL_logo.png", // Заменить на реальный путь
+    email: "tlsgstudio@gmail.com",
+    telephone: "+49 151 25938806",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Münster",
+      addressCountry: "Germany",
+    },
+    founder: {
+      "@type": "Person",
+      name: "Sergiy Grachov",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Customer Support",
+      email: "tlsgstudio@gmail.com",
+      telephone: "+49 151 25938806",
+      availableLanguage: ["German", "English"],
+    },
+    sameAs: [],
   };
 
   return (
@@ -68,7 +93,7 @@ export function Header(): JSX.Element {
         >
           <img
             src={logo}
-            alt="Logo"
+            alt="TLSG Studio Logo"
           />
         </NavLink>
 
@@ -109,7 +134,7 @@ export function Header(): JSX.Element {
           </NavLink>
         </nav>
 
-        {/* === LANGUAGE SWITCH === */}
+        {/* === LANGUAGE SWITCH (DESKTOP) === */}
         <div
           className={styles.languageSwitchCustom}
           role="group"
@@ -209,7 +234,7 @@ export function Header(): JSX.Element {
             </NavLink>
           </nav>
 
-          {/* === MOBILE LANG SWITCH === */}
+          {/* === LANGUAGE SWITCH (MOBILE) === */}
           <div
             className={styles.languageSwitchMobile}
             role="group"
