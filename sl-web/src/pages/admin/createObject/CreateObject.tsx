@@ -103,7 +103,6 @@ export function CreateObject() {
             photosCount: artist.photos?.length || MIN_LINKS_COUNT,
           });
         } catch (err) {
-          ///setError("Fehler beim Laden der Künstlerdaten");
           setError(t("createObject.errors.loadFailed"));
           logger.error("Fehler beim Laden der Künstlerdaten", err);
         } finally {
@@ -117,7 +116,6 @@ export function CreateObject() {
   // Validation of required fields
   const validateForm = (): boolean => {
     if (!name.trim()) {
-      /// setError("Bitte geben Sie den Namen des Künstlers ein");
       setError(t("createObject.errors.nameRequired"));
 
       return false;
@@ -125,14 +123,12 @@ export function CreateObject() {
 
     // Check if we have main photo (either file or existing URL in edit mode)
     if (!mainPhotoFile && !photoUrl) {
-      /// setError("Bitte laden Sie ein Hauptfoto hoch");
       setError(t("createObject.errors.photoRequired"));
 
       return false;
     }
 
     if (!description.trim()) {
-      /// setError("Bitte geben Sie eine Beschreibung ein");
       setError(t("createObject.errors.descriptionRequired"));
 
       return false;
@@ -144,7 +140,6 @@ export function CreateObject() {
       try {
         new URL(link);
       } catch {
-        /// setError(`Ungültige Link-URL: ${link}`);
         setError(t("createObject.errors.invalidUrl", {url: link}));
 
         return false;
@@ -278,7 +273,6 @@ export function CreateObject() {
 
         await updateArtist(Number(id), updateData);
         logger.info("Artist updated successfully", {id, name});
-        /// setSuccess("Künstler erfolgreich aktualisiert!");
         setSuccess(t("createObject.success.updated"));
       } else {
         // Creating a new artist
@@ -296,7 +290,6 @@ export function CreateObject() {
         logger.info("Creating a new artist", {createData});
         await createArtist(createData);
         logger.info("Artist successfully created", {name});
-        /// setSuccess("Künstler erfolgreich erstellt!");
         setSuccess(t("createObject.success.created"));
       }
 
@@ -314,7 +307,6 @@ export function CreateObject() {
 
       const displayMessage =
         responseData?.message ||
-        /// `Fehler beim ${isEditMode ? "Aktualisieren" : "Erstellen"} des Künstlers`;
         t(isEditMode ? "createObject.errors.updateFailed" : "createObject.errors.createFailed");
       setError(displayMessage);
 
@@ -344,7 +336,6 @@ export function CreateObject() {
 
     // Validate file type
     if (!file.type.startsWith("image/")) {
-      /// setError("Bitte wählen Sie eine Bilddatei aus");
       setError(t("createObject.errors.invalidFileType"));
 
       return;
@@ -353,7 +344,6 @@ export function CreateObject() {
     // Validate file size (max 10MB)
     const MAX_SIZE = MAX_QUANTITY * MAX_PIXELS * MAX_PIXELS;
     if (file.size > MAX_SIZE) {
-      /// setError("Datei ist zu groß. Maximale Größe: 10MB");
       setError(t("createObject.errors.fileTooLarge"));
 
       return;
@@ -388,13 +378,11 @@ export function CreateObject() {
 
     for (const file of filesArray) {
       if (!file.type.startsWith("image/")) {
-        /// setError("Alle Dateien müssen Bilder sein");
         setError(t("createObject.errors.allFilesMustBeImages"));
 
         return;
       }
       if (file.size > MAX_SIZE) {
-        /// setError(`Datei ${file.name} ist zu groß. Maximale Größe: 10MB`);
         setError(t("createObject.errors.fileNameTooLarge", {name: file.name}));
 
         return;
@@ -430,7 +418,6 @@ export function CreateObject() {
 
       // Remove from local state
       setPhotos((prev) => prev.filter((_, i) => i !== index));
-      /// setSuccess("Foto erfolgreich gelöscht");
       setSuccess(t("createObject.photos.photoDeleted"));
 
       // Clear success message after 3 seconds
@@ -440,7 +427,6 @@ export function CreateObject() {
       }, MESSAGE_TIME);
     } catch (err) {
       logger.error("Failed to delete photo from Cloudinary", err, {photoUrl: photoToDelete});
-      /// setError("Fehler beim Löschen des Fotos aus Cloudinary");
       setError(t("createObject.errors.deletePhotoFailed"));
     }
   };
@@ -533,7 +519,6 @@ export function CreateObject() {
     return (
       <div className={styles.createObjectContainer}>
         <div className={styles.loading}>
-          {/* Künstlerdaten werden geladen... */}
           {t("createObject.loading")}
         </div>
       </div>
@@ -543,7 +528,6 @@ export function CreateObject() {
   return (
     <div className={styles.createObjectContainer}>
       <h2 className={styles.title}>
-        {/* {isEditMode ? "Künstler bearbeiten" : "Neuen Künstler erstellen"} */}
         {isEditMode ? t("createObject.title.edit") : t("createObject.title.create")}
       </h2>
 
@@ -578,7 +562,6 @@ export function CreateObject() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             className={styles.formInput}
-            /// placeholder="z.B. Max Mustermann"
             placeholder={t("createObject.fields.name.placeholder")}
             required
           />
@@ -590,7 +573,7 @@ export function CreateObject() {
             htmlFor="genre"
             className={styles.formLabel}
           >
-            {/* Genre (optional) */}
+
             {t("createObject.fields.genre.label")}
           </label>
           <input
@@ -599,7 +582,6 @@ export function CreateObject() {
             value={genre}
             onChange={(e) => setGenre(e.target.value)}
             className={styles.formInput}
-            /// placeholder="z.B. Popmusik, Rock, Jazz"
             placeholder={t("createObject.fields.genre.placeholder")}
           />
         </div>
@@ -610,7 +592,7 @@ export function CreateObject() {
             htmlFor="languages"
             className={styles.formLabel}
           >
-            {/* Sprachen (optional) */}
+
             {t("createObject.fields.languages.label")}
           </label>
           <input
@@ -619,7 +601,6 @@ export function CreateObject() {
             value={languages}
             onChange={(e) => setLanguages(e.target.value)}
             className={styles.formInput}
-            /// placeholder="z.B. Deutsch und Englisch"
             placeholder={t("createObject.fields.languages.placeholder")}
           />
         </div>
@@ -630,7 +611,7 @@ export function CreateObject() {
             htmlFor="country"
             className={styles.formLabel}
           >
-            {/* Land (optional) */}
+
             {t("createObject.fields.country.label")}
           </label>
           <input
@@ -639,14 +620,12 @@ export function CreateObject() {
             value={country}
             onChange={(e) => setCountry(e.target.value)}
             className={styles.formInput}
-            /// placeholder="z.B. Deutschland"
             placeholder={t("createObject.fields.country.placeholder")}
           />
         </div>
 
         {/* Main Photo Upload */}
         <div className={styles.sectionTitle}>
-          {/* Hauptfoto hochladen * */}
           {t("createObject.photos.mainTitle")}
         </div>
 
@@ -662,10 +641,9 @@ export function CreateObject() {
               type="button"
               onClick={handleRemoveMainPhoto}
               className={styles.removePhotoBtn}
-              /// aria-label="Hauptfoto entfernen"
               aria-label={t("createObject.photos.removeMain")}
             >
-              {/* ✕ Hauptfoto entfernen */}
+
               {t("createObject.photos.removeMain")}
             </button>
           </div>
@@ -687,7 +665,7 @@ export function CreateObject() {
                 <span className={styles.dropZoneIcon}>
                   📁
                 </span>
-                {/* Bild hierher ziehen oder klicken zum Auswählen */}
+
                 {t("createObject.photos.dropZone")}
               </p>
               <input
@@ -712,7 +690,7 @@ export function CreateObject() {
             onClick={() => fileInputRef.current?.click()}
             className={styles.addLinkBtn}
           >
-            {/* Hauptfoto ersetzen */}
+
             {t("createObject.photos.replaceMain")}
           </button>
         )}
@@ -735,7 +713,6 @@ export function CreateObject() {
         {photos.length > 0 && (
           <div>
             <p className={styles.formLabel}>
-              {/* Vorhandene Fotos: */}
               {t("createObject.photos.existingPhotos")}
             </p>
             {photos.map((photo, index) => (
@@ -767,7 +744,6 @@ export function CreateObject() {
         {additionalPhotoFiles.length > 0 && (
           <div>
             <p className={styles.formLabel}>
-              {/* Neue Fotos zum Hochladen: */}
               {t("createObject.photos.newPhotos")}
             </p>
             {additionalPhotoFiles.map((file, index) => (
@@ -808,7 +784,6 @@ export function CreateObject() {
           onClick={() => additionalPhotosInputRef.current?.click()}
           className={styles.addLinkBtn}
         >
-          {/* + Zusätzliche Fotos auswählen */}
           {t("createObject.photos.selectAdditional")}
         </button>
 
@@ -818,7 +793,7 @@ export function CreateObject() {
             htmlFor="description"
             className={styles.formLabel}
           >
-            {/* Beschreibung * */}
+
             {t("createObject.fields.description.label")}
           </label>
           <textarea
@@ -848,7 +823,6 @@ export function CreateObject() {
               value={link}
               onChange={(e) => handleLinkChange(index, e.target.value)}
               className={styles.formInput}
-              /// placeholder={`Link ${index + MIN_LINKS_COUNT} (z.B. https://instagram.com/...)`}
               placeholder={t("createObject.links.placeholder", {number: index + MIN_LINKS_COUNT})}
             />
             {(isEditMode || links.length > MIN_LINKS_COUNT) && (
@@ -856,7 +830,6 @@ export function CreateObject() {
                 type="button"
                 onClick={() => removeLink(index)}
                 className={styles.removeLinkBtn}
-                /// aria-label="Link entfernen"
                 aria-label={t("createObject.links.remove")}
               >
                 ✕
@@ -869,7 +842,6 @@ export function CreateObject() {
           onClick={addLink}
           className={styles.addLinkBtn}
         >
-          {/* + Link hinzufügen */}
           {t("createObject.links.add")}
         </button>
 
@@ -881,7 +853,6 @@ export function CreateObject() {
             onClick={() => navigate("/book-artist")}
             disabled={loading}
           >
-            {/* Abbrechen */}
             {t("createObject.buttons.cancel")}
           </button>
           <button
@@ -892,8 +863,6 @@ export function CreateObject() {
             {loading
               ? uploadProgress || t("createObject.buttons.processing")
               : isEditMode
-                /// ? "Künstler aktualisieren"
-                /// : "Künstler erstellen"}
                 ? t("createObject.buttons.update")
                 : t("createObject.buttons.create")}
           </button>

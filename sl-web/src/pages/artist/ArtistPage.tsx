@@ -2,20 +2,18 @@ import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate, useParams} from "react-router-dom";
 import BookingSectionBackground from "src/assets/images/BookingSectionBackground.png";
-import facebook from "src/assets/svg/facebook.svg";
-import InstaCol from "src/assets/svg/InstaCol.svg";
-import leftImage from "src/assets/svg/leftImage.svg";
 import mapPointer from "src/assets/svg/mapPointer.svg";
 import microphone from "src/assets/svg/microphone.svg";
-import ok from "src/assets/svg/ok.svg";
-import rightImage from "src/assets/svg/rightImage.svg";
 import Separator from "src/assets/svg/Separator.svg";
-import Spotify from "src/assets/svg/Spotify.svg";
-import vk from "src/assets/svg/vk.svg";
-import Youtube from "src/assets/svg/Youtube.svg";
 import {useAlert, useConfirm} from "src/components/modals/modalAPI";
 import {Artist, deleteArtist, getArtistById} from "src/services/artistService";
 import {logger} from "src/utils/logger";
+import {
+  filterLinksByPlatforms,
+  getPlatformName,
+  getPlatformSvgPath,
+  SocialPlatform,
+} from "src/utils/socialPlatforms";
 import styles from "src/pages/artist/ArtistPage.module.scss";
 
 export function ArtistPage() {
@@ -30,14 +28,12 @@ export function ArtistPage() {
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState<number>(0);
   const [deleting, setDeleting] = useState<boolean>(false);
-
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const alert = useAlert();
   const confirm = useConfirm();
 
   useEffect(() => {
-    // Check if user is admin
     const token = sessionStorage.getItem("adminToken");
     setIsAdmin(!!token);
 
@@ -66,7 +62,9 @@ export function ArtistPage() {
 
     loadArtistData();
   }, [id, tArtist]);
+
   const ARTIST_PHOTO = 1;
+
   const handlePrevPhoto = () => {
     const photos = artist?.photos;
     if (!photos || photos.length <= ARTIST_PHOTO) {
@@ -107,10 +105,8 @@ export function ArtistPage() {
     const swipeThreshold = 50;
 
     if (diffX > swipeThreshold) {
-
       handleNextPhoto();
     } else if (diffX < -swipeThreshold) {
-
       handlePrevPhoto();
     }
 
@@ -132,7 +128,6 @@ export function ArtistPage() {
       return;
     }
 
-    // Confirm deletion
     const confirmDelete = await confirm(
       tAdmin("adminButton.deleteConfirm", {name: artist.name}),
       tAdmin("adminButton.confirmTitle"),
@@ -150,13 +145,12 @@ export function ArtistPage() {
 
       logger.info("Artist deleted successfully", {id, name: artist.name});
 
-      await alert(tAdmin("adminButton.deleteSuccess", {name: artist.name}),
+      await alert(
+        tAdmin("adminButton.deleteSuccess", {name: artist.name}),
         tAdmin("adminButton.infoTitle"),
       );
 
-      // Redirect to artists list
       navigate("/book-artist");
-
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : tAdmin("adminButton.deleteError");
       setError(errorMessage);
@@ -167,41 +161,6 @@ export function ArtistPage() {
     } finally {
       setDeleting(false);
     }
-  };
-
-  const getSocialLinks = () => {
-    if (!artist?.links) {
-      return {spotify: null, youtube: null, instagram: null};
-    }
-
-    const links = {
-      spotify: artist.links.find(link =>
-        link.url.includes("spotify") || link.platform === "spotify",
-      ),
-      youtube: artist.links.find(link =>
-        link.url.includes("youtube") || link.platform === "youtube",
-      ),
-      instagram: artist.links.find(link =>
-        link.url.includes("instagram") || link.platform === "instagram",
-      ),
-      facebook: artist.links.find(link =>
-        link.url.includes("facebook") || link.platform === "facebook",
-      ),
-      twitter: artist.links.find(link =>
-        link.url.includes("twitter") || link.platform === "twitter",
-      ),
-      vk: artist.links.find(link =>
-        link.url.includes("vk") || link.platform === "vk",
-      ),
-      ok: artist.links.find(link =>
-        link.url.includes("ok") || link.platform === "ok",
-      ),
-      tiktok: artist.links.find(link =>
-        link.url.includes("tiktok") || link.platform === "tiktok",
-      ),
-    };
-
-    return links;
   };
 
   if (loading) {
@@ -253,14 +212,27 @@ export function ArtistPage() {
     );
   }
 
-  const socialLinks = getSocialLinks();
-  const photos = artist.photos && artist.photos.length > 0
+  const photos = artist?.photos && artist.photos.length > 0
     ? artist.photos
     : [artist.photoUrl];
 
+  const socialPlatforms: SocialPlatform[] = [
+    "spotify",
+    "facebook",
+    "youtube",
+    "instagram",
+    "vk",
+    "ok",
+  ];
+
+  const socialLinks = artist?.links
+    ? filterLinksByPlatforms(artist.links, socialPlatforms)
+    : ({} as Record<SocialPlatform, null>);
+
+  const hasAnySocialLinks = socialPlatforms.some(platform => socialLinks[platform]);
+
   return (
     <div className={styles.container}>
-      {/* Header with Breadcrumbs and Admin Actions */}
       <div className={styles.header}>
         {isAdmin && (
           <div className={styles.adminActions}>
@@ -269,7 +241,6 @@ export function ArtistPage() {
               className={styles.editButton}
               disabled={deleting}
             >
-              {/* Bearbeiten */}
               {tAdmin("adminButton.edit")}
             </button>
             <button
@@ -277,7 +248,6 @@ export function ArtistPage() {
               className={styles.deleteButton}
               disabled={deleting}
             >
-              {/* {deleting ? "Wird gelöscht..." : "Löschen"} */}
               {deleting ? tAdmin("adminButton.deleting") : tAdmin("adminButton.delete")}
             </button>
           </div>
@@ -288,7 +258,6 @@ export function ArtistPage() {
             onClick={() => navigate("/")}
             className={styles.breadcrumbLink}
           >
-            {/* {t("Startseite")} */}
             {tArtist("breadcrumbs.home")}
           </button>
           <span className={styles.breadcrumbSeparator}>
@@ -302,7 +271,6 @@ export function ArtistPage() {
             onClick={() => navigate("/book-artist")}
             className={styles.breadcrumbLink}
           >
-            {/* {t("Leistungen")} */}
             {tArtist("breadcrumbs.artists")}
           </button>
           <span className={styles.breadcrumbSeparator}>
@@ -319,7 +287,6 @@ export function ArtistPage() {
       </div>
 
       <div className={styles.content}>
-        {/* Photo Carousel */}
         <div className={styles.carouselSection}>
           {photos.length > ARTIST_PHOTO && (
             <button
@@ -327,11 +294,7 @@ export function ArtistPage() {
               className={`${styles.carouselButton} ${styles.carouselButtonLeft}`}
               aria-label={tArtist("artist.carousel.previous")}
             >
-              <img
-                className={styles.icon_leftImage}
-                src={leftImage}
-                alt=""
-              />
+              <span className={`${styles.carouselArrowIcon} ${styles.carouselArrowLeft}`} />
             </button>
           )}
 
@@ -355,8 +318,7 @@ export function ArtistPage() {
                 <button
                   key={index}
                   onClick={() => setCurrentPhotoIndex(index)}
-                  className={`${styles.indicator} ${index === currentPhotoIndex ? styles.indicatorActive : ""
-                  }`}
+                  className={`${styles.indicator} ${index === currentPhotoIndex ? styles.indicatorActive : ""}`}
                   aria-label={`${tArtist("artist.carousel.goTo")} ${index + ARTIST_PHOTO}`}
                 />
               ))}
@@ -369,31 +331,20 @@ export function ArtistPage() {
               className={`${styles.carouselButton} ${styles.carouselButtonRight}`}
               aria-label={tArtist("artist.carousel.next")}
             >
-
-              <img
-                className={styles.icon_rightImage}
-                src={rightImage}
-                alt=""
-              />
+              <span className={`${styles.carouselArrowIcon} ${styles.carouselArrowRight}`} />
             </button>
           )}
         </div>
 
-        {/* Artist Info */}
         <div className={styles.infoSection}>
-          {/* Genre */}
-          {artist.genre && (
-            <p className={styles.genre}>
-              {artist.genre || "TEST GENRE"}
-            </p>
-          )}
+          {artist.genre && <p className={styles.genre}>
+            {artist.genre}
+          </p>}
 
-          {/* Artist Name */}
           <h3 className={styles.name}>
             {artist.name}
           </h3>
 
-          {/* Description */}
           <div className={styles.descriptionSection}>
             <p className={styles.description}>
               {artist.description}
@@ -430,7 +381,6 @@ export function ArtistPage() {
             )}
           </div>
 
-          {/* Booking Section */}
           <div className={styles.bookingSection}>
             <img
               src={BookingSectionBackground}
@@ -439,7 +389,6 @@ export function ArtistPage() {
             />
             <div className={styles.booking}>
               <h2 className={styles.bookingTitle}>
-
                 {tArtist("artist.booking.title")}
               </h2>
               <p className={styles.bookingText}>
@@ -454,115 +403,40 @@ export function ArtistPage() {
             </div>
           </div>
 
-          {/* Social Media Links */}
-          {(socialLinks.spotify || socialLinks.youtube || socialLinks.instagram) && (
+          {hasAnySocialLinks && (
             <div className={styles.socialSection}>
               <h2 className={styles.sectionTitle}>
                 {tArtist("artist.social.title")}
               </h2>
               <div className={styles.socialLinks}>
-                {socialLinks.spotify && (
-                  <a
-                    href={socialLinks.spotify.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.socialButton}
-                  >
-                    <span className={styles.socialIcon}>
-                      <img
-                        src={Spotify}
-                        alt=""
-                        className={styles.icon}
+                {socialPlatforms.map(platform => {
+                  const link = socialLinks[platform];
+                  const svgPath = getPlatformSvgPath(platform);
+
+                  if (!link || !svgPath) {
+                    return null;
+                  }
+
+                  return (
+                    <a
+                      key={platform}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.socialButton}
+                    >
+                      <span
+                        className={styles.socialIcon}
+                        data-platform={platform}
                       />
-                    </span>
-                    Spotify →
-                  </a>
-                )}
-                {socialLinks.facebook && (
-                  <a
-                    href={socialLinks.facebook.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.socialButton}
-                  >
-                    <span className={styles.socialIcon}>
-                      <img
-                        src={facebook}
-                        alt=""
-                        className={styles.icon}
-                      />
-                    </span>
-                    Facebook →
-                  </a>
-                )}
-                {socialLinks.youtube && (
-                  <a
-                    href={socialLinks.youtube.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.socialButton}
-                  >
-                    <span className={styles.socialIcon}>
-                      <img
-                        src={Youtube}
-                        alt=""
-                        className={styles.icon}
-                      />
-                    </span>
-                    YouTube →
-                  </a>
-                )}
-                {socialLinks.instagram && (
-                  <a
-                    href={socialLinks.instagram.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.socialButton}
-                  >
-                    <span className={styles.socialIcon}>
-                      <img
-                        src={InstaCol}
-                        alt=""
-                        className={styles.icon}
-                      />
-                    </span>
-                    Instagram →
-                  </a>
-                )}
-                {socialLinks.vk && (
-                  <a
-                    href={socialLinks.vk.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.socialButton}
-                  >
-                    <span className={styles.socialIcon}>
-                      <img
-                        src={vk}
-                        alt=""
-                        className={styles.icon}
-                      />
-                    </span>
-                    VK →
-                  </a>
-                )}
-                {socialLinks.ok && (
-                  <a
-                    href={socialLinks.ok.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.socialButton}
-                  >
-                    <span className={styles.socialIcon}>
-                      <img
-                        src={ok}
-                        alt=""
-                        className={styles.icon}
-                      />
-                    </span>
-                    OK →
-                  </a>
-                )}
+                      <span className={styles.socialText}>
+                        {getPlatformName(platform)}
+                        {" "}
+                        →
+                      </span>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -571,4 +445,3 @@ export function ArtistPage() {
     </div>
   );
 }
-

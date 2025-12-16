@@ -21,11 +21,11 @@
 
 // Кнопка Admin
 .adminButton {
-  margin-top: $space-1;
-  padding: $space-2 $space-4;
+  margin-top: $space-5-5;
+  padding: $space-2-5 $space-4;
   background-color: $color-background-main;
   color: $color-text-primary;
-  border: $border-width-m solid $color-text-primary;
+  border: $border-width-m solid $color-button-platinum;
   border-radius: $radius-md;
   font-size: 16px;
   font-weight: 600;
@@ -35,8 +35,8 @@
   box-shadow: $shadow-mm;
 
   &:hover {
-    background-color: $color-brand-accent;
-    border-color: $color-brand-accent;
+    background-color: $color-button-platinum;
+    border-color: $color-text-primary;
     transform: translateY(-2px);
     box-shadow: $shadow-lg;
   }

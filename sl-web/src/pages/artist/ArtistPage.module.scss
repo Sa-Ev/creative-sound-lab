@@ -96,7 +96,7 @@
 
 // Admin Actions
 .adminActions {
-  margin-right: $space-15;
+  margin: $space-5 $space-15 0 0;
   display: flex;
   justify-content: right;
   gap: $space-7;
@@ -113,19 +113,16 @@
 }
 
 .editButton {
-  // background-color: $color-brand-accent;
-  // color: $color-text-primary;
-  padding: $space-2 $space-4;
-
-  @include radius($radius-sm);
-
+  width: $space-14;
+  padding: $space-2 0;
   font-size: $font-size-sm;
   font-weight: $font-weight-normal;
   cursor: pointer;
 
+  @include radius($radius-sm);
   @include transition(all, $transition-fast);
 
-  border: $border-width-m solid $color-brand-accent;
+  border: $border-width-m solid $color-background-booking;
   white-space: nowrap;
 
   &:disabled {
@@ -136,27 +133,23 @@
   &:hover:not(:disabled) {
     background-color: transparent;
     color: $color-brand-accent;
+    border-color: $color-brand-accent;
     transform: translateY(-$space-0-5);
   }
 }
 
 .deleteButton {
-  // background-color: transparent;
+  width: $space-14;
   color: #f44336;
-
-  // border-color: #f44336;
-  padding: $space-2 $space-4;
-
-  @include radius($radius-sm);
-
+  padding: $space-2 0;
   font-size: $font-size-sm;
   font-weight: $font-weight-normal;
   cursor: pointer;
-
-  @include transition(all, $transition-fast);
-
   border: $border-width-m solid $color-text-error;
   white-space: nowrap;
+
+  @include radius($radius-sm);
+  @include transition(all, $transition-fast);
 
   &:disabled {
     opacity: 0.6;
@@ -178,69 +171,31 @@
 .content {
   background-color: $color-background-page;
 
-  // border: 3px solid $color-text-primary;
-  // @include radius($radius-md);
-  // padding: $space-8;
-
-  // @include respond(lg) {
-  //   grid-template-columns: 1fr;
-  //   gap: $space-8;
-  // }
-
   @media (width <= $container-md) and (width >= $container-sm) {
     margin: 0 $space-8;
   }
 
+  //   @media (width < $container-sm) and (width >= $container-ss) {
+  //   margin: 0 $space-2-5;
+  // }
+
   @include respond(sm) {
     margin: 0 $space-5;
+  }
 
-    // border-width: 2px;
-    // gap: $space-5;
+  @include respond(xs) {
+    margin: 0 $space-2;
   }
 }
 
 // Carousel Section
 .carouselSection {
-  // padding-inline: 40px;
-  // display: flex;
-  // justify-content: center;
-  // gap: $space-5;
-  // align-items: center;
   margin: 0 auto;
   position: relative;
   max-width: $container-l;
-
-  // overflow: hidden;
-
-  // Padding для кнопок: 20px при >= 1440px
-  // @media (width >= $container-max-wide) {
-  //   padding: 0 calc(#{$space-8} + #{$space-5});
-  // }
-
-  //  @media (width < $container-max-wide) and (width > $container-md) {
-  // $numerator: 100vw - #{$container-md};
-  // $denominator: #{$container-max-wide} - #{$container-md};
-  // $ratio: $numerator / $denominator;
-
-  // padding: 0 calc(#{$space-8} + #{$space-5} * ((100vw - #{$container-md}) / (#{$container-max-wide} - #{$container-md})));
-
-  //   // padding-inline: calc(#{$space-5} + (#{$space-15} - #{$space-5}) * ((100vw - #{$container-sm}) / (#{$container-lg} - #{$container-sm})));
-  //  }
-
-  // Ниже 768px — 40px
-  // @include respond(md) {
-  //   padding-inline: $space-5;
-  // }
-
-  // @include respond(lg) {
-  //   // max-width: 600px;
-  //   margin: 0 auto;
-  //   width: 100%;
-  // }
 }
 
 .carousel {
-  // position: relative;
   max-width: $carousel-width-desktop;
   margin: 0 auto;
   aspect-ratio: 4 / 1.82;
@@ -275,11 +230,29 @@
   display: block;
 }
 
-.icon_leftImage,
-.icon_rightImage {
+// .icon_leftImage,
+// .icon_rightImage {
+//   width: 24px;
+//   height: 24px;
+//   transition: filter $transition-fast;
+// }
+.carouselArrowIcon {
   width: 24px;
   height: 24px;
-  transition: filter $transition-fast;
+  background-color: #010102; // default (чёрный)
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  @include transition(background-color, $transition-fast);
+}
+
+.carouselArrowLeft {
+  mask-image: url("src/assets/svg/leftImage.svg");
+}
+
+.carouselArrowRight {
+  mask-image: url("src/assets/svg/rightImage.svg");
 }
 
 .carouselButton {
@@ -305,60 +278,54 @@
   &:hover {
     background-color: $color-background-header;
     opacity: 0.5;
-    color: white;
+
+    // color: white;
     transform: translateY(-50%) scale(1.1);
 
-    .icon_leftImage,
-    .icon_rightImage {
-      filter: brightness(0) invert(1);
+    // .icon_leftImage,
+    // .icon_rightImage
+    .carouselArrowIcon {
+      background-color: white;
+
+      // filter: brightness(0) invert(1);
     }
   }
 }
 
 .carouselButtonLeft {
-  // При ширине >= 1440px
+  // width >= 1440px
   @media (width >= $container-max-wide) {
     left: calc(
       50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5}
     );
   }
 
-  // От 1098px до 1440px
+  //  1098px < width >= 1440px
   @media (width < $container-max-wide) and (width >= $carousel-width-desktop) {
     left: 0;
   }
 
-  // От 768px до 1098px - кнопки вплотную к carousel (gap = 0)
+  // 768px < width >= 1098px
   @media (width < $carousel-width-desktop) and (width > $container-md) {
     left: 0;
   }
 }
 
 .carouselButtonRight {
-  // При ширине >= 1440px
   @media (width >= $container-max-wide) {
     right: calc(
       50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5}
     );
   }
 
-  // От 1098px до 1440px
   @media (width < $container-max-wide) and (width >= $carousel-width-desktop) {
     right: 0;
   }
 
-  // От 768px до 1098px - кнопки вплотную к carousel (gap = 0)
   @media (width < $carousel-width-desktop) and (width > $container-md) {
     right: 0;
   }
 }
-
-// .icon_leftImage,
-// .icon_rightImage {
-//   width: 24px;
-//   height: 24px;
-//   transition: filter $transition-fast;
-// }
 
 .carouselIndicators {
   display: flex;
@@ -368,33 +335,27 @@
 }
 
 .indicator {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: rgba($color-text-primary, 0.3);
-  border: 1px solid #d713fa;
+  width: 40px;
+  height: 8px;
+  background-color: $color-button-platinum; // default цвет
   cursor: pointer;
-
-  @include transition(all, $transition-fast);
-
   padding: 0;
+  border: none;
+  mask: url("src/assets/svg/IndicatorCarousel.svg") no-repeat center;
+  mask-size: contain;
+
+  @include transition(background-color, $transition-fast);
 
   &:hover {
-    background-color: rgba($color-text-primary, 0.5);
-  }
-
-  @include respond(sm) {
-    width: 10px;
-    height: 10px;
+    background-color: $color-background-header;
   }
 }
 
 .indicatorActive {
-  background-color: $color-brand-accent;
-  transform: scale(1.2);
+  background-color: $color-background-header;
 
   &:hover {
-    background-color: $color-brand-accent;
+    background-color: $color-background-header;
   }
 }
 
@@ -406,8 +367,6 @@
 
   @include respond(md) {
     gap: $space-5;
-
-    // margin: 0 $space-6;
   }
 
   @include respond(sm) {
@@ -438,18 +397,6 @@
 
   @include respond(sm) {
     font-size: $font-size-md;
-  }
-}
-
-.sectionTitle {
-  color: $color-text-primary;
-  font-size: $font-size-md;
-  font-weight: $font-weight-normal;
-  margin: 0 0 $space-3;
-
-  @include respond(sm) {
-    font-size: $font-size-sl;
-    margin-bottom: $space-2;
   }
 }
 
@@ -555,10 +502,11 @@
 .bookingBackground {
   width: 100%;
   object-fit: cover;
+  background-position: center;
   position: relative;
   opacity: 0.03;
   z-index: 0;
-  aspect-ratio: 2;
+  aspect-ratio: 2 / 0.9;
 }
 
 .bookingTitle {
@@ -621,6 +569,14 @@
 }
 
 // Social Section
+.sectionTitle {
+  // color: $color-text-primary;
+  text-align: center;
+  font-size: $font-size-md;
+  font-weight: $font-weight-normal;
+  margin-bottom: $space-5;
+}
+
 .socialSection {
   margin-top: $space-6;
 
@@ -632,35 +588,49 @@
 .socialLinks {
   display: flex;
   justify-content: center;
-  gap: $space-3;
+  gap: $space-5;
+  margin-bottom: $space-14;
+  transition: gap 0.5s ease-in-out;
 
-  // flex-wrap: wrap;
+  @media (width <= $container-md) and (width > $container-sm) {
+    // flex-wrap: wrap;
+    margin-bottom: $space-12;
+    gap: $space-3;
+  }
 
-  @include respond(sm) {
-    // flex-direction: column;
-    gap: $space-2;
+  @media (width <= $container-sm) {
+    //  flex-wrap: wrap;
+    margin-bottom: $space-11;
+
+    //  gap: $space-6;
+  }
+
+  @media (width >= $container-xs) and (width < $container-sm) {
+    font-size: $font-size-sm;
+  }
+
+  @media (width <= $container-xxs) {
+    gap: $space-11;
   }
 }
 
 .socialButton {
-  flex: 1;
-  min-width: 140px;
-  padding: $space-3 $space-4;
+  // min-width: 140px;
+  // padding: $space-3 $space-4;
   background-color: transparent;
   border: 2px solid $color-text-primary;
-
-  @include radius($radius-sm);
-
-  // color: $color-text-primary;
   text-decoration: none;
-  font-size: $font-size-sm;
+  font-size: $font-size-sl;
   font-weight: $font-weight-normal;
   cursor: pointer;
+  gap: $space-2;
+  display: flex;
+  flex-wrap: wrap;
 
   @include transition(all, $transition-fast);
-  @include flex-center;
 
-  gap: $space-2;
+  // @include flex-center;
+  @include radius($radius-sm);
 
   &:hover {
     background-color: $color-text-primary;
@@ -672,11 +642,10 @@
     transform: translateY(0);
   }
 
-  @include respond(sm) {
-    min-width: 130px;
+  @media (width < $container-sm) {
     padding: 0;
     border: none;
-    font-size: $font-size-ss;
+    font-size: $font-size-sm;
 
     // width: 100%;
   }
@@ -687,10 +656,60 @@
   font-size: $font-size-sl;
   width: $space-6;
   height: $space-6;
+  flex-shrink: 0;
+  background-color: $color-background-booking;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
 
-  // @include respond(sm) {
-  //   font-size: $font-size-sm;
-  // }
+  // Применяем маски для каждой платформы
+  &[data-platform="spotify"] {
+    mask-image: url("src/assets/svg/Spoty_F.svg");
+  }
+
+  &[data-platform="youtube"] {
+    mask-image: url("src/assets/svg/Youtube_F.svg");
+  }
+
+  &[data-platform="instagram"] {
+    mask-image: url("src/assets/svg/Instagram_F.svg");
+  }
+
+  &[data-platform="facebook"] {
+    mask-image: url("src/assets/svg/facebook_F.svg");
+  }
+
+  &[data-platform="vk"] {
+    mask-image: url("src/assets/svg/vk.svg");
+  }
+
+  &[data-platform="ok"] {
+    mask-image: url("src/assets/svg/ok.svg");
+  }
+
+  &[data-platform="tiktok"] {
+    mask-image: url("src/assets/svg/tiktok_F.svg");
+  }
+
+  &[data-platform="twitter"] {
+    mask-image: url("src/assets/svg/twitter_F.svg");
+  }
+
+  @include respond(sm) {
+    width: $space-4-5;
+  }
+
+  @media (width <= $container-xxs) {
+    width: $space-6;
+  }
+}
+
+.socialText {
+  margin-right: auto;
+
+  @media (width < $container-xxs) {
+    display: none;
+  }
 }
 
 .icon {
