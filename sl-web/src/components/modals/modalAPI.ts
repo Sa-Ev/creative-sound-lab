@@ -1,4 +1,4 @@
-import {useModal} from "src/components/modals/ModalProvider";
+import {type PromptModal, useModal} from "src/components/modals/ModalProvider";
 
 export function useAlert() {
   const {showModal} = useModal();
@@ -17,6 +17,11 @@ export function useConfirm() {
 export function usePrompt() {
   const {showModal} = useModal();
 
-  return (msg: string, placeholder = "", title?: string) =>
-    showModal({type: "prompt", message: msg, title, placeholder});
+  return (
+    msg: string,
+    placeholder = "",
+    title?: string,
+    inputType: PromptModal["inputType"] = "text",
+  ) =>
+    showModal({type: "prompt", message: msg, title, placeholder, inputType});
 }

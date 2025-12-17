@@ -1,26 +1,27 @@
 import React, {createContext, ReactNode, useContext, useState} from "react";
 import styles from "src/components/modals/ModalProvider.module.scss";
 
-interface AlertModal {
+export interface AlertModal {
   type: "alert";
   title?: string;
   message?: string;
 }
 
-interface ConfirmModal {
+export interface ConfirmModal {
   type: "confirm";
   title?: string;
   message?: string;
 }
 
-interface PromptModal {
+export interface PromptModal {
   type: "prompt";
   title?: string;
   message?: string;
   placeholder?: string;
+  inputType?: "text" | "password";
 }
 
-type ModalState = AlertModal | ConfirmModal | PromptModal;
+export type ModalState = AlertModal | ConfirmModal | PromptModal;
 
 interface ModalContextValue {
   showModal: (config: ModalState) => Promise<string | boolean | null>;
@@ -106,7 +107,7 @@ export function ModalProvider({children}: { children: ReactNode }) {
             {modal.type === "prompt" && (
               <input
                 id="prompt-input"
-                type="text"
+                type={modal.inputType || "text"}
                 placeholder={modal.placeholder}
                 className={styles.modalInput}
               />

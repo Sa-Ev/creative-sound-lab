@@ -16,7 +16,6 @@ export function Login() {
 
   // Check if admin exists
   useEffect(() => {
-    // Setting up automatic exit
     setupAutoLogout();
 
     const checkAdminExists = async (): Promise<void> => {
@@ -26,7 +25,6 @@ export function Login() {
         const exists = (response.data as {adminExists: boolean}).adminExists;
         logger.info("Admin exists:", exists);
 
-        // If admin not exists, redirect to registration
         if (!exists) {
           navigate("/app-data");
         }
@@ -69,18 +67,14 @@ export function Login() {
         requirePasswordChange?: boolean;
       };
 
-      // Serve the token
       sessionStorage.setItem("adminToken", responseData.token);
       sessionStorage.setItem("adminInfo", JSON.stringify(responseData));
 
-      // Send successful login event
       dispatchLoginEvent();
 
-      // If a password change is required (temporary password), we redirect to the password change page
       if (responseData.requirePasswordChange) {
         navigate("/app-data/change-password");
       } else {
-        // Redirect to home page
         navigate("/");
       }
     } catch (err: unknown) {

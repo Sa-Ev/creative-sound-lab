@@ -9,7 +9,6 @@ export function ForgotPassword() {
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
 
-  // Обработчик сброса пароля
   const handleResetPassword = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
 
@@ -19,7 +18,6 @@ export function ForgotPassword() {
       return;
     }
 
-    // Проверка формата email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       setError("Bitte geben Sie eine gültige E-Mail-Adresse ein");
@@ -44,7 +42,7 @@ export function ForgotPassword() {
 
       let displayMessage = responseData.message;
 
-      // В режиме разработки показываем временный пароль
+      // In dev. mode, show a temporary password
       if (responseData.debug?.tempPassword) {
         displayMessage += ` (Temporäres Passwort: ${responseData.debug.tempPassword})`;
       }

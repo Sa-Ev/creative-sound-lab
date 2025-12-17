@@ -75,7 +75,8 @@ const setupInterceptors = (instance: AxiosInstance) => {
         const requestUrl = axiosErr.config?.url || "";
         if (
           !requestUrl.includes("/auth/app-data") &&
-          !requestUrl.includes("/auth/register")
+          !requestUrl.includes("/auth/register") &&
+          !requestUrl.includes("/auth/delete-admin")
         ) {
           logger.warn("Token ist ungültig oder abgelaufen. Weiterleitung zur Anmeldeseite...");
           sessionStorage.removeItem("adminToken");

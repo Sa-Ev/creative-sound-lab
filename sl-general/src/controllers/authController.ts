@@ -134,7 +134,6 @@ export const checkAdminExists = async (
  * @route DELETE /api/auth/delete-admin
  * @access Private (only authenticated admin can delete their account)
  */
-
 export const deleteAdmin = async (
   req: Request,
   res: Response,
@@ -145,13 +144,66 @@ export const deleteAdmin = async (
 
       return;
     }
-    const adminId = req.user.id; // From auth middleware
+
+    const adminId = req.user.id;
     const adminEmail = req.user.email;
+
+    // ✅ ДОБАВЛЕНО: Получаем пароль из тела запроса
+    const {password} = req.body;
+
+    // ✅ ДОБАВЛЕНО: Проверка наличия пароля
+    if (!password) {
+      logWarning(AuditEvent.ADMIN_DELETED, req, {
+        adminId,
+        email: adminEmail,
+        details: {reason: 'Password not provided'},
+      });
+      res.status(HTTP_STATUS.BAD_REQUEST).json({message: 'Password is required to delete admin account'});
+
+      return;
+    }
+
+    // ✅ ДОБАВЛЕНО: Получаем админа из БД
+    const admin = await prisma.admin.findUnique({where: {id: adminId}});
+
+    if (!admin) {
+      res.status(HTTP_STATUS.NOT_FOUND).json({message: 'Admin not found'});
+
+      return;
+    }
+
+    // ✅ ДОБАВЛЕНО: Проверяем пароль (основной или временный)
+    let isPasswordValid = await comparePassword(password, admin.password);
+
+    // Если основной пароль не подошел, проверяем временный (если есть)
+    if (!isPasswordValid && admin.tempPassword && admin.tempPasswordExpiry) {
+      const now = new Date();
+      const tempPasswordValid = now < admin.tempPasswordExpiry;
+      if (tempPasswordValid) {
+        isPasswordValid = await comparePassword(password, admin.tempPassword);
+      }
+    }
+
+    // ✅ ДОБАВЛЕНО: Если пароль неверный - возвращаем ошибку
+    if (!isPasswordValid) {
+      logWarning(AuditEvent.ADMIN_DELETED, req, {
+        adminId,
+        email: adminEmail,
+        details: {reason: 'Invalid password'},
+      });
+      res.status(HTTP_STATUS.UNAUTHORIZED).json({message: 'Incorrect password. Admin account was not deleted.'});
+
+      return;
+    }
+
+    // ✅ Удаляем админа ТОЛЬКО если пароль верный
     await prisma.admin.delete({where: {id: adminId}});
+
     logSuccess(AuditEvent.ADMIN_DELETED, req, {
       adminId,
       email: adminEmail,
     });
+
     res.json({message: 'Admin registration removed'});
   } catch (error) {
     logError(AuditEvent.DATABASE_ERROR, req, {

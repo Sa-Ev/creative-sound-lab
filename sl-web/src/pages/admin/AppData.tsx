@@ -3,6 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {axiosInstance} from "src/api/axiosInstance";
 import {Login} from "src/pages/admin/auth/Login";
 import {Register} from "src/pages/admin/auth/Register";
+import {logger} from "src/utils/logger";
 import styles from "src/pages/admin/auth/Auth.module.scss";
 
 /**
@@ -21,9 +22,7 @@ export function AppData() {
         const exists = (response.data as {adminExists: boolean}).adminExists;
         setAdminExists(exists);
       } catch (error) {
-        // eslint-disable-next-line no-console
-        console.error("Fehler bei der Admin-Überprüfung:", error);
-        // In case of error, admin does not exist
+        logger.error("Admin verification error:", error);
         setAdminExists(false);
       } finally {
         setLoading(false);
@@ -33,7 +32,7 @@ export function AppData() {
     checkAdminExists();
   }, [navigate]);
 
-  // Schow upload indicater if loading
+  // Show upload indicater if loading
   if (loading) {
     return (
       <div className={styles.authContainer}>
@@ -49,7 +48,5 @@ export function AppData() {
     );
   }
 
-  // If admin exists - show login form
-  // If admin does not exist - show register form
   return adminExists ? <Login /> : <Register />;
 }

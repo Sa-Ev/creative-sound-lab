@@ -4,6 +4,7 @@ import {useNavigate} from "react-router-dom";
 import {axiosInstance} from "src/api/axiosInstance";
 import {useAlert, usePrompt} from "src/components/modals/modalAPI";
 import {dispatchLogoutEvent} from "src/services/authService";
+import {logger} from "src/utils/logger";
 import styles from "src/components/AdminButton/AdminButton.module.scss";
 
 interface AdminButtonProps {
@@ -35,11 +36,11 @@ export function AdminButton({onLogout}: AdminButtonProps) {
   }, []);
 
   const handleDeleteAdmin = async (): Promise<void> => {
-    /// const confirmPassword = await prompt(
-    //   "Um das Löschen zu bestätigen, geben Sie Ihr Passwort ein:",
-    // );
     const confirmPassword = await prompt(
-      t("adminButton.confirmDelete"), "", t("adminButton.inputTitle"),
+      t("adminButton.confirmDelete"),
+      "",
+      t("adminButton.inputTitle"),
+      "password",
     );
 
     if (!confirmPassword) {
@@ -56,24 +57,23 @@ export function AdminButton({onLogout}: AdminButtonProps) {
 
       sessionStorage.removeItem("adminToken");
       sessionStorage.removeItem("adminInfo");
-      /// await alert("Adminregistrierung entfernt");
-      await alert(t("adminButton.registrationRemoved"));
-      t("adminButton.infoTitle");
+      await alert(t("adminButton.registrationRemoved"), t("adminButton.infoTitle"));
       navigate("/app-data");
     } catch (error: unknown) {
-      // Check that is object and it has a response
       if (typeof error === "object" && error !== null && "response" in error) {
         const axiosError = error as { response?: { data?: { message?: string } } };
+
+        logger.error("Error when deleting admin:", axiosError);
+
         await alert(
-          axiosError.response?.data?.message ||
-          // "Ein unbekannter Fehler ist aufgetreten."
-          t("adminButton.unknownError"),
+          axiosError.response?.data?.message || t("adminButton.unknownError"),
           t("adminButton.infoTitle"),
         );
       } else {
-        // If is not axios error, handle it as standard error
-        /// alert((error as Error).message || "Ein unbekannter Fehler ist aufgetreten.");
-        alert((error as Error).message || t("adminButton.unknownError"),
+        logger.error("Unexpected error when deleting admin:", error);
+
+        await alert(
+          (error as Error).message || t("adminButton.unknownError"),
           t("adminButton.infoTitle"),
         );
       }
@@ -111,7 +111,6 @@ export function AdminButton({onLogout}: AdminButtonProps) {
         aria-label="Admin Menu"
         aria-expanded={isMenuOpen}
       >
-        {/* ADMIN */}
         {t("adminButton.menu")}
       </button>
 
@@ -121,7 +120,6 @@ export function AdminButton({onLogout}: AdminButtonProps) {
             className={styles.adminDropdownItem}
             onClick={handleChangePassword}
           >
-            {/* Passwort ändern */}
             {t("adminButton.changePassword")}
           </button>
 
@@ -129,7 +127,6 @@ export function AdminButton({onLogout}: AdminButtonProps) {
             className={styles.adminDropdownItem}
             onClick={handleCreateObject}
           >
-            {/* Objekt erstellen */}
             {t("adminButton.createObject")}
           </button>
 
@@ -137,7 +134,6 @@ export function AdminButton({onLogout}: AdminButtonProps) {
             className={styles.adminDropdownItem}
             onClick={handleDeleteAdmin}
           >
-            {/* Registrierung löschen */}
             {t("adminButton.deleteRegistration")}
           </button>
 
@@ -145,11 +141,10 @@ export function AdminButton({onLogout}: AdminButtonProps) {
             className={styles.adminDropdownItem}
             onClick={handleLogout}
           >
-            {/* Ausloggen */}
             {t("adminButton.logout")}
           </button>
         </div>
       )}
     </div>
   );
-};
+}

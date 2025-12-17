@@ -1,21 +1,16 @@
 @use "src/styles/main" as *;
 
 .container {
-  // @include container;
   width: 100%;
   min-height: calc(100vh - 150px);
   margin: 0 auto;
-
-  // padding-top: $space-8;
   padding-bottom: $space-10;
 
   @include respond(md) {
-    // padding-top: $space-6;
     padding-bottom: $space-8;
   }
 
   @include respond(sm) {
-    // padding-top: $space-4;
     padding-bottom: $space-6;
   }
 
@@ -30,11 +25,6 @@
   flex-direction: column;
   justify-content: space-between;
   margin: $space-1 $space-8 $space-8 $space-11;
-
-  // @include respond(md) {
-  //   align-items: stretch;
-  //   margin-bottom: $space-6;
-  // }
 
   @include respond(sm) {
     margin-bottom: $space-5;
@@ -53,16 +43,9 @@
   color: rgba($color-text-secondary, 0.7);
 
   @include respond(md) {
-    // font-size: $font-size-ssx;
-    // flex-wrap: wrap;
     display: none;
   }
 }
-
-// .breadcrumbSeparator {
-// width: $space-1;
-// height: $space-1;
-// }
 
 .breadcrumbLink {
   background: none;
@@ -101,11 +84,6 @@
   justify-content: right;
   gap: $space-7;
   flex-shrink: 0;
-
-  // @include respond(md) {
-  //   width: 100%;
-  //   justify-content: flex-end;
-  // }
 
   @include respond(sm) {
     flex-direction: column;
@@ -175,10 +153,6 @@
     margin: 0 $space-8;
   }
 
-  //   @media (width < $container-sm) and (width >= $container-ss) {
-  //   margin: 0 $space-2-5;
-  // }
-
   @include respond(sm) {
     margin: 0 $space-5;
   }
@@ -230,16 +204,10 @@
   display: block;
 }
 
-// .icon_leftImage,
-// .icon_rightImage {
-//   width: 24px;
-//   height: 24px;
-//   transition: filter $transition-fast;
-// }
 .carouselArrowIcon {
   width: 24px;
   height: 24px;
-  background-color: #010102; // default (чёрный)
+  background-color: #010102;
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: contain;
@@ -278,16 +246,10 @@
   &:hover {
     background-color: $color-background-header;
     opacity: 0.5;
-
-    // color: white;
     transform: translateY(-50%) scale(1.1);
 
-    // .icon_leftImage,
-    // .icon_rightImage
     .carouselArrowIcon {
       background-color: white;
-
-      // filter: brightness(0) invert(1);
     }
   }
 }
@@ -413,11 +375,6 @@
   overflow-wrap: break-word;
   font-family: Inter, sans-serif;
   margin: 0;
-
-  // @include respond(sm) {
-  //   font-size: $font-size-ss;
-  //   line-height: 1.6;
-  // }
 }
 
 .languagesCountry {
@@ -458,7 +415,6 @@
 
 // Booking Section
 .bookingSection {
-  // display: flex;
   max-width: $booking-width;
   height: 300px;
   margin: $space-6 auto;
@@ -478,8 +434,6 @@
 
   @include respond(sm) {
     margin-top: $space-8;
-
-    // padding: $space-4;
   }
 }
 
@@ -514,11 +468,6 @@
   font-size: $font-size-md;
   font-weight: $font-weight-medium;
   margin: 0 $space-3 $space-3;
-
-  // @include respond(sm) {
-  //   font-size: $font-size-sl;
-  //   margin-bottom: $space-2;
-  // }
 }
 
 .bookingText {
@@ -540,13 +489,9 @@
   font-family: Inter, sans-serif;
   color: $color-text-primary;
   border: none;
-
-  @include radius($radius-sm);
-
-  // font-size: font-size-sl;
-  // font-weight: $font-weight-normal;
   cursor: pointer;
 
+  @include radius($radius-sm);
   @include transition(all, $transition-fast);
 
   &:hover {
@@ -570,7 +515,6 @@
 
 // Social Section
 .sectionTitle {
-  // color: $color-text-primary;
   text-align: center;
   font-size: $font-size-md;
   font-weight: $font-weight-normal;
@@ -588,21 +532,17 @@
 .socialLinks {
   display: flex;
   justify-content: center;
-  gap: $space-5;
+  gap: $space-8;
   margin-bottom: $space-14;
   transition: gap 0.5s ease-in-out;
 
   @media (width <= $container-md) and (width > $container-sm) {
-    // flex-wrap: wrap;
     margin-bottom: $space-12;
     gap: $space-3;
   }
 
   @media (width <= $container-sm) {
-    //  flex-wrap: wrap;
     margin-bottom: $space-11;
-
-    //  gap: $space-6;
   }
 
   @media (width >= $container-xs) and (width < $container-sm) {
@@ -615,8 +555,6 @@
 }
 
 .socialButton {
-  // min-width: 140px;
-  // padding: $space-3 $space-4;
   background-color: transparent;
   border: 2px solid $color-text-primary;
   text-decoration: none;
@@ -628,8 +566,6 @@
   flex-wrap: wrap;
 
   @include transition(all, $transition-fast);
-
-  // @include flex-center;
   @include radius($radius-sm);
 
   &:hover {
@@ -646,13 +582,10 @@
     padding: 0;
     border: none;
     font-size: $font-size-sm;
-
-    // width: 100%;
   }
 }
 
 .socialIcon {
-  // color: $color-background-main;
   font-size: $font-size-sl;
   width: $space-6;
   height: $space-6;
@@ -662,7 +595,6 @@
   mask-position: center;
   mask-repeat: no-repeat;
 
-  // Применяем маски для каждой платформы
   &[data-platform="spotify"] {
     mask-image: url("src/assets/svg/Spoty_F.svg");
   }
@@ -747,16 +679,11 @@
 
 .backButton {
   padding: $space-2 $space-3;
-
-  // background-color: transparent;
-  // border: 2px solid $color-text-primary;
-  @include radius($radius-sm);
-
-  // color: $color-text-primary;
   font-size: $font-size-sm;
   font-weight: $font-weight-normal;
   cursor: pointer;
 
+  @include radius($radius-sm);
   @include transition(all, $transition-fast);
 
   &:disabled {

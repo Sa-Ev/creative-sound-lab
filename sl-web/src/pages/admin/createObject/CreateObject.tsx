@@ -676,14 +676,12 @@ export function CreateObject() {
                 style={{display: "none"}}
               />
               <p className={styles.dropZoneHint}>
-                {/* Unterstützte Formate: JPG, PNG, WEBP (Max. 10MB) */}
                 {t("createObject.photos.dropZoneHint")}
               </p>
             </div>
           </div>
         )}
 
-        {/* Button to replace main photo if exists */}
         {(mainPhotoPreview || photoUrl) && (
           <button
             type="button"
@@ -705,7 +703,6 @@ export function CreateObject() {
 
         {/* Additional Photos */}
         <div className={styles.sectionTitle}>
-          {/* Zusätzliche Fotos für Karussell (optional) */}
           {t("createObject.photos.additionalTitle")}
         </div>
 
@@ -801,7 +798,6 @@ export function CreateObject() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className={styles.formTextarea}
-            /// placeholder="Biografie des Künstlers..."
             placeholder={t("createObject.fields.description.placeholder")}
             rows={6}
             required
@@ -810,7 +806,6 @@ export function CreateObject() {
 
         {/* Links */}
         <div className={styles.sectionTitle}>
-          {/* Links (optional) */}
           {t("createObject.links.title")}
         </div>
         {links.map((link, index) => (
