@@ -14,7 +14,6 @@ export const PATHS = {
   artists: "/artists",
   artist: "/artist/:id",
   contacts: "/contacts",
-  artists: "/artists",
   reviews: "/reviews",
   legalNotice: "/legal-notice",
   privacy: "/privacy",
