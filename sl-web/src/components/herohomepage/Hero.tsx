@@ -4,7 +4,7 @@ import heroImg from "src/assets/images/SG-hero.avif";
 import styles from "src/components/herohomepage/Hero.module.scss";
 
 export function Hero() {
-  const {t} = useTranslation("home");
+  const {t: translate} = useTranslation("home");
 
   return (
     <>
@@ -12,11 +12,11 @@ export function Hero() {
         <img
           className={styles.image}
           src={heroImg}
-          alt={t("hero.imageAlt")}
+          alt={translate("hero.imageAlt")}
         />
       </section>
       <h1 className={styles.title}>
-        {t("hero.title")}
+        {translate("hero.title")}
       </h1>
     </>
   );
