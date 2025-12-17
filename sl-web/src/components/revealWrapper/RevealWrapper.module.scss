@@ -1,13 +1,20 @@
 .revealWrapper {
+  width: 100%;
   transition:
     opacity 2s ease-out,
     transform 2s ease-out;
-  width: 100%;
 }
 
 .initialHidden {
   opacity: 0;
 }
+
+.isVisible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Directions */
 
 .left.initialHidden {
   transform: translateX(50%);
@@ -17,7 +24,11 @@
   transform: translateX(-50%);
 }
 
-.isVisible {
-  opacity: 1;
-  transform: translateX(0);
+.top.initialHidden {
+  transform: translateY(50%);
 }
+
+.bottom.initialHidden {
+  transform: translateY(-50%);
+}
+
