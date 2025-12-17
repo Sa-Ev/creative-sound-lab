@@ -202,7 +202,7 @@ export function ArtistPage() {
             {tArtist("artist.errors.notFound")}
           </h2>
           <button
-            onClick={() => navigate("/book-artist")}
+            onClick={() => navigate("/artists")}
             className={styles.backButton}
           >
             {tArtist("artist.backToList")}
@@ -268,7 +268,7 @@ export function ArtistPage() {
             />
           </span>
           <button
-            onClick={() => navigate("/book-artist")}
+            onClick={() => navigate("/artists")}
             className={styles.breadcrumbLink}
           >
             {tArtist("breadcrumbs.artists")}

@@ -11,11 +11,9 @@ export const PATHS = {
   servicesReleaseDistribution: "/services/release-distribution",
   servicesPromotion: "/services/promotion",
 
-  bookArtist: "/book-artist",
+  artists: "/artists",
   artist: "/artist/:id",
   contacts: "/contacts",
-  // Projects: "/projects",
-  projects: "/book-artist", /// new
   reviews: "/reviews",
   legalNotice: "/legal-notice",
   privacy: "/privacy",

@@ -296,7 +296,7 @@ export function CreateObject() {
       const TimeOut = 2000;
       // Redirect to the artist page in 2 seconds
       setTimeout(() => {
-        navigate("/book-artist");
+        navigate("/artists");
       }, TimeOut);
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : "Unknown error";
