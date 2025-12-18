@@ -90,12 +90,13 @@ const formatLog = (data: AuditLogData): string => {
     logObject.details = details;
   }
   if (error) {
-    logObject.error = error instanceof Error
-      ? {
-        message: error.message,
-        stack: env.ENV_TYPE === 'dev' ? error.stack : undefined,
-      }
-      : error;
+    logObject.error =
+      error instanceof Error
+        ? {
+          message: error.message,
+          stack: env.ENV_TYPE === 'dev' ? error.stack : undefined,
+        }
+        : error;
   }
 
   return JSON.stringify(logObject, null, LOG_INDENT_SPACES);
@@ -171,7 +172,12 @@ export const auditLog = (
 export const logSuccess = (
   event: AuditEvent,
   req?: Request,
-  data?: {adminId?: number; email?: string; details?: Record<string, unknown>},
+  data?: {
+    adminId?: number;
+    email?: string;
+    details?: Record<string, unknown>;
+    error?: Error | unknown;
+  },
 ): void => {
   auditLog(event, LogLevel.INFO, req, data);
 };
@@ -179,7 +185,12 @@ export const logSuccess = (
 export const logWarning = (
   event: AuditEvent,
   req?: Request,
-  data?: {adminId?: number; email?: string; details?: Record<string, unknown>},
+  data?: {
+    adminId?: number;
+    email?: string;
+    details?: Record<string, unknown>;
+    error?: Error | unknown;
+  },
 ): void => {
   auditLog(event, LogLevel.WARN, req, data);
 };
@@ -200,7 +211,12 @@ export const logError = (
 export const logSecurity = (
   event: AuditEvent,
   req?: Request,
-  data?: {adminId?: number; email?: string; details?: Record<string, unknown>},
+  data?: {
+    adminId?: number;
+    email?: string;
+    details?: Record<string, unknown>;
+    error?: Error | unknown;
+  },
 ): void => {
   auditLog(event, LogLevel.SECURITY, req, data);
 };

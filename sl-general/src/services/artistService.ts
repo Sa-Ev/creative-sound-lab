@@ -227,7 +227,7 @@ export const deleteArtist = async (id: number): Promise<void> => {
 
   try {
     // Get artist data before deletion to access image URLs
-    console.log('🗑️ [artistService] Getting artist data for deletion, id:', id);
+    console.log('[artistService] Getting artist data for deletion, id:', id);
     const artist = await prisma.artist.findUnique({
       where: {id},
       select: {photoUrl: true, photos: true},
@@ -237,26 +237,26 @@ export const deleteArtist = async (id: number): Promise<void> => {
       throw new Error('Artist not found');
     }
 
-    console.log('🗑️ [artistService] Artist found, photoUrl:', artist.photoUrl);
-    console.log('🗑️ [artistService] Additional photos:', artist.photos?.length || 0);
+    console.log('[artistService] Artist found, photoUrl:', artist.photoUrl);
+    console.log('[artistService] Additional photos:', artist.photos?.length || 0);
 
     // Delete from database first
     await prisma.artistLink.deleteMany({where: {artistId: id}});
     await prisma.artist.delete({where: {id}});
-    console.log('✅ [artistService] Artist deleted from database');
+    console.log('[artistService] Artist deleted from database');
 
     // Delete images from Cloudinary
     const {deleteImage} = await import('src/utils/cloudinaryUtils');
-    console.log('📦 [artistService] Imported deleteImage function');
+    console.log('[artistService] Imported deleteImage function');
 
     // Delete main photo
     if (artist.photoUrl) {
-      console.log('🗑️ [artistService] Attempting to delete main photo:', artist.photoUrl);
+      console.log('[artistService] Attempting to delete main photo:', artist.photoUrl);
       try {
         await deleteImage(artist.photoUrl, 'artists');
-        console.log('✅ [artistService] Main photo deleted successfully');
+        console.log('[artistService] Main photo deleted successfully');
       } catch {
-        console.log('❌ [artistService] Failed to delete main photo');
+        console.log('[artistService] Failed to delete main photo');
         logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
           details: {
             operation: 'deleteImage',
@@ -269,16 +269,16 @@ export const deleteArtist = async (id: number): Promise<void> => {
 
     // Delete additional photos
     if (artist.photos && artist.photos.length > 0) {
-      console.log('🗑️ [artistService] Deleting additional photos, count:', artist.photos.length);
+      console.log('[artistService] Deleting additional photos, count:', artist.photos.length);
       for (const photoUrl of artist.photos) {
         // Skip main photo if it's in the photos array
         if (photoUrl !== artist.photoUrl) {
           try {
-            console.log('🗑️ [artistService] Deleting photo:', photoUrl);
+            console.log('[artistService] Deleting photo:', photoUrl);
             await deleteImage(photoUrl, 'artists');
-            console.log('✅ [artistService] Photo deleted');
+            console.log('[artistService] Photo deleted');
           } catch {
-            console.log('❌ [artistService] Failed to delete photo:', photoUrl);
+            console.log('[artistService] Failed to delete photo:', photoUrl);
             logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
               details: {
                 operation: 'deleteImage',

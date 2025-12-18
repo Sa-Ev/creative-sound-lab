@@ -58,14 +58,9 @@ export async function deleteImage(
       return;
     }
 
-    // Get everything after /upload/vXXXXXXXXX/ or /upload/
     const MIN_PART = 1;
     const afterUpload = parts[MIN_PART];
-
-    // Remove version (v1234567890) if present
     const withoutVersion = afterUpload.replace(/^v\d+\//, '');
-
-    // Remove file extension
     const publicId = withoutVersion.replace(/\.[^.]+$/, '');
 
     if (!publicId || publicId.length === 0) {
@@ -80,10 +75,8 @@ export async function deleteImage(
       return;
     }
 
-    // Delete from Cloudinary
     const result = await cloudinary.uploader.destroy(publicId, {invalidate: true});
 
-    // Check result
     if (result.result === 'ok') {
       logSuccess(AuditEvent.ARTIST_DELETED, undefined, {
         details: {
