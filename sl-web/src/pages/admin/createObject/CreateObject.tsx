@@ -845,7 +845,7 @@ export function CreateObject() {
           <button
             type="button"
             className={styles.cancelButton}
-            onClick={() => navigate("/book-artist")}
+            onClick={() => navigate("/artists")}
             disabled={loading}
           >
             {t("createObject.buttons.cancel")}

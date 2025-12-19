@@ -114,7 +114,7 @@ export function ArtistPage() {
   };
 
   const handleBookArtist = () => {
-    navigate(`/book-artist/${id}`);
+    navigate(`/artists/${id}`);
   };
 
   const handleEdit = () => {
@@ -150,7 +150,7 @@ export function ArtistPage() {
         tAdmin("adminButton.infoTitle"),
       );
 
-      navigate("/book-artist");
+      navigate("/artists");
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : tAdmin("adminButton.deleteError");
       setError(errorMessage);
@@ -184,7 +184,7 @@ export function ArtistPage() {
             {error}
           </p>
           <button
-            onClick={() => navigate("/book-artist")}
+            onClick={() => navigate("/artists")}
             className={styles.backButton}
           >
             {tArtist("artist.backToList")}
