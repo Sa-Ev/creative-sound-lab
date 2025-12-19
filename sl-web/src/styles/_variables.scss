@@ -5,6 +5,7 @@ $color-background-main: #010102;
 $color-background-surface: #111212;
 $color-text-primary: #fff;
 $color-text-secondary: #363636;
+$color-text-grey: #696969;
 $color-brand-accent: #d713fa;
 $color-overlay-dark: rgb(0 0 0 / 60%);
 $hover-darken-amount: 20%;
@@ -23,18 +24,13 @@ $color-white-figma: #fff;
 
 $font-family-base: "Inter", sans-serif;
 $font-family-main: "Inter", sans-serif;
-
-// Inter font rendering optimization
 $font-synthesis-none: none;
 $font-feature-settings-main: "cv11", "ss01";
 $font-variation-settings-main: "slnt" 0;
-
-// Font smoothing (like footer)
 $font-smoothing-webkit: antialiased;
 $font-smoothing-moz: grayscale;
 $text-rendering-optimized: optimizelegibility;
 
-// Font sizes
 $font-size-xxl: 60px;
 $font-size-xl: 50px;
 $font-size-l: 40px;
@@ -45,20 +41,17 @@ $font-size-sm: 16px;
 $font-size-ss: 14px;
 $font-size-ssx: 12px;
 
-// Font weights
 $font-weight-regular: 400;
 $font-weight-normal: 500;
 $font-weight-medium: 600;
 $font-weight-bold: 700;
 
-// Line heights
 $line-height-heading: 60px;
 $line-height-md: 1.4;
 $line-height-base: 1.5;
 $line-height-tight: 27px;
 $line_height-sm: 18px;
 
-// Letter spacing
 $letter-spacing-md: 2%;
 
 // ===================== 📏 SPACING =====================
@@ -88,39 +81,34 @@ $container-pad-mobile: 16px;
 
 // ===================== 🧭 HEADER =====================
 
-// Header heights
 $header-height-desktop: 150px;
 $header-height-tablet: 120px;
 $header-height-mobile: 120px;
 
-// Logo sizes (updated per Figma)
 $header-width-desktop: 154px;
 $header-width-tablet: 118px;
 $header-width-mobile: 100px;
+
 $header-logo-height-desktop: 60px;
 $header-logo-height-tablet: 46px;
 $header-logo-height-mobile: 39px;
 
-// Burger menu
 $header-burger-width: 32px;
 $header-burger-height: 32px;
 $header-burger-gap: 6px;
 $header-burger-line-width: 36px;
 $header-burger-line-height: 4px;
 
-// Drawer menu (tablet/mobile)
 $drawer-width-tablet: 374px;
 $drawer-height-tablet: 522px;
 $drawer-width-mobile: 279px;
 $drawer-height-mobile: 477px;
 
-// Language switch
 $lang-switch-width: 42px;
 $lang-switch-height: 35px;
 $lang-divider-height-desktop: $space-9;
 $lang-divider-height-mobile: $space-8;
 
-// Drawer overlay + breakpoint
 $overlay-blur-strength: 1px;
 $header-mobile-breakpoint: 430px;
 $drawer-width-percentage: 85vw;
@@ -184,3 +172,168 @@ $transition-slow: 0.3s ease;
 $shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
 $shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
 $shadow-lg: -8px 0 24px rgb(0 0 0 / 35%);
+
+// -------------------NEU 21.11.2025------------//
+// -------------------set points----------------//
+
+$max-width: 100%;
+$desktop-width: 1440;
+$tablet-width: 768;
+$mobile-width: 576;
+
+// ------------------title-undertirle------------------//
+
+$title-section-height-desktop: 750;
+$title-section-height-tablet: 295;
+$title-section-height-mobile: 280;
+$undertitel-margin-top-desktop: 80;
+$undertitel-margin-bottom-desktop: 32;
+$undertitel-margin-top-tablet: 60;
+$undertitel-margin-bottom-tablet: 32;
+$undertitel-margin-top-mobile: 40;
+$undertitel-margin-bottom-mobile: 20;
+
+// ------------------about-us------------------//
+
+$cart-height-desktop-large: 435;
+$cart-height-tablet-large: 270;
+$cart-height-mobile-large: 520;
+$about-cart-padding-left-right-desktop: 160;
+$about-cart-padding-left-right-tablet: 40;
+$about-cart-padding-left-right-mobile: 63;
+$about-margin-cart-between-desktop: 40;
+$about-margin-cart-between-tablet: 24;
+$about-margin-cart-between-mobile: 32;
+$about-margin-cart-desktop: 24;
+$about-cart-margin-tablet: 16;
+$about-cart-margin-mobile: 16;
+$about-between-text-margin-l: 16;
+$about-between-text-margin-m: 8;
+
+// ------------------about-gallery------------------//
+
+$gallery-width-picture-desktop-large: 650;
+$gallery-width-picture-desktop-small: 315;
+$gallery-height-picture-desktop-large: 620;
+$gallery-height-picture-desktop-small: 300;
+$gallery-margin-top-desktop: 32;
+$gallery-margin-bottom-desktop: 80;
+$gallery-margin-left-right-desktop: 60;
+$gallery-gap-desktop: 20;
+$gallery-gap-tablet: 16;
+$gallery-width-picture-tablet-large: 336;
+$gallery-width-picture-tablet-small: 160;
+$gallery-height-picture-tablet-large: 315;
+$gallery-height-picture-tablet-small: 142;
+$gallery-margin-top-tablet: 32;
+$gallery-margin-bottom-tablet: 60;
+$gallery-margin-left-right-tablet: 40;
+$gallery-gap-mobile: 20;
+$gallery-width-picture-mobile-large: 536;
+$gallery-width-picture-mobile-small: 258;
+$gallery-height-picture-mobile-large: 300;
+$gallery-height-picture-mobile-small: 200;
+$gallery-margin-top-mobile: 24;
+$gallery-margin-bottom-mobile: 60;
+$gallery-margin-left-right-mobile: 20;
+
+// ------------------home------------------//
+$hero-title-padding-left-right-desktop: 60;
+$hero-title-padding-top-desktop: 65;
+$hero-title-padding-bottom-desktop: 80;
+$hero-title-padding-tablet: 60;
+$hero-title-padding-left-right-mobile: 60;
+$hero-title-padding-top-bottom-mobile: 50;
+$home-services-margin-left-right-desktop: 229;
+$home-services-margin-left-right-tablet: 40;
+$home-services-margin-left-right-mobile: 64;
+$home-services-margin-top-desktop: 80;
+$home-services-margin-bottom-tablet: 40;
+$home-services-margin-bottom-mobile: 40;
+$home-services-gap-desktop: 20;
+$home-services-cart-height: 230;
+$home-services-cart-width: 310;
+$home-services-cart-width-tablet: 336;
+$home-services-cart-width-mobile: 450;
+$home-services-cart-height-tablet: 263;
+$home-services-cart-height-mobile: 300;
+$home-services-cart-titel-bottom: 32;
+$home-services-cart-titel-left-right: 24;
+
+// ------------------home-feedbacks-----------//
+
+$home-feedback-margin-bottom: 60;
+$home-feedback-margin-bottom-mobile: 24;
+$home-feedback-margin-left-right-desktop: 240;
+$home-feedback-margin-left-right-tablet: 60;
+$home-feedback-margin-left-right-mobile: 92;
+$feedback-slider-margin-top-desktop: 60;
+$feedback-slider-margin-top-mobile: 32;
+$home-feedback-between-card-tablet: 16;
+$home-feedback-between-card-mobile: 16;
+$arrow-icon-size: 24;
+$slider-margin-top-desktop: 60;
+$slider-width: 300;
+$runner-size: 16;
+$track-height: 4;
+$scroll-button-size: 48;
+$controls-padding: 60;
+$controls-total-width: $slider-width + ($controls-padding * 2) +
+  ($scroll-button-size * 2);
+
+// -----------------feedback-card----------------//
+
+$card-margin-desktop: 24;
+$card-margin-tablet: 8;
+$card-margin-mobile: 8;
+$card-height-desktop: 370;
+$card-height-tablet: 300;
+$card-height-mobile: 300;
+$card-width-desktop: 270;
+$card-width-tablet: 180;
+$card-width-mobile: 180;
+$card-header-margin: 12;
+$card-header-margin-tablet: 10;
+$card-header-margin-mobile: 10;
+$card-photo-wrapper-size: 100;
+$card-photo-wrapper-size-tablet: 81;
+$card-photo-wrapper-size-mobile: 81;
+$card-photo-whapper-margin-bottom: 16;
+$card-photo-margin-bottom-tablet: 8;
+$card-photo-margin-bottom-mobile: 8;
+$card-photo-padding: 10;
+$card-author-title-margin-top: 5;
+$card-raiting-margin-top: 8;
+
+// -------------------partners------------------//
+
+$partner-margin-top-desktop: 60;
+$partner-gap-desktop: 40;
+$partner-logo-gap-desktop: 16;
+$partner-logo-margin-top-desktop: 48;
+$partner-logo-margin-bottom-desktop: 120;
+$partner-logo-image-size-desktop: 80;
+$partner-logo-image-size-tablet: 40;
+$partner-logo-image-size-mobile: 40;
+$partner-logo-title-width-desktop: 300;
+$partner-logo-title-height-desktop: 80;
+$partner-logo-title-width-tablet: 140;
+$partner-logo-title-height-tablet: 40;
+$partner-logo-title-width-mobile: 140;
+$partner-logo-title-height-mobile: 40;
+
+// ------------------font-sizes------------------//
+
+$absolut-font-size-s: 14;
+$absolut-font-size-ss: 12;
+$absolut-font-size-sm: 18;
+$absolut-font-size-ms: 16;
+$absolut-font-size-m: 24;
+$absolut-font-size-msl: 32;
+$absolut-font-size-xl: 60;
+$absolut-font-size-l: 50;
+$absolut-font-size-ml: 40;
+
+// =====================================================================
+// CALCULATED VALUES: DESKTOP
+// (все вычисляемые значения из dev сохранены 1:1)
