@@ -1,7 +1,8 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import styles from './AboutUsSectionOne.module.scss';
+import React from "react";
+import {useTranslation} from "react-i18next";
 import section1Image from "src/assets/images/AboutUs_2.avif";
+import {BackgroundTextOverlay} from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay";
+import styles from "src/components/aboutUsSectionOne/AboutUsSectionOne.module.scss";
 
 export function AboutUsSectionOne() {
   const {t: translate} = useTranslation("about");
@@ -19,35 +20,41 @@ export function AboutUsSectionOne() {
         />
       </div>
       <div className={styles.Section1Content}>
-        <img
-          className={styles.Section1BackgroundImage}
-          src="src/assets/images/AboutUs_BackgroundText.avif"
-          alt="BackgroundText"
-        />
+        <BackgroundTextOverlay className={styles.Section1BackgroundImage} />
+        <div className={styles.Section1TitleText} />
         <div className={styles.Section1TitleText}>
-          <h1 className={styles.Section1TitleTexth1}>
+          <div className={styles.Section1TitleTexth1}>
+
             {Section1Headding1}
-          </h1>
-          <h2 className={styles.Section1TitleTexth2}>
+
+          </div>
+          <div className={styles.Section1TitleTexth2}>
+
             {Section1Headding2}
-          </h2>
-          <h3 className={styles.Section1TitleTexth3}>
+
+          </div>
+          <div className={styles.Section1TitleTexth3}>
+
             <strong>
-              {" "}
               {translate("section1.underheadding_bold")}
+              &nbsp;
             </strong>
             {translate("section1.underheadding_part1")}
+            &nbsp;&nbsp;
             <strong className={styles.divider}>
-              {" "}
               {translate("section1.underheadding_bold")}
+              &nbsp;
             </strong>
             {translate("section1.underheadding_part2")}
+            &nbsp;&nbsp;
             <strong className={styles.divider}>
-              {" "}
               {translate("section1.underheadding_bold")}
+              &nbsp;
             </strong>
             {translate("section1.underheadding_part3")}
-          </h3>
+            &nbsp;&nbsp;
+
+          </div>
         </div>
         <div className={styles.Section1Text}>
           <p>

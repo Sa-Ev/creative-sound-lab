@@ -1,0 +1,50 @@
+@use "src/styles/main" as *;
+@use "src/styles/mixins" as mixin;
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+
+  .image {
+    width: $max-width;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 20%) 20%,
+      rgb(0 0 0 / 70%) 70%,
+      rgb(0 0 0 / 95%) 95%
+    );
+    z-index: 1;
+  }
+}
+
+.title {
+  padding: $hero-title-padding-top-desktop-factor $hero-title-padding-left-right-desktop-factor 0;
+  text-align: center;
+  font-size: $font-l-factor;
+  font-weight: $font-weight-medium;
+  color: $color-background-surface;
+}
+
+@media (width <= 1000px) {
+  .title {
+    font-size: $font-msl-factor-tablet;
+  }
+}
+
+@media (width <= 576px) {
+  .title {
+    padding: $hero-title-padding-top-bottom-mobile-factor $hero-title-padding-left-right-mobile-factor;
+    font-size: $font-m-factor-mobile;
+  }
+}
