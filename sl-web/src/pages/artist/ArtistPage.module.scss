@@ -536,12 +536,26 @@
   margin-bottom: $space-14;
   transition: gap 0.5s ease-in-out;
 
-  @media (width <= $container-md) and (width > $container-sm) {
-    margin-bottom: $space-12;
+  @media (min-width: $container-xxs) and (max-width: ($container-sm - 1px)) {
+    margin-bottom: $space-11;
     gap: $space-3;
+    font-size: $font-size-sm;
+    transition: gap 0.5s ease-in-out;
   }
 
-  @media (width <= $container-sm) {
+  @media (min-width: $container-sm) and (max-width: ($container-md - 1px)) {
+    margin-bottom: $space-12;
+    gap: $space-5;
+    transition: gap 0.5s ease-in-out;
+  }
+
+  // @media (width >= $container-sm) and (width < $container-md) {
+  //   margin-bottom: $space-12;
+  //   gap: $space-3;
+  //   transition: gap 0.5s ease-in-out;
+  // }
+
+  @media (width < $container-sm) {
     margin-bottom: $space-11;
   }
 
@@ -549,7 +563,7 @@
     font-size: $font-size-sm;
   }
 
-  @media (width <= $container-xxs) {
+  @media (width < $container-xxs) {
     gap: $space-11;
   }
 }
@@ -563,6 +577,7 @@
   cursor: pointer;
   gap: $space-2;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
 
   @include transition(all, $transition-fast);
@@ -587,8 +602,8 @@
 
 .socialIcon {
   font-size: $font-size-sl;
-  width: $space-6;
-  height: $space-6;
+  width: $space-4-5;
+  height: $space-4-5;
   flex-shrink: 0;
   background-color: $color-background-booking;
   mask-size: contain;
@@ -631,7 +646,7 @@
     width: $space-4-5;
   }
 
-  @media (width <= $container-xxs) {
+  @media (width < $container-xxs) {
     width: $space-6;
   }
 }
@@ -645,8 +660,8 @@
 }
 
 .icon {
-  width: $space-6;
-  height: $space-6;
+  width: $space-4-5;
+  height: $space-4-5;
 }
 
 // Loading & Error States
