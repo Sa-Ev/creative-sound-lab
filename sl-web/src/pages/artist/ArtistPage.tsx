@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate, useParams} from "react-router-dom";
-import BookingSectionBackground from "src/assets/images/BookingSectionBackground.png";
+/// import BookingSectionBackground from "src/assets/images/BookingSectionBackground.png";
 import mapPointer from "src/assets/svg/mapPointer.svg";
 import microphone from "src/assets/svg/microphone.svg";
 import Separator from "src/assets/svg/Separator.svg";
@@ -382,6 +382,29 @@ export function ArtistPage() {
           </div>
 
           <div className={styles.bookingSection}>
+            {/* <img
+              src={BookingSectionBackground}
+              alt=""
+              className={styles.bookingBackground}
+            /> */}
+            <div className={styles.background} />
+            <div className={styles.booking}>
+              <h2 className={styles.bookingTitle}>
+                {tArtist("artist.booking.title")}
+              </h2>
+              <p className={styles.bookingText}>
+                {tArtist("artist.booking.description")}
+              </p>
+              <button
+                onClick={handleBookArtist}
+                className={styles.bookButton}
+              >
+                {tArtist("artist.booking.button")}
+              </button>
+            </div>
+          </div>
+
+          {/* <div className={styles.bookingSection}>
             <img
               src={BookingSectionBackground}
               alt=""
@@ -401,7 +424,7 @@ export function ArtistPage() {
                 {tArtist("artist.booking.button")}
               </button>
             </div>
-          </div>
+          </div> */}
 
           {hasAnySocialLinks && (
             <div className={styles.socialSection}>
