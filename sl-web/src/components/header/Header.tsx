@@ -115,7 +115,7 @@ export function Header(): JSX.Element {
             {translate("services")}
           </NavLink>
           <NavLink
-            to={buildPath("projects")}
+            to={buildPath("artists")}
             className={linkClass}
           >
             {translate("projects")}
@@ -215,7 +215,7 @@ export function Header(): JSX.Element {
               {translate("services")}
             </NavLink>
             <NavLink
-              to={buildPath("projects")}
+              to={buildPath("artists")}
               className={linkClass}
             >
               {translate("projects")}

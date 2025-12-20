@@ -4,7 +4,8 @@
 $color-background-main: #010102;
 $color-background-surface: #111212;
 $color-text-primary: #fff;
-$color-text-secondary: #363636;
+$color-text-secondary: #111212;
+$color-text-grey: #696969;
 $color-brand-accent: #d713fa;
 $color-overlay-dark: rgb(0 0 0 / 60%);
 $hover-darken-amount: 20%;
@@ -131,6 +132,7 @@ $hero-height-desktop: 750px;
 $hero-height-tablet: 295px;
 $hero-height-mobile: 280px;
 
+
 // ===================== 🛒 CART =====================
 
 $cart-height-desktop: 350px;
@@ -152,6 +154,10 @@ $button-padding-x: $space-4;
 $button-width-md: 170px;
 
 // ===================== 🧱 BORDER & RADIUS =====================
+
+
+$cart-height-desktop: 350px;
+$cart-width-desktop: 500px;
 
 $radius-sm: 6px;
 $radius-md: 8px;
@@ -185,9 +191,17 @@ $shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
 $shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
 $shadow-lg: -8px 0 24px rgb(0 0 0 / 35%);
 
+
 $color-text-grey: #696969;
 $header-width-tablet: 118px;
 $header-width-mobile: 118px;
+
+$button-height-md: 40px;
+$button-gap: $space-2;
+$button-padding-y: $space-2;
+$button-padding-x: $space-4;
+$button-width-md: 170px;
+
 
 // -------------------NEU 21.11.2025------------//
 // -------------------set points----------------//
@@ -295,8 +309,12 @@ $runner-size: 16;
 $track-height: 4;
 $scroll-button-size: 48;
 $controls-padding: 60;
+
 $controls-total-width: $slider-width + ($controls-padding * 2) +
   ($scroll-button-size * 2);
+
+$controls-total-width: $slider-width + ($controls-padding * 2) + ($scroll-button-size * 2);
+
 
 // -----------------feedback-card----------------//
 
@@ -350,8 +368,8 @@ $absolut-font-size-xl: 60;
 $absolut-font-size-l: 50;
 $absolut-font-size-ml: 40;
 
-// =====================================================================
 // CALCULATED VALUES: DESKTOP
+
 $hero-title-padding-top-desktop-factor: (
     $hero-title-padding-top-desktop / $desktop-width
   ) * 100vw;
@@ -402,10 +420,12 @@ $card-author-title-margin-top-factor: (
   ) * 100vw;
 $card-raiting-margin-top-factor: ($card-raiting-margin-top / $desktop-width) *
   100vw;
+
 $card-margin-desktop-factor: ($card-margin-desktop / $desktop-width) * 100vw;
 $card-height-desktop-factor: ($card-height-desktop / $desktop-width) * 100vw;
 $card-width-desktop-factor: ($card-width-desktop / $desktop-width) * 100vw;
 $card-header-margin-factor: ($card-header-margin / $desktop-width) * 100vw;
+
 $partner-margin-top-desktop-factor: (
     $partner-margin-top-desktop / $desktop-width
   ) * 100vw;
@@ -453,6 +473,7 @@ $absolut-font-size-factor-m: ($absolut-font-size-m / $desktop-width) * 100vw;
 $about-between-text-margin-factor-m: (
     $about-between-text-margin-m / $desktop-width
   ) * 100vw;
+
 $font-ss-factor: ($absolut-font-size-ss / $desktop-width) * 100vw;
 $font-sm-factor: ($absolut-font-size-sm / $desktop-width) * 100vw;
 $font-ms-factor: ($absolut-font-size-ms / $desktop-width) * 100vw;
@@ -460,6 +481,7 @@ $font-m-factor: ($absolut-font-size-m / $desktop-width) * 100vw;
 $font-xl-factor: ($absolut-font-size-xl / $desktop-width) * 100vw;
 $font-l-factor: ($absolut-font-size-l / $desktop-width) * 100vw;
 $font-ml-factor: ($absolut-font-size-ml / $desktop-width) * 100vw;
+
 $gallery-margin-top-factor-desktop: (
     $gallery-margin-top-desktop / $desktop-width
   ) * 100vw;
@@ -485,9 +507,11 @@ $gallery-height-picture-desktop-small-factor: (
 $hero-title-padding-tablet-factor: ($hero-title-padding-tablet / $tablet-width) *
   100vw;
 
+
 // CALCULATED VALUES: TABLET
 
 $vh-factor-tablet: ($cart-height-tablet-large / $tablet-width) * 100vw;
+
 $title-section-height-tablet-factor: (
     $title-section-height-tablet / $tablet-width
   ) * 100vw;
@@ -551,6 +575,7 @@ $about-cart-margin-factor-tablet: ($about-cart-margin-tablet / $tablet-width) *
 $about-between-text-margin-factor-m-tablet: (
     $about-between-text-margin-m / $tablet-width
   ) * 100vw;
+
 $font-sm-factor-tablet: ($absolut-font-size-sm / $tablet-width) * 100vw;
 $font-ss-factor-tablet: ($absolut-font-size-ss / $tablet-width) * 100vw;
 $font-l-factor-tablet: ($absolut-font-size-l / $tablet-width) * 100vw;
@@ -559,6 +584,7 @@ $font-ms-factor-tablet: ($absolut-font-size-ms / $tablet-width) * 100vw;
 $font-s-factor-tablet: ($absolut-font-size-s / $tablet-width) * 100vw;
 $font-ml-factor-tablet: ($absolut-font-size-ml / $tablet-width) * 100vw;
 $font-msl-factor-tablet: ($absolut-font-size-msl / $tablet-width) * 100vw;
+
 $undertitel-margin-top-tablet-factor: (
     $undertitel-margin-top-tablet / $tablet-width
   ) * 100vw;
@@ -585,9 +611,11 @@ $gallery-margin-bottom-tablet-factor: (
 $gallery-margin-left-right-tablet-factor: (
     $gallery-margin-left-right-tablet / $tablet-width
   ) * 100vw;
+
 $gallery-gap-tablet-factor: ($gallery-gap-tablet / $tablet-width) * 100vw;
 
 // CALCULATED VALUES: MOBILE
+
 
 $hero-title-padding-top-bottom-mobile-factor: (
     $hero-title-padding-top-bottom-mobile / $mobile-width
@@ -635,11 +663,13 @@ $controls-padding-factor-mobile: ($controls-padding / $mobile-width) * 100vw;
 $feedback-slider-margin-top-mobile-factor: (
     $feedback-slider-margin-top-mobile / $mobile-width
   ) * 100vw;
+
 $scroll-button-size-factor-mobile: ($scroll-button-size / $mobile-width) * 100vw;
 $arrow-icon-size-factor-mobile: ($arrow-icon-size / $mobile-width) * 100vw;
 $card-margin-mobile-factor: ($card-margin-mobile / $mobile-width) * 100vw;
 $card-height-mobile-factor: ($card-height-mobile / $mobile-width) * 100vw;
 $card-width-mobile-factor: ($card-width-mobile / $mobile-width) * 100vw;
+
 $card-header-margin-factor-mobile: ($card-header-margin-mobile / $mobile-width) *
   100vw;
 $card-photo-wrapper-size-mobile-factor: (
@@ -657,12 +687,14 @@ $partner-logo-title-width-mobile-factor: (
 $partner-logo-title-height-mobile-factor: (
     $partner-logo-title-height-mobile / $mobile-width
   ) * 100vw;
+
 $font-ss-factor-mobile: ($absolut-font-size-ss / $mobile-width) * 100vw;
 $font-sm-factor-mobile: ($absolut-font-size-sm / $mobile-width) * 100vw;
 $font-s-factor-mobile: ($absolut-font-size-s / $mobile-width) * 100vw;
 $font-ml-factor-mobile: ($absolut-font-size-ml / $mobile-width) * 100vw;
 $font-ms-factor-mobile: ($absolut-font-size-ms / $mobile-width) * 100vw;
 $font-m-factor-mobile: ($absolut-font-size-m / $mobile-width) * 100vw;
+
 $about-between-text-margin-factor-l-mobile: (
     $about-between-text-margin-l / $mobile-width
   ) * 100vw;
@@ -698,4 +730,5 @@ $gallery-margin-bottom-mobile-factor: (
 $gallery-margin-left-right-mobile-factor: (
     $gallery-margin-left-right-mobile / $mobile-width
   ) * 100vw;
+
 $gallery-gap-mobile-factor: ($gallery-gap-mobile / $mobile-width) * 100vw;

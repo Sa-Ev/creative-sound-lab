@@ -1,13 +1,4 @@
-// MusicLoader.module.scss
-
-// ===============================================
-// DESIGN TOKENS (Subset for the Loader)
-// ===============================================
 @use "src/styles/main" as *;
-
-// ===============================================
-// LOADER STYLES
-// ===============================================
 
 .loader {
   display: flex;
@@ -19,27 +10,18 @@
     display: block;
     width: $max-width;
     height: $max-height;
-
-    // DEBUG: Added a subtle shadow to ensure the SVG is visible
     filter: drop-shadow(0 0 1px rgb(0 0 0 / 50%));
   }
 }
 
 .complexMusicNote {
   transform-origin: $half-width $half-height;
-
-  // Combining two animations on the same element:
-  // 1. pulse-shadow (controls filter/shadow)
-  // 2. hop-and-slide (controls transform/move and scale)
   animation:
     pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
     hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
 }
 
-// --- KEYFRAMES ---
-
 @keyframes hop-and-slide {
-  // Combines translation and scaling to avoid 'transform' conflict
   0% {
     transform: translate($space-3, $space-3) scale(0.9);
   }

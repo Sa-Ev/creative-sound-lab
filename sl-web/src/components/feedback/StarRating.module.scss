@@ -1,0 +1,12 @@
+@use "src/styles/mixins" as mixin;
+@use "src/styles/main" as *;
+
+.raitingContainer {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.star {
+  font-size: 20px;
+  cursor: default;
+}
