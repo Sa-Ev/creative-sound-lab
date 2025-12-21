@@ -59,7 +59,6 @@ export const uploadMultipleImages = async (req: Request, res: Response) => {
 
     res.status(HTTP_STATUS.OK).json({images: results});
   } catch (err) {
-    // ✅ For errors use ARTIST_OPERATION_ERROR
     logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
       details: {operation: 'uploadMultipleImages'},
       error: err,

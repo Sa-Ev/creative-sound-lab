@@ -148,10 +148,8 @@ export const deleteAdmin = async (
     const adminId = req.user.id;
     const adminEmail = req.user.email;
 
-    // ✅ ДОБАВЛЕНО: Получаем пароль из тела запроса
     const {password} = req.body;
 
-    // ✅ ДОБАВЛЕНО: Проверка наличия пароля
     if (!password) {
       logWarning(AuditEvent.ADMIN_DELETED, req, {
         adminId,
@@ -163,7 +161,6 @@ export const deleteAdmin = async (
       return;
     }
 
-    // ✅ ДОБАВЛЕНО: Получаем админа из БД
     const admin = await prisma.admin.findUnique({where: {id: adminId}});
 
     if (!admin) {
@@ -172,10 +169,8 @@ export const deleteAdmin = async (
       return;
     }
 
-    // ✅ ДОБАВЛЕНО: Проверяем пароль (основной или временный)
     let isPasswordValid = await comparePassword(password, admin.password);
 
-    // Если основной пароль не подошел, проверяем временный (если есть)
     if (!isPasswordValid && admin.tempPassword && admin.tempPasswordExpiry) {
       const now = new Date();
       const tempPasswordValid = now < admin.tempPasswordExpiry;
@@ -184,7 +179,6 @@ export const deleteAdmin = async (
       }
     }
 
-    // ✅ ДОБАВЛЕНО: Если пароль неверный - возвращаем ошибку
     if (!isPasswordValid) {
       logWarning(AuditEvent.ADMIN_DELETED, req, {
         adminId,
@@ -196,7 +190,6 @@ export const deleteAdmin = async (
       return;
     }
 
-    // ✅ Удаляем админа ТОЛЬКО если пароль верный
     await prisma.admin.delete({where: {id: adminId}});
 
     logSuccess(AuditEvent.ADMIN_DELETED, req, {
@@ -459,7 +452,7 @@ export const requestPasswordReset = async (
         },
       });
 
-      // ❌ Email failed - DO NOT save anything to database
+      // Email failed - DO NOT save anything to database
       res.status(HTTP_STATUS.SERVICE_UNAVAILABLE).json({
         message: 'Error sending email. Please try again later or contact support.',
         // In dev mode, return temp password for testing

@@ -264,14 +264,14 @@
 }
 
 .errorText {
-  color: $color-text-error;
+  color: $color-danger-error;
   font-size: $font-size-ssx;
   margin-top: $space-1;
 }
 
 .successMessage {
   padding: $space-3;
-  background-color: rgba($color-background-message, 0.1);
+  background-color: rgba($color-text-success, 0.1);
   border: 1px solid #4caf50;
   border-radius: $radius-sm;
   color: $color-text-success;

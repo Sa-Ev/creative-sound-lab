@@ -382,11 +382,6 @@ export function ArtistPage() {
           </div>
 
           <div className={styles.bookingSection}>
-            {/* <img
-              src={BookingSectionBackground}
-              alt=""
-              className={styles.bookingBackground}
-            /> */}
             <div className={styles.background} />
             <div className={styles.booking}>
               <h2 className={styles.bookingTitle}>
@@ -403,28 +398,6 @@ export function ArtistPage() {
               </button>
             </div>
           </div>
-
-          {/* <div className={styles.bookingSection}>
-            <img
-              src={BookingSectionBackground}
-              alt=""
-              className={styles.bookingBackground}
-            />
-            <div className={styles.booking}>
-              <h2 className={styles.bookingTitle}>
-                {tArtist("artist.booking.title")}
-              </h2>
-              <p className={styles.bookingText}>
-                {tArtist("artist.booking.description")}
-              </p>
-              <button
-                onClick={handleBookArtist}
-                className={styles.bookButton}
-              >
-                {tArtist("artist.booking.button")}
-              </button>
-            </div>
-          </div> */}
 
           {hasAnySocialLinks && (
             <div className={styles.socialSection}>
