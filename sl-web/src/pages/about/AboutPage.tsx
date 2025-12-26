@@ -4,7 +4,7 @@ import titleImage from "src/assets/images/AboutUs_1.avif";
 import {AboutUsGallery} from "src/components/aboutUsGallery/AboutUsGallery";
 import {AboutUsSectionOne} from "src/components/aboutUsSectionOne/AboutUsSectionOne";
 import {AboutUsSectionTwo} from "src/components/aboutUsSectionTwo/AboutUsSectionTwo";
-import styles from "src/pages/About/AboutPage.module.scss";
+import styles from "src/pages/about/AboutPage.module.scss";
 
 export function AboutPage() {
   const {t: translate} = useTranslation("about");

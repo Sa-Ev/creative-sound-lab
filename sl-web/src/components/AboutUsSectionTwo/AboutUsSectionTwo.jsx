@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from 'src/components/AboutUsSectionTwo/AboutUsSectionTwo.module.scss';
+import styles from 'src/components/aboutUsSectionTwo/AboutUsSectionTwo.module.scss';
 
 export function AboutUsSectionTwo() {
-  const {t: translate} = useTranslation("about");
+  const { t: translate } = useTranslation("about");
 
   const Section2Headding = translate("section2.headding");
   const Section2_part1 = translate("section2.paragraph_part1");

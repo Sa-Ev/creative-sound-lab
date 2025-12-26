@@ -1,10 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from './AboutUsSectionOne.module.scss';
+import styles from "src/components/aboutUsSectionOne/AboutUsSectionOne.module.scss";
 import section1Image from "src/assets/images/AboutUs_2.avif";
 
 export function AboutUsSectionOne() {
-  const {t: translate} = useTranslation("about");
+  const { t: translate } = useTranslation("about");
 
   const Section1Headding1 = translate("section1.headding1");
   const Section1Headding2 = translate("section1.headding2");

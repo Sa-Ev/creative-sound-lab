@@ -1,6 +1,6 @@
 import React from "react";
 import {Link} from "react-router-dom";
-import styles from "src/components/ServiceCard/ServiceCard.module.scss";
+import styles from "src/components/serviceCard/ServiceCard.module.scss";
 
 type ServiceCardProps = {
   title: string;
