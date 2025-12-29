@@ -6,9 +6,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: $space-8;
+  gap: $partner-logo-gap-desktop-factor;
   position: relative;
   z-index: 1;
+  
 
   &::before {
     content: "";
@@ -50,15 +51,19 @@
   position: relative;
 }
 
-.PartnerImageContainer {
+.PartnerLogosContainer {
+  margin-bottom: $partner-logo-gap-desktop-factor;
+}
+
+.PartnerImageContainer{
   display: flex;
   align-items: center;
   justify-content: center;
   gap: $partner-logo-gap-desktop-factor;
   margin-top: $partner-logo-margin-top-desktop-factor;
-  margin-bottom: $partner-logo-margin-bottom-desktop-factor;
   z-index: 1;
 }
+
 
 .PartnerImage {
   height: $partner-logo-image-size-desktop-factor;

@@ -2,6 +2,8 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import MakarovText from "src/assets/images/MAKAROV.svg";
 import MakarovLogo from "src/assets/images/MakarovLogo.svg";
+import ITlogo from "src/assets/images/ITlogo.jpg";
+import ITtext from "src/assets/images/ITtext.png";
 import styles from "src/components/partner/Partner.module.scss";
 
 export function Partner() {
@@ -20,7 +22,7 @@ export function Partner() {
           {pageUnderTitle2}
         </p>
       </div>
-
+    <div className={styles.PartnerLogosContainer}>
       <a
         href="https://makarovstudios.com/"
         aria-label={translate("partner.linkDescription")}
@@ -29,15 +31,33 @@ export function Partner() {
           <img
             className={styles.PartnerImage}
             src={MakarovLogo}
-            alt={translate("partner.makarovLogoAlt")}
+            alt={translate("makarovLogoAlt")}
           />
           <img
             className={styles.PartnerImage2}
             src={MakarovText}
-            alt={translate("partner.makarovTextAlt")}
+            alt={translate("makarovTextAlt")}
           />
         </div>
       </a>
+       <a
+        href="/home"
+        aria-label={translate("ITSupportLinkDescription")}
+      >
+        <div className={styles.PartnerImageContainer}>
+          <img
+            className={styles.PartnerImage}
+            src={ITlogo}
+            alt={translate("ITSupportLogoAlt")}
+          />
+          <img
+            className={styles.PartnerImage2}
+            src={ITtext}
+            alt={translate("ITSupportTextAlt")}
+          />
+        </div>
+      </a>
+    </div>
     </section>
   );
 }
