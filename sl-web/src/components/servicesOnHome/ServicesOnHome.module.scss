@@ -1,5 +1,5 @@
-@use "src/styles/mixins" as mixin;
-@use "src/styles/main" as *;
+@use 'src/styles/mixins' as mixin;
+@use 'src/styles/main' as *;
 
 .servicesContainer {
   margin: 0 $home-services-margin-left-right-desktop-factor;

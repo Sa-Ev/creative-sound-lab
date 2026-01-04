@@ -1,4 +1,4 @@
-@use "src/styles/main" as *;
+@use 'src/styles/main' as *;
 
 .container {
   width: 100%;
@@ -219,11 +219,11 @@
 }
 
 .carouselArrowLeft {
-  mask-image: url("src/assets/svg/leftImage.svg");
+  mask-image: url('src/assets/svg/leftImage.svg');
 }
 
 .carouselArrowRight {
-  mask-image: url("src/assets/svg/rightImage.svg");
+  mask-image: url('src/assets/svg/rightImage.svg');
 }
 
 .carouselButton {
@@ -260,9 +260,7 @@
 .carouselButtonLeft {
   // width >= 1440px
   @media (width >= $container-max-wide) {
-    left: calc(
-      50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5}
-    );
+    left: calc(50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5});
   }
 
   //  1098px < width >= 1440px
@@ -278,9 +276,7 @@
 
 .carouselButtonRight {
   @media (width >= $container-max-wide) {
-    right: calc(
-      50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5}
-    );
+    right: calc(50% - #{$carousel-width-desktop} / 2 - #{$space-8} - #{$space-5});
   }
 
   @media (width < $container-max-wide) and (width >= $carousel-width-desktop) {
@@ -312,7 +308,7 @@
   cursor: pointer;
   padding: 0;
   border: none;
-  mask: url("src/assets/svg/IndicatorCarousel.svg") no-repeat center;
+  mask: url('src/assets/svg/IndicatorCarousel.svg') no-repeat center;
   mask-size: contain;
 
   @include transition(background-color, $transition-fast);
@@ -441,7 +437,7 @@
 .background {
   position: absolute;
   inset: 0;
-  background-image: url("src/assets/images/BookingSectionBackground.png");
+  background-image: url('src/assets/images/BookingSectionBackground.png');
   background-size: cover;
   background-position: center;
   opacity: 0.03;
@@ -611,36 +607,36 @@
   mask-position: center;
   mask-repeat: no-repeat;
 
-  &[data-platform="spotify"] {
-    mask-image: url("src/assets/svg/Spoty_F.svg");
+  &[data-platform='spotify'] {
+    mask-image: url('src/assets/svg/Spoty_F.svg');
   }
 
-  &[data-platform="youtube"] {
-    mask-image: url("src/assets/svg/Youtube_F.svg");
+  &[data-platform='youtube'] {
+    mask-image: url('src/assets/svg/Youtube_F.svg');
   }
 
-  &[data-platform="instagram"] {
-    mask-image: url("src/assets/svg/Instagram_F.svg");
+  &[data-platform='instagram'] {
+    mask-image: url('src/assets/svg/Instagram_F.svg');
   }
 
-  &[data-platform="facebook"] {
-    mask-image: url("src/assets/svg/facebook_F.svg");
+  &[data-platform='facebook'] {
+    mask-image: url('src/assets/svg/facebook_F.svg');
   }
 
-  &[data-platform="vk"] {
-    mask-image: url("src/assets/svg/colorsIcons/vkColor.svg");
+  &[data-platform='vk'] {
+    mask-image: url('src/assets/svg/colorsIcons/vkColor.svg');
   }
 
-  &[data-platform="ok"] {
-    mask-image: url("src/assets/svg/colorsIcons/okColor.svg");
+  &[data-platform='ok'] {
+    mask-image: url('src/assets/svg/colorsIcons/okColor.svg');
   }
 
-  &[data-platform="tiktok"] {
-    mask-image: url("src/assets/svg/tiktok_F.svg");
+  &[data-platform='tiktok'] {
+    mask-image: url('src/assets/svg/tiktok_F.svg');
   }
 
-  &[data-platform="twitter"] {
-    mask-image: url("src/assets/svg/twitter_F.svg");
+  &[data-platform='twitter'] {
+    mask-image: url('src/assets/svg/twitter_F.svg');
   }
 
   @include respond(sm) {

@@ -1,5 +1,5 @@
-@use "src/styles/main" as *;
-@use "src/styles/mixins" as mixin;
+@use 'src/styles/main' as *;
+@use 'src/styles/mixins' as mixin;
 
 .hero {
   position: relative;
@@ -15,22 +15,16 @@
   }
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 20%) 20%,
-      rgb(0 0 0 / 70%) 70%,
-      rgb(0 0 0 / 95%) 95%
-    );
+    background: linear-gradient(to bottom, rgb(0 0 0 / 20%) 20%, rgb(0 0 0 / 70%) 70%, rgb(0 0 0 / 95%) 95%);
     z-index: 1;
   }
 }
 
 .title {
-  padding: $hero-title-padding-top-desktop-factor
-    $hero-title-padding-left-right-desktop-factor 0;
+  padding: $hero-title-padding-top-desktop-factor $hero-title-padding-left-right-desktop-factor 0;
   text-align: center;
   font-size: $font-l-factor;
   font-weight: $font-weight-medium;
@@ -45,8 +39,7 @@
 
 @media (width <= 576px) {
   .title {
-    padding: $hero-title-padding-top-bottom-mobile-factor
-      $hero-title-padding-left-right-mobile-factor;
+    padding: $hero-title-padding-top-bottom-mobile-factor $hero-title-padding-left-right-mobile-factor;
     font-size: $font-m-factor-mobile;
   }
 }

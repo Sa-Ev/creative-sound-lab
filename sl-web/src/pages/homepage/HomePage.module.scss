@@ -1,13 +1,12 @@
-@use "src/styles/mixins" as mixin;
-@use "src/styles/main" as *;
+@use 'src/styles/mixins' as mixin;
+@use 'src/styles/main' as *;
 
 .Home-page {
   display: block;
 }
 
 .UnderTitle {
-  margin: $undertitel-margin-top-desktop-factor auto
-    $undertitel-margin-bottom-desktop-factor auto;
+  margin: $undertitel-margin-top-desktop-factor auto $undertitel-margin-bottom-desktop-factor auto;
   text-align: center;
   width: 100%;
   font-weight: $font-weight-medium;
@@ -57,8 +56,7 @@
 
 @include respond(llg) {
   .UnderTitle {
-    margin: $undertitel-margin-top-tablet-factor auto
-      $undertitel-margin-bottom-tablet-factor auto;
+    margin: $undertitel-margin-top-tablet-factor auto $undertitel-margin-bottom-tablet-factor auto;
   }
 
   .UnderTitlep1 {
@@ -74,8 +72,7 @@
 
 @include respond(sm) {
   .UnderTitle {
-    margin: $undertitel-margin-top-mobile-factor auto
-      $undertitel-margin-bottom-mobile-factor auto;
+    margin: $undertitel-margin-top-mobile-factor auto $undertitel-margin-bottom-mobile-factor auto;
   }
 
   .UnderTitlep1 {

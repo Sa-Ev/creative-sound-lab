@@ -1,4 +1,4 @@
-@use "src/styles/mixins" as mixin;
+@use 'src/styles/mixins' as mixin;
 
 .card {
   @include mixin.flex-center;

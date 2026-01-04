@@ -1,4 +1,4 @@
-@use "src/styles/variables" as *;
+@use 'src/styles/variables' as *;
 
 @mixin flex-center {
   display: flex;
@@ -54,8 +54,8 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizelegibility;
   font-synthesis: none;
-  font-feature-settings: "cv11", "ss01";
-  font-variation-settings: "slnt" 0;
+  font-feature-settings: 'cv11', 'ss01';
+  font-variation-settings: 'slnt' 0;
 }
 
 @mixin shadow($level: md) {

@@ -1,4 +1,4 @@
-@use "src/styles/main" as *;
+@use 'src/styles/main' as *;
 
 .hero {
   position: relative;
@@ -14,15 +14,10 @@
   }
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 20%) 20%,
-      rgb(0 0 0 / 70%) 70%,
-      rgb(0 0 0 / 95%) 95%
-    );
+    background: linear-gradient(to bottom, rgb(0 0 0 / 20%) 20%, rgb(0 0 0 / 70%) 70%, rgb(0 0 0 / 95%) 95%);
     z-index: 1;
   }
 }
