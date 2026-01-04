@@ -1,5 +1,7 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
+import section2Image from "src/assets/images/AboutUs_3.avif";
+import {BackgroundTextOverlay} from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay";
 import styles from "src/components/AboutUsSectionTwo/AboutUsSectionTwo.module.scss";
 
 export function AboutUsSectionTwo() {
@@ -25,7 +27,16 @@ export function AboutUsSectionTwo() {
   return (
     <div className={styles.Section2}>
       <div className={styles.Section2Content}>
-        <img
+        <BackgroundTextOverlay className={styles.Section2BackgroundImage} />
+        <div className={styles.Section2TitleTexth1}>
+          {Section2Headding}
+        </div>
+        <div className={styles.Section2Text}>
+          <p className={styles.Section2P}>
+            {Section2_text}
+          </p>
+        </div>
+        {/* <img
           className={styles.Section2BackgroundImage}
           src="src/assets/images/AboutUs_BackgroundText.avif"
           alt="BackgroundText"
@@ -37,13 +48,16 @@ export function AboutUsSectionTwo() {
           <p className={styles.Section2P}>
             {Section2_text}
           </p>
-        </div>
+        </div> */}
       </div>
       <div className={styles.Section2ImageContainer}>
         <img
-          src="src/assets/images/AboutUs_3.avif"
+          src={section2Image}
           alt="Section2_img"
           className={styles.Section2Image}
+          /// src="src/assets/images/AboutUs_3.avif"
+          // alt="Section2_img"
+          // className={styles.Section2Image}
         />
       </div>
     </div>

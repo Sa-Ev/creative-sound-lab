@@ -49,6 +49,15 @@
   border-radius: $size;
 }
 
+@mixin inter-font-feature {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+  font-synthesis: none;
+  font-feature-settings: "cv11", "ss01";
+  font-variation-settings: "slnt" 0;
+}
+
 @mixin shadow($level: md) {
   @if $level == sm {
     box-shadow: $shadow-sm;
@@ -72,6 +81,10 @@
     @media (width <= 768px) {
       @content;
     }
+  } @else if $breakpoint == llg {
+    @media (width <= 800px) and (width >= 577px) {
+      @content;
+    }
   } @else if $breakpoint == lg {
     @media (width <= 992px) {
       @content;
@@ -89,4 +102,10 @@
       @content;
     }
   }
+}
+
+@mixin text-smooth {
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

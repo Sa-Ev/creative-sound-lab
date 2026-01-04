@@ -4,7 +4,7 @@
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   opacity: 0.8;
   z-index: 10000;
   display: flex;
@@ -33,19 +33,19 @@
 .modalTitle {
   font-size: $font-size-md;
   font-weight: $font-weight-medium;
-  color: $color-text-secondary;
+  color: $color-modal-secondary;
   text-align: center;
 }
 
 .message {
-  color: $color-background-main;
+  color: $color-admin-main;
   font-weight: $font-weight-medium;
 }
 
 .modalInput {
   width: 100%;
   padding: $space-2 $space-3;
-  border: 1px solid $color-text-secondary;
+  border: 1px solid $color-modal-secondary;
   border-radius: $radius-sm;
   font-size: $font-size-sm;
 
@@ -87,8 +87,8 @@
 
 .modalButtonPrimary {
   background-color: transparent;
-  border: 2px solid $color-text-secondary;
-  color: $color-text-secondary;
+  border: 2px solid $color-modal-secondary;
+  color: $color-modal-secondary;
   font-weight: $font-weight-medium;
 
   &:hover {
@@ -99,12 +99,12 @@
 
 .modalButtonSecondary {
   background-color: $color-background-booking;
-  border: 1px solid $color-text-secondary;
+  border: 1px solid $color-modal-secondary;
   color: $color-text-primary;
   font-weight: $font-weight-medium;
 
   &:hover {
-    background-color: rgba($color-text-secondary, 0.1);
+    background-color: rgba($color-modal-secondary, 0.1);
     color: $color-background-booking;
   }
 }

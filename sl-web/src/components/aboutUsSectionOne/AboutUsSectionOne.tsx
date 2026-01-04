@@ -1,6 +1,7 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import section1Image from "src/assets/images/AboutUs_2.avif";
+import {BackgroundTextOverlay} from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay";
 import styles from "src/components/aboutUsSectionOne/AboutUsSectionOne.module.scss";
 
 export function AboutUsSectionOne() {
@@ -19,7 +20,60 @@ export function AboutUsSectionOne() {
         />
       </div>
       <div className={styles.Section1Content}>
-        <img
+        <BackgroundTextOverlay className={styles.Section1BackgroundImage} />
+        <div className={styles.Section1TitleText} />
+        <div className={styles.Section1TitleText}>
+          <div className={styles.Section1TitleTexth1}>
+
+            {Section1Headding1}
+
+          </div>
+          <div className={styles.Section1TitleTexth2}>
+
+            {Section1Headding2}
+
+          </div>
+          <div className={styles.Section1TitleTexth3}>
+
+            <strong>
+              {translate("section1.underheadding_bold")}
+              &nbsp;
+            </strong>
+            {translate("section1.underheadding_part1")}
+            &nbsp;&nbsp;
+            <strong className={styles.divider}>
+              {translate("section1.underheadding_bold")}
+              &nbsp;
+            </strong>
+            {translate("section1.underheadding_part2")}
+            &nbsp;&nbsp;
+            <strong className={styles.divider}>
+              {translate("section1.underheadding_bold")}
+              &nbsp;
+            </strong>
+            {translate("section1.underheadding_part3")}
+            &nbsp;&nbsp;
+
+          </div>
+        </div>
+        <div className={styles.Section1Text}>
+          <p>
+            {translate("section1.paragraph_part1")}
+            <strong>
+              {translate("section1.paragraph_part2")}
+            </strong>
+            {translate("section1.paragraph_part3")}
+            <strong>
+              {translate("section1.paragraph_part4")}
+            </strong>
+            {translate("section1.paragraph_part5")}
+            <strong>
+              {translate("section1.paragraph_part6")}
+            </strong>
+            {translate("section1.paragraph_part7")}
+          </p>
+        </div>
+        {/* <img
           className={styles.Section1BackgroundImage}
           src="src/assets/images/AboutUs_BackgroundText.avif"
           alt="BackgroundText"
@@ -65,7 +119,7 @@ export function AboutUsSectionOne() {
             </strong>
             {translate("section1.paragraph_part7")}
           </p>
-        </div>
+        </div> */}
       </div>
     </div>
   );

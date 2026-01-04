@@ -4,7 +4,7 @@
   max-width: 900px;
   margin: $space-10 auto;
   padding: $space-8;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   border: 3px solid $color-text-primary;
   border-radius: $radius-md;
 
@@ -74,7 +74,7 @@
 .formInput {
   width: 100%;
   padding: $space-3;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   border: 1px solid $color-text-primary;
   border-radius: $radius-sm;
   color: $color-text-primary;
@@ -99,7 +99,7 @@
 .formTextarea {
   width: 100%;
   padding: $space-3;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   border: 1px solid $color-text-primary;
   border-radius: $radius-sm;
   color: $color-text-primary;

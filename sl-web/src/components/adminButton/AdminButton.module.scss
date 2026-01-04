@@ -9,7 +9,7 @@
 .adminButton {
   margin-top: $space-5-5;
   padding: $space-2-5 $space-4;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   color: $color-text-primary;
   border: $border-width-m solid $color-button-platinum;
   border-radius: $radius-md;
@@ -42,7 +42,7 @@
   top: calc(100% + $space-2);
   right: 0;
   min-width: 200px;
-  background-color: $color-background-surface;
+  background-color: $color-admin-dropdown;
   border: 3px solid $color-text-primary;
   border-radius: $radius-md;
   box-shadow: $shadow-lg;

@@ -4,7 +4,7 @@
   @include flex-center;
 
   min-height: 100vh;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   padding: $space-4;
 }
 
@@ -12,7 +12,7 @@
   width: 100%;
   max-width: $container-min;
   padding: $space-10;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   border: $border-width-m solid $color-text-primary;
   border-radius: $radius-md;
 
@@ -64,7 +64,7 @@
 .formInput {
   width: 100%;
   padding: $space-3;
-  background-color: $color-background-main;
+  background-color: $color-admin-main;
   border: 1px solid $color-text-primary;
   border-radius: $radius-sm;
   color: $color-text-primary;

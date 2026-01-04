@@ -16,6 +16,7 @@
     "stylelint-fix": "stylelint \"**/*.scss\" --fix"
   },
   "dependencies": {
+    "@icons-pack/react-simple-icons": "13.8.0",
     "axios": "1.11.0",
     "i18next": "25.6.0",
     "i18next-browser-languagedetector": "8.2.0",
@@ -24,6 +25,7 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-h5-audio-player": "3.10.1",
+    "react-helmet-async": "2.0.5",
     "react-i18next": "16.0.0",
     "react-player": "3.3.3",
     "react-router-dom": "7.7.1"
