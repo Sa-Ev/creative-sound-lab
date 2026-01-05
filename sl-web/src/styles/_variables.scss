@@ -1,3 +1,5 @@
+@use "sass:math";
+
 $color-text-artistpage: #494949;
 $color-admin-main: #000;
 $color-admin-dropdown: #0b0b0b;
@@ -220,8 +222,6 @@ $shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
 $shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
 $shadow-lg: -8px 0 24px rgb(0 0 0 / 35%);
 $shadow-mm: 0 1px 6px rgb(0 0 0 / 50%);
-$header-width-tablet: 118px;
-$header-width-mobile: 118px;
 $button-height-md: 40px;
 $button-gap: $space-2;
 $button-padding-y: $space-2;
@@ -247,7 +247,7 @@ $mobile-width: 576;
 /// @param {Number} $base-width - Base viewport width (desktop/tablet/mobile)
 /// @return {Number} - Calculated responsive value in vw
 @function vw($value, $base-width) {
-  @return ($value / $base-width) * 100vw;
+  @return math.div($value, $base-width) * 100vw;
 }
 
 // ------------------title-undertirle------------------//

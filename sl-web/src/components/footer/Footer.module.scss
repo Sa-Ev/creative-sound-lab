@@ -1,4 +1,4 @@
-@use 'src/styles/main' as *;
+@use "src/styles/main" as *;
 
 .footer {
   background: $color-background-main;
@@ -7,7 +7,7 @@
     Inter,
     system-ui,
     -apple-system,
-    'Segoe UI',
+    "Segoe UI",
     Roboto,
     sans-serif;
   width: 100%;
@@ -24,8 +24,8 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizelegibility;
   font-synthesis: none;
-  font-feature-settings: 'cv11', 'ss01';
-  font-variation-settings: 'slnt' 0;
+  font-feature-settings: "cv11", "ss01";
+  font-variation-settings: "slnt" 0;
 }
 
 .upperBlock {
@@ -289,7 +289,7 @@ address,
     Inter,
     system-ui,
     -apple-system,
-    'Segoe UI',
+    "Segoe UI",
     Roboto,
     sans-serif;
 }

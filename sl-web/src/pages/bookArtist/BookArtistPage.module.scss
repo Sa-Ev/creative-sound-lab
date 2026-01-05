@@ -1,4 +1,4 @@
-@use 'src/styles/main' as *;
+@use "src/styles/main" as *;
 
 .section {
   width: 100%;
@@ -23,7 +23,7 @@
   }
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
@@ -118,7 +118,7 @@
   position: relative;
 
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     width: 100%;
@@ -217,7 +217,7 @@
       transform: scale(1.05);
 
       &::before {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         background: linear-gradient(

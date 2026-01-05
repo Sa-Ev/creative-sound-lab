@@ -1,4 +1,4 @@
-@use 'src/styles/main' as *;
+@use "src/styles/main" as *;
 
 .header {
   background: $color-background-main;
@@ -49,7 +49,7 @@
   white-space: nowrap;
 
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     bottom: -16px;
@@ -230,7 +230,7 @@
 
   &::before,
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 50% auto auto 50%;
     width: 20px;

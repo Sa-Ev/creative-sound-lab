@@ -1,12 +1,14 @@
-@use 'src/styles/mixins' as mixin;
-@use 'src/styles/main' as *;
+@use "src/styles/mixins" as mixin;
+@use "src/styles/main" as *;
+@use "sass:math";
 
 .feedbackSection {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 $home-feedback-margin-left-right-desktop-factor $home-feedback-margin-bottom-desktop-factor;
+  margin: 0 $home-feedback-margin-left-right-desktop-factor
+    $home-feedback-margin-bottom-desktop-factor;
 }
 
 .feedbackGrid {
@@ -69,7 +71,7 @@
   height: $track-height-factor;
   background-color: #ccc;
   width: 100%;
-  border-radius: $track-height-factor / 2;
+  border-radius: math.div($track-height-factor, 2);
   cursor: pointer;
 }
 
@@ -88,7 +90,8 @@
 
 @include respond(llg) {
   .feedbackSection {
-    margin: 0 $home-feedback-margin-left-right-tablet-factor $home-feedback-margin-bottom-tablet-factor;
+    margin: 0 $home-feedback-margin-left-right-tablet-factor
+      $home-feedback-margin-bottom-tablet-factor;
 
     *.feedbackGrid {
       gap: $home-feedback-between-card-tablet-factor;
@@ -113,7 +116,8 @@
 @include respond(sm) {
   .feedbackSection {
     overflow: hidden;
-    margin: 0 $home-feedback-margin-left-right-mobile-factor $home-feedback-margin-bottom-mobile-factor;
+    margin: 0 $home-feedback-margin-left-right-mobile-factor
+      $home-feedback-margin-bottom-mobile-factor;
   }
 
   .feedbackGrid {
