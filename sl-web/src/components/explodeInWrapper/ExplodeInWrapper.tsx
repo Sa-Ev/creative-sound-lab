@@ -1,13 +1,18 @@
-import React, { useRef, useEffect, useState } from 'react';
-import styles from 'src/components/explodeInWrapper/ExplodeInWrapper.module.scss';
-
-export function ExplodeInWrapper({ children, delay = 0 }) {
+import React, {useEffect, useRef, useState} from "react";
+import styles from "src/components/explodeInWrapper/ExplodeInWrapper.module.scss";
+interface ExplodeInWrapperProps {
+  children: React.ReactNode;
+  delay?: number;
+}
+export function ExplodeInWrapper({children, delay = 0}: ExplodeInWrapperProps) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
-    if (hasAnimated) return;
+    if (hasAnimated) {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -19,9 +24,9 @@ export function ExplodeInWrapper({ children, delay = 0 }) {
       },
       {
         root: null,
-        rootMargin: '0px',
+        rootMargin: "0px",
         threshold: 1,
-      }
+      },
     );
 
     if (ref.current) {
@@ -35,9 +40,7 @@ export function ExplodeInWrapper({ children, delay = 0 }) {
     };
   }, [hasAnimated]);
 
-  const inlineStyles = {
-    animationDelay: `${delay}s`,
-  };
+  const inlineStyles = {animationDelay: `${delay}s`};
 
   return (
     <div
