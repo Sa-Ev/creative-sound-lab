@@ -1,7 +1,6 @@
 import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate, useParams} from "react-router-dom";
-/// import BookingSectionBackground from "src/assets/images/BookingSectionBackground.png";
 import mapPointer from "src/assets/svg/mapPointer.svg";
 import microphone from "src/assets/svg/microphone.svg";
 import Separator from "src/assets/svg/Separator.svg";
@@ -256,7 +255,7 @@ export function ArtistPage() {
         <nav className={styles.breadcrumbs}>
           <button
             onClick={() => navigate("/")}
-            className={styles.breadcrumbLink}
+            className={`${styles.breadcrumbLink} ${styles.breadcrumbHome}`}
           >
             {tArtist("breadcrumbs.home")}
           </button>
@@ -269,9 +268,11 @@ export function ArtistPage() {
           </span>
           <button
             onClick={() => navigate("/artists")}
-            className={styles.breadcrumbLink}
+            className={`${styles.breadcrumbLink}, ${styles.breadcrumbBack} }`}
           >
-            {tArtist("breadcrumbs.artists")}
+            <span className={styles.breadcrumbText}>
+              {tArtist("breadcrumbs.artists")}
+            </span>
           </button>
           <span className={styles.breadcrumbSeparator}>
             <img

@@ -8,17 +8,17 @@ console.log('');
 
 // Check if .env is loaded
 if (!process.env.CLOUDINARY_CLOUD_NAME) {
-  console.error('❌ ERROR: CLOUDINARY_CLOUD_NAME is not set in .env file');
+  console.error(' ERROR: CLOUDINARY_CLOUD_NAME is not set in .env file');
   process.exit(1);
 }
 
 if (!process.env.CLOUDINARY_API_KEY) {
-  console.error('❌ ERROR: CLOUDINARY_API_KEY is not set in .env file');
+  console.error(' ERROR: CLOUDINARY_API_KEY is not set in .env file');
   process.exit(1);
 }
 
 if (!process.env.CLOUDINARY_API_SECRET) {
-  console.error('❌ ERROR: CLOUDINARY_API_SECRET is not set in .env file');
+  console.error(' ERROR: CLOUDINARY_API_SECRET is not set in .env file');
   process.exit(1);
 }
 
@@ -28,13 +28,13 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-// ⚠️ ЗАМЕНИТЕ на ваш public_id из URL:
-// URL: https://res.cloudinary.com/.../artists/nrl9n7gm8d6ogd2m3vob.jpg
-// Public ID: artists/nrl9n7gm8d6ogd2m3vob
-const publicId = 'artists/nrl9n7gm8d6ogd2m3vob';
+//  Test with real publicId:
+// URL: https://res.cloudinary.com/dkc7jezlc/image/upload/v1766150533/artists/etbl61i5oi8c63erohb0.webp
+// Public ID: artists/etbl61i5oi8c63erohb0
+const publicId = 'artists/etbl61i5oi8c63erohb0';
 
 console.log('═══════════════════════════════════════════');
-console.log('🧪 Testing Cloudinary Image Deletion');
+console.log(' Testing Cloudinary Image Deletion');
 console.log('═══════════════════════════════════════════');
 console.log('Cloud Name:', process.env.CLOUDINARY_CLOUD_NAME);
 console.log('Public ID:', publicId);
@@ -50,23 +50,23 @@ async function testDelete() {
     const result = await cloudinary.uploader.destroy(publicId);
     
     console.log('');
-    console.log('📊 Result from Cloudinary:');
+    console.log(' Result from Cloudinary:');
     console.log(JSON.stringify(result, null, 2));
     console.log('');
     
     if (result.result === 'ok') {
-      console.log('✅ SUCCESS! Image was deleted from Cloudinary');
+      console.log(' SUCCESS! Image was deleted from Cloudinary');
       console.log('');
-      console.log('🔗 Try accessing the URL now - it should show 404');
+      console.log(' Try accessing the URL now - it should show 404');
     } else if (result.result === 'not found') {
-      console.log('⚠️  NOT FOUND! Image was already deleted or does not exist');
+      console.log('  NOT FOUND! Image was already deleted or does not exist');
       console.log('');
       console.log('Possible reasons:');
       console.log('  1. Image was already deleted');
       console.log('  2. Wrong public_id');
       console.log('  3. Image is in a different folder');
     } else {
-      console.log('❓ UNEXPECTED RESULT:', result.result);
+      console.log(' UNEXPECTED RESULT:', result.result);
       console.log('');
       console.log('This might indicate an API issue');
     }
@@ -74,7 +74,7 @@ async function testDelete() {
     return result;
   } catch (err) {
     console.error('');
-    console.error('❌ ERROR occurred:');
+    console.error(' ERROR occurred:');
     console.error('');
     console.error('Error message:', err.message);
     console.error('');

@@ -73,53 +73,6 @@ export function AboutUsSectionOne() {
             {translate("section1.paragraph_part7")}
           </p>
         </div>
-        {/* <img
-          className={styles.Section1BackgroundImage}
-          src="src/assets/images/AboutUs_BackgroundText.avif"
-          alt="BackgroundText"
-        />
-        <div className={styles.Section1TitleText}>
-          <h1 className={styles.Section1TitleTexth1}>
-            {Section1Headding1}
-          </h1>
-          <h2 className={styles.Section1TitleTexth2}>
-            {Section1Headding2}
-          </h2>
-          <h3 className={styles.Section1TitleTexth3}>
-            <strong>
-              {" "}
-              {translate("section1.underheadding_bold")}
-            </strong>
-            {translate("section1.underheadding_part1")}
-            <strong className={styles.divider}>
-              {" "}
-              {translate("section1.underheadding_bold")}
-            </strong>
-            {translate("section1.underheadding_part2")}
-            <strong className={styles.divider}>
-              {" "}
-              {translate("section1.underheadding_bold")}
-            </strong>
-            {translate("section1.underheadding_part3")}
-          </h3>
-        </div>
-        <div className={styles.Section1Text}>
-          <p>
-            {translate("section1.paragraph_part1")}
-            <strong>
-              {translate("section1.paragraph_part2")}
-            </strong>
-            {translate("section1.paragraph_part3")}
-            <strong>
-              {translate("section1.paragraph_part4")}
-            </strong>
-            {translate("section1.paragraph_part5")}
-            <strong>
-              {translate("section1.paragraph_part6")}
-            </strong>
-            {translate("section1.paragraph_part7")}
-          </p>
-        </div> */}
       </div>
     </div>
   );

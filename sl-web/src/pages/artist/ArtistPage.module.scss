@@ -44,8 +44,59 @@
   gap: $space-2;
   margin-top: $space-8;
 
-  @include respond(md) {
-    display: none;
+  @include respond(sm) {
+    // скрываем кнопку Home
+    .breadcrumbHome {
+      display: none;
+    }
+
+    // скрываем ВСЕ разделители
+    .breadcrumbSeparator {
+      display: none;
+    }
+
+    // скрываем текущее имя артиста
+    .breadcrumbCurrent {
+      display: none;
+    }
+
+    .breadcrumbText {
+      display: none;
+    }
+  }
+}
+
+.breadcrumbBack {
+  background: none;
+  border: none;
+  position: relative;
+
+  // padding-left: $space-6;
+
+  @include respond(sm) {
+    .breadcrumbText {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background-color: $color-text-grey;
+      mask: url("src/assets/svg/leftImage.svg") no-repeat center;
+      mask-size: contain;
+
+      @include transition(all, $transition-fast);
+    }
+
+    &:hover::before {
+      background-color: $color-brand-accent;
+      transform: translateY(-50%) translateX(-2px);
+    }
   }
 }
 

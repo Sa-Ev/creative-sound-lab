@@ -36,28 +36,12 @@ export function AboutUsSectionTwo() {
             {Section2_text}
           </p>
         </div>
-        {/* <img
-          className={styles.Section2BackgroundImage}
-          src="src/assets/images/AboutUs_BackgroundText.avif"
-          alt="BackgroundText"
-        />
-        <h1 className={styles.Section2TitleTexth1}>
-          {Section2Headding}
-        </h1>
-        <div className={styles.Section2Text}>
-          <p className={styles.Section2P}>
-            {Section2_text}
-          </p>
-        </div> */}
       </div>
       <div className={styles.Section2ImageContainer}>
         <img
           src={section2Image}
           alt="Section2_img"
           className={styles.Section2Image}
-          /// src="src/assets/images/AboutUs_3.avif"
-          // alt="Section2_img"
-          // className={styles.Section2Image}
         />
       </div>
     </div>

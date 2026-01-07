@@ -1,66 +1,94 @@
 @use "src/styles/main" as *;
 
+/* === HEADER WRAPPER === */
 .header {
   background: $color-background-main;
   color: $color-text-primary;
-  font-weight: 500;
+  font-weight: $font-weight-normal;
   width: 100%;
   position: sticky;
   top: 0;
   z-index: $z-header;
+
+  /* 🧩 Typography enhancements (like footer) */
+  font-family: $font-family-main;
+  font-synthesis: $font-synthesis-none;
+  font-feature-settings: $font-feature-settings-main;
+  font-variation-settings: $font-variation-settings-main;
+  -webkit-font-smoothing: $font-smoothing-webkit;
+  -moz-osx-font-smoothing: $font-smoothing-moz;
+  text-rendering: $text-rendering-optimized;
 }
 
+/* === HEADER CONTAINER === */
 .container {
   @include container;
 
-  height: 150px;
+  height: $header-height-desktop;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: $space-5;
 }
 
+/* === LOGO === */
 .logo {
   @include flex-center;
 
   align-items: center;
 
   img {
-    height: 60px;
+    height: $header-logo-height-desktop;
     width: $header-width-desktop;
     display: block;
   }
 }
 
+/* === NAVIGATION === */
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 3vw, 36px);
+  gap: clamp($space-4, 3vw, $space-8);
 }
 
+/* === LINKS === */
 .link {
   color: $color-text-primary;
   text-decoration: none;
-  font-weight: 500;
-  letter-spacing: 0.2px;
-  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: $font-weight-regular;
+  font-size: clamp($font-size-sm, 1.25vw, $font-size-sl);
+  letter-spacing: 0;
   position: relative;
   transition: color $transition-base;
   white-space: nowrap;
+
+  /* ✅ Inter rendering optimization */
+  font-family: $font-family-main;
+  font-synthesis: $font-synthesis-none;
+  font-feature-settings: $font-feature-settings-main;
+  font-variation-settings: $font-variation-settings-main;
+  -webkit-font-smoothing: $font-smoothing-webkit;
+  -moz-osx-font-smoothing: $font-smoothing-moz;
+  text-rendering: $text-rendering-optimized;
+  text-shadow: none;
+  filter: none;
 
   &::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -16px;
+    bottom: -$space-4;
     width: 0%;
-    height: 2px;
+    height: $border-width-sm;
     background-color: $color-brand-accent;
     transition: width $transition-base;
   }
 
   &:hover {
     color: $color-brand-accent;
+    text-shadow: none;
+    filter: none;
+    -webkit-font-smoothing: subpixel-antialiased;
 
     &::after {
       width: 100%;
@@ -69,7 +97,7 @@
 }
 
 .linkActive {
-  font-weight: 600;
+  font-weight: $font-weight-medium;
   color: $color-brand-accent;
 
   &::after {
@@ -77,12 +105,28 @@
   }
 }
 
+/* === LANGUAGE SWITCH DESKTOP === */
+.languageSwitchCustom {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  cursor: pointer;
+  margin-top: $space-6;
+}
+
 .langOption {
-  width: 34px;
-  height: 27px;
+  width: $lang-switch-width;
+  height: $lang-switch-height;
   text-align: center;
   cursor: pointer;
   transition: color $transition-base;
+  font-family: $font-family-main;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-sl;
+  color: $color-text-primary;
+  -webkit-font-smoothing: $font-smoothing-webkit;
+  -moz-osx-font-smoothing: $font-smoothing-moz;
+  text-rendering: $text-rendering-optimized;
 
   &:hover {
     color: $color-brand-accent;
@@ -90,67 +134,38 @@
 }
 
 .activeLang {
-  font-weight: 600;
+  font-weight: $font-weight-normal;
   color: $color-brand-accent;
 }
 
-.languageSwitchCustom {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.languageSwitchMobile {
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-10 $space-9;
-  margin-top: auto;
-
-  .langOption {
-    font-size: 16px;
-    color: $color-text-primary;
-    transition: color $transition-base;
-
-    &:hover {
-      color: $color-brand-accent;
-    }
-  }
-
-  .activeLang {
-    color: $color-brand-accent;
-    font-weight: 600;
-  }
-}
-
+/* === DIVIDER === */
 .divider {
   display: inline-block;
-  width: 1px;
-  height: $space-9;
+  width: $border-width-sm;
+  height: $lang-divider-height-desktop;
   background: $color-text-primary;
-  margin: 0 $space-2;
+  margin: 0 $space-3;
   vertical-align: middle;
 }
 
+/* === BURGER MENU BUTTON === */
 .burger {
   display: none;
   margin-left: auto;
-  width: 40px;
-  height: 36px;
+  width: $header-burger-width;
+  height: $header-burger-height;
   border: none;
   background: inherit;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 6px;
+  gap: $header-burger-gap;
   cursor: pointer;
 
   span {
     display: block;
-    width: 24px;
-    height: 2px;
+    width: $header-burger-line-width;
+    height: $header-burger-line-height;
     background: $color-text-primary;
     transition:
       transform $transition-fast,
@@ -159,7 +174,7 @@
 
   &.burgerOpen {
     span:nth-child(1) {
-      transform: translateY(8px) rotate(45deg);
+      transform: translateY($space-2) rotate(45deg);
     }
 
     span:nth-child(2) {
@@ -167,11 +182,12 @@
     }
 
     span:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg);
+      transform: translateY(-$space-2) rotate(-45deg);
     }
   }
 }
 
+/* === DRAWER OVERLAY === */
 .drawer {
   display: none;
 
@@ -181,23 +197,24 @@
     inset: 0;
     z-index: $z-overlay;
     background: $color-overlay-dark;
-    backdrop-filter: blur(1px);
+    backdrop-filter: blur($overlay-blur-strength);
   }
 }
 
+/* === DRAWER PANEL === */
 .drawerPanel {
   position: absolute;
   top: 0;
   right: 0;
   height: 100%;
-  width: min(85vw, 374px);
+  width: min($drawer-width-percentage, $drawer-width-tablet);
   background: $color-background-surface;
   transform: translateX(100%);
   transition: transform $transition-slow;
   box-shadow: $shadow-lg;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 
@@ -206,35 +223,40 @@
   }
 }
 
+/* === DRAWER NAVIGATION === */
 .drawerNav {
   display: grid;
-  gap: 32px;
-  padding: 87px 48px 0 32px;
+  gap: $space-7;
+  padding: $space-10 $space-9 0 $space-8;
   background: transparent;
 
   .link {
-    font-size: 18px;
-    padding: 10px 2px;
+    font-size: $font-size-sl;
+    padding: $space-2 $space-1;
   }
 }
 
+/* === CLOSE BUTTON === */
 .drawerClose {
   position: absolute;
-  top: 55px;
-  right: 60px;
-  width: 40px;
-  height: 38px;
+  top: $space-9;
+  right: $container-pad-desktop;
+  width: $header-burger-width;
+  height: $header-burger-height;
   background: transparent;
   border: none;
   cursor: pointer;
+  z-index: $z-overlay;
+  pointer-events: auto;
 
   &::before,
   &::after {
     content: "";
     position: absolute;
-    inset: 50% auto auto 50%;
-    width: 20px;
-    height: 2px;
+    top: 50%;
+    left: 50%;
+    width: $header-burger-line-width;
+    height: $header-burger-line-height;
     background: $color-text-primary;
     transform-origin: center;
   }
@@ -246,15 +268,60 @@
   &::after {
     transform: translate(-50%, -50%) rotate(-45deg);
   }
+
+  &:hover::before,
+  &:hover::after {
+    background: $color-brand-accent;
+  }
 }
 
+/* === LANGUAGE SWITCH MOBILE === */
+.languageSwitchMobile {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: $space-3;
+  margin-top: $space-8;
+  margin-left: $space-8;
+  padding-top: 0;
+  border-top: none;
+
+  .langOption {
+    font-size: $font-size-sl;
+    font-weight: $font-weight-regular;
+    color: $color-text-primary;
+    transition: color $transition-base;
+    -webkit-font-smoothing: $font-smoothing-webkit;
+    -moz-osx-font-smoothing: $font-smoothing-moz;
+    text-rendering: $text-rendering-optimized;
+
+    &:hover {
+      color: $color-brand-accent;
+    }
+  }
+
+  .activeLang {
+    color: $color-brand-accent;
+  }
+
+  .divider {
+    display: inline-block;
+    width: $border-width-sm;
+    height: $lang-divider-height-mobile;
+    background: $color-text-primary;
+    margin: 0 $space-3;
+    vertical-align: middle;
+  }
+}
+
+/* === RESPONSIVE === */
 @include respond(lg) {
   .languageSwitchCustom {
     display: none;
   }
 
   .logo img {
-    height: 46px;
+    height: $header-logo-height-tablet;
     width: $header-width-tablet;
   }
 
@@ -269,21 +336,31 @@
   .container {
     padding: 0 $container-pad-desktop;
   }
+
+  .drawerPanel {
+    width: $drawer-width-tablet;
+    height: $drawer-height-tablet;
+  }
 }
 
 @include respond(sm) {
   .container {
     padding: 0 $container-pad-desktop;
-    height: 120px;
+    height: $header-height-tablet;
   }
 
   .logo img {
-    height: 39px;
+    height: $header-logo-height-mobile;
     width: $header-width-mobile;
   }
 
+  .drawerPanel {
+    width: $drawer-width-mobile;
+    height: $drawer-height-mobile;
+  }
+
   .drawerNav .link {
-    font-size: 15px;
+    font-size: $font-size-sm;
   }
 }
 
@@ -294,393 +371,16 @@
 
   .container {
     padding: 0 $container-pad-desktop;
-    height: 120px;
+    height: $header-height-mobile;
   }
 }
 
-// @use "src/styles/main" as *;
-
-// /* === HEADER WRAPPER === */
-// .header {
-//   background: $color-background-main;
-//   color: $color-text-primary;
-//   font-weight: $font-weight-normal;
-//   width: 100%;
-//   position: sticky;
-//   top: 0;
-//   z-index: $z-header;
-
-//   /* 🧩 Typography enhancements (like footer) */
-//   font-family: $font-family-main;
-//   font-synthesis: $font-synthesis-none;
-//   font-feature-settings: $font-feature-settings-main;
-//   font-variation-settings: $font-variation-settings-main;
-//   -webkit-font-smoothing: $font-smoothing-webkit;
-//   -moz-osx-font-smoothing: $font-smoothing-moz;
-//   text-rendering: $text-rendering-optimized;
-// }
-
-// /* === HEADER CONTAINER === */
-// .container {
-//   @include container;
-
-//   height: $header-height-desktop;
-//   display: flex;
-//   justify-content: space-between;
-//   align-items: center;
-//   gap: $space-5;
-// }
-
-// /* === LOGO === */
-// .logo {
-//   @include flex-center;
-
-//   align-items: center;
-
-//   img {
-//     height: $header-logo-height-desktop;
-//     width: $header-width-desktop;
-//     display: block;
-//   }
-// }
-
-// /* === NAVIGATION === */
-// .nav {
-//   display: flex;
-//   align-items: center;
-//   gap: clamp($space-4, 3vw, $space-8);
-// }
-
-// /* === LINKS === */
-// .link {
-//   color: $color-text-primary;
-//   text-decoration: none;
-//   font-weight: $font-weight-regular;
-//   font-size: clamp($font-size-sm, 1.25vw, $font-size-sl);
-//   letter-spacing: 0;
-//   position: relative;
-//   transition: color $transition-base;
-//   white-space: nowrap;
-
-//   /* ✅ Inter rendering optimization */
-//   font-family: $font-family-main;
-//   font-synthesis: $font-synthesis-none;
-//   font-feature-settings: $font-feature-settings-main;
-//   font-variation-settings: $font-variation-settings-main;
-//   -webkit-font-smoothing: $font-smoothing-webkit;
-//   -moz-osx-font-smoothing: $font-smoothing-moz;
-//   text-rendering: $text-rendering-optimized;
-//   text-shadow: none;
-//   filter: none;
-
-//   &::after {
-//     content: "";
-//     position: absolute;
-//     left: 0;
-//     bottom: -$space-4;
-//     width: 0%;
-//     height: $border-width-sm;
-//     background-color: $color-brand-accent;
-//     transition: width $transition-base;
-//   }
-
-//   &:hover {
-//     color: $color-brand-accent;
-//     text-shadow: none;
-//     filter: none;
-//     -webkit-font-smoothing: subpixel-antialiased;
-
-//     &::after {
-//       width: 100%;
-//     }
-//   }
-// }
-
-// .linkActive {
-//   font-weight: $font-weight-medium;
-//   color: $color-brand-accent;
-
-//   &::after {
-//     width: 100%;
-//   }
-// }
-
-// /* === LANGUAGE SWITCH DESKTOP === */
-// .languageSwitchCustom {
-//   display: flex;
-//   align-items: center;
-//   gap: $space-2;
-//   cursor: pointer;
-//   margin-top: $space-6;
-// }
-
-// .langOption {
-//   width: $lang-switch-width;
-//   height: $lang-switch-height;
-//   text-align: center;
-//   cursor: pointer;
-//   transition: color $transition-base;
-//   font-family: $font-family-main;
-//   font-weight: $font-weight-regular;
-//   font-size: $font-size-sl;
-//   color: $color-text-primary;
-//   -webkit-font-smoothing: $font-smoothing-webkit;
-//   -moz-osx-font-smoothing: $font-smoothing-moz;
-//   text-rendering: $text-rendering-optimized;
-
-//   &:hover {
-//     color: $color-brand-accent;
-//   }
-// }
-
-// .activeLang {
-//   font-weight: $font-weight-normal;
-//   color: $color-brand-accent;
-// }
-
-// /* === DIVIDER === */
-// .divider {
-//   display: inline-block;
-//   width: $border-width-sm;
-//   height: $lang-divider-height-desktop;
-//   background: $color-text-primary;
-//   margin: 0 $space-3;
-//   vertical-align: middle;
-// }
-
-// /* === BURGER MENU BUTTON === */
-// .burger {
-//   display: none;
-//   margin-left: auto;
-//   width: $header-burger-width;
-//   height: $header-burger-height;
-//   border: none;
-//   background: inherit;
-//   align-items: center;
-//   justify-content: center;
-//   flex-direction: column;
-//   gap: $header-burger-gap;
-//   cursor: pointer;
-
-//   span {
-//     display: block;
-//     width: $header-burger-line-width;
-//     height: $header-burger-line-height;
-//     background: $color-text-primary;
-//     transition:
-//       transform $transition-fast,
-//       opacity $transition-fast;
-//   }
-
-//   &.burgerOpen {
-//     span:nth-child(1) {
-//       transform: translateY($space-2) rotate(45deg);
-//     }
-
-//     span:nth-child(2) {
-//       opacity: 0;
-//     }
-
-//     span:nth-child(3) {
-//       transform: translateY(-$space-2) rotate(-45deg);
-//     }
-//   }
-// }
-
-// /* === DRAWER OVERLAY === */
-// .drawer {
-//   display: none;
-
-//   &.drawerOpen {
-//     display: block;
-//     position: fixed;
-//     inset: 0;
-//     z-index: $z-overlay;
-//     background: $color-overlay-dark;
-//     backdrop-filter: blur($overlay-blur-strength);
-//   }
-// }
-
-// /* === DRAWER PANEL === */
-// .drawerPanel {
-//   position: absolute;
-//   top: 0;
-//   right: 0;
-//   height: 100%;
-//   width: min($drawer-width-percentage, $drawer-width-tablet);
-//   background: $color-background-surface;
-//   transform: translateX(100%);
-//   transition: transform $transition-slow;
-//   box-shadow: $shadow-lg;
-//   display: flex;
-//   flex-direction: column;
-//   justify-content: flex-start;
-//   overflow-y: auto;
-//   -webkit-overflow-scrolling: touch;
-
-//   &.drawerPanelOpen {
-//     transform: translateX(0);
-//   }
-// }
-
-// /* === DRAWER NAVIGATION === */
-// .drawerNav {
-//   display: grid;
-//   gap: $space-7;
-//   padding: $space-10 $space-9 0 $space-8;
-//   background: transparent;
-
-//   .link {
-//     font-size: $font-size-sl;
-//     padding: $space-2 $space-1;
-//   }
-// }
-
-// /* === CLOSE BUTTON === */
-// .drawerClose {
-//   position: absolute;
-//   top: $space-9;
-//   right: $container-pad-desktop;
-//   width: $header-burger-width;
-//   height: $header-burger-height;
-//   background: transparent;
-//   border: none;
-//   cursor: pointer;
-//   z-index: $z-overlay;
-//   pointer-events: auto;
-
-//   &::before,
-//   &::after {
-//     content: "";
-//     position: absolute;
-//     top: 50%;
-//     left: 50%;
-//     width: $header-burger-line-width;
-//     height: $header-burger-line-height;
-//     background: $color-text-primary;
-//     transform-origin: center;
-//   }
-
-//   &::before {
-//     transform: translate(-50%, -50%) rotate(45deg);
-//   }
-
-//   &::after {
-//     transform: translate(-50%, -50%) rotate(-45deg);
-//   }
-
-//   &:hover::before,
-//   &:hover::after {
-//     background: $color-brand-accent;
-//   }
-// }
-
-// /* === LANGUAGE SWITCH MOBILE === */
-// .languageSwitchMobile {
-//   display: flex;
-//   justify-content: flex-start;
-//   align-items: center;
-//   gap: $space-3;
-//   margin-top: $space-8;
-//   margin-left: $space-8;
-//   padding-top: 0;
-//   border-top: none;
-
-//   .langOption {
-//     font-size: $font-size-sl;
-//     font-weight: $font-weight-regular;
-//     color: $color-text-primary;
-//     transition: color $transition-base;
-//     -webkit-font-smoothing: $font-smoothing-webkit;
-//     -moz-osx-font-smoothing: $font-smoothing-moz;
-//     text-rendering: $text-rendering-optimized;
-
-//     &:hover {
-//       color: $color-brand-accent;
-//     }
-//   }
-
-//   .activeLang {
-//     color: $color-brand-accent;
-//   }
-
-//   .divider {
-//     display: inline-block;
-//     width: $border-width-sm;
-//     height: $lang-divider-height-mobile;
-//     background: $color-text-primary;
-//     margin: 0 $space-3;
-//     vertical-align: middle;
-//   }
-// }
-
-// /* === RESPONSIVE === */
-// @include respond(lg) {
-//   .languageSwitchCustom {
-//     display: none;
-//   }
-
-//   .logo img {
-//     height: $header-logo-height-tablet;
-//     width: $header-width-tablet;
-//   }
-
-//   .nav {
-//     display: none;
-//   }
-
-//   .burger {
-//     display: inline-flex;
-//   }
-
-//   .container {
-//     padding: 0 $container-pad-desktop;
-//   }
-
-//   .drawerPanel {
-//     width: $drawer-width-tablet;
-//     height: $drawer-height-tablet;
-//   }
-// }
-
-// @include respond(sm) {
-//   .container {
-//     padding: 0 $container-pad-desktop;
-//     height: $header-height-tablet;
-//   }
-
-//   .logo img {
-//     height: $header-logo-height-mobile;
-//     width: $header-width-mobile;
-//   }
-
-//   .drawerPanel {
-//     width: $drawer-width-mobile;
-//     height: $drawer-height-mobile;
-//   }
-
-//   .drawerNav .link {
-//     font-size: $font-size-sm;
-//   }
-// }
-
-// @include respond(xs) {
-//   .drawerPanel {
-//     width: 100%;
-//   }
-
-//   .container {
-//     padding: 0 $container-pad-desktop;
-//     height: $header-height-mobile;
-//   }
-// }
-
-// /* === FIX: drawer stays mobile size below breakpoint === */
-// @media (max-width: $header-mobile-breakpoint) {
-//   .drawerPanel {
-//     width: $drawer-width-mobile !important;
-//     height: $drawer-height-mobile !important;
-//     max-width: $drawer-width-mobile !important;
-//     max-height: $drawer-height-mobile !important;
-//   }
-// }
+/* === FIX: drawer stays mobile size below breakpoint === */
+@media (max-width: $header-mobile-breakpoint) {
+  .drawerPanel {
+    width: $drawer-width-mobile !important;
+    height: $drawer-height-mobile !important;
+    max-width: $drawer-width-mobile !important;
+    max-height: $drawer-height-mobile !important;
+  }
+}
