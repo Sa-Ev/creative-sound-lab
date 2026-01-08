@@ -1,26 +1,12 @@
 @use "sass:math";
 
-$color-text-artistpage: #494949;
-$color-admin-main: #000;
-$color-admin-dropdown: #0b0b0b;
-$color-background-booking: #111212;
-$color-background-page: #fefefe;
-$color-button-platinum: #d5d5d7;
-$color-danger-error: #f44336;
-$color-text-success: #4caf50;
-$color-modal-secondary: #363636;
-$booking-height: 300px;
-$booking-width: 650px;
-$booking-item-width: 600px;
-$booking-width-mob: 536px;
-$carousel-width-desktop: 1098px;
-
 // ===================== 🎨 COLORS =====================
 
 // Base colors
 $color-background-main: #010102;
 $color-background-surface: #111212;
 $color-text-primary: #fff;
+$color-text-link: #1c4ca7;
 $color-text-secondary: #111212;
 $color-text-grey: #696969;
 $color-brand-accent: #d713fa;
@@ -36,6 +22,17 @@ $color-background-deep-black: #010102;
 $color-gradient-accent: linear-gradient(90deg, #ba13d8 0%, #e4ab02 100%);
 $color-overlay-40: rgb(1 1 2 / 40%);
 $color-white-figma: #fff;
+
+// ===================== Colors admin =====================
+$color-text-artistpage: #494949;
+$color-admin-main: #000;
+$color-admin-dropdown: #0b0b0b;
+$color-background-booking: #111212;
+$color-background-page: #fefefe;
+$color-button-platinum: #d5d5d7;
+$color-danger-error: #f44336;
+$color-text-success: #4caf50;
+$color-modal-secondary: #363636;
 
 // ===================== ✍️ TYPOGRAPHY =====================
 
@@ -119,6 +116,14 @@ $container-xxs: 400px;
 $container-pad-desktop: 60px;
 $container-pad-tablet: 24px;
 $container-pad-mobile: 16px;
+
+// ===================== AdminPage sizes ================
+
+$booking-height: 300px;
+$booking-width: 650px;
+$booking-item-width: 600px;
+$booking-width-mob: 536px;
+$carousel-width-desktop: 1098px;
 
 // ===================== 🧭 HEADER =====================
 
