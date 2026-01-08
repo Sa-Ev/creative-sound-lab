@@ -44,12 +44,13 @@ export function ContactsPage () {
             <div className={styles.overlayContent}>
               <div className={styles.topBlock}>
                 <h2 className={styles.topBlockTitle}>
-                  Kontaktinformationen
+                  {t("info.title")}
                 </h2>
+
                 <p className={styles.topBlockText}>
-                  Wir freuen uns, von Ihnen zu hören! Schreiben Sie uns einfach – wir
-                  helfen gerne weiter und melden uns bald bei Ihnen.
+                  {t("info.description")}
                 </p>
+
               </div>
 
               <div className={styles.bottomBlock}>
@@ -65,8 +66,9 @@ export function ContactsPage () {
                     </a>
                     <div>
                       <div className={styles.label}>
-                        Telefonnummer
+                        {t("info.phoneLabel")}
                       </div>
+
                       <a
                         href="tel:+4915125938806"
                         className={styles.value + " " + styles.clickable}
@@ -87,8 +89,9 @@ export function ContactsPage () {
                     </a>
                     <div>
                       <div className={styles.label}>
-                        Mail Adresse
+                        {t("info.mailLabel")}
                       </div>
+
                       <a
                         href="mailto:tlsgstudio@gmail.com"
                         target="_blank"
@@ -103,8 +106,9 @@ export function ContactsPage () {
 
                 <div className={styles.socials}>
                   <p className={styles.socialText}>
-                    Folgen Sie uns in unseren sozialen Netzwerken:
+                    {t("socials.text")}
                   </p>
+
                   <div className={styles.socialIcons}>
                     <a
                       href="#"

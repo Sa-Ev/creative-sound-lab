@@ -1,8 +1,18 @@
 {
   "hero": {
-    "alt": "Hero"
+    "alt": "Kontakt Hero"
   },
   "contacts": {
     "title": "Kontakt"
+  },
+  "info": {
+    "title": "Kontaktinformationen",
+    "description": "Wir freuen uns, von Ihnen zu hören! Schreiben Sie uns einfach – wir helfen gerne weiter und melden uns bald bei Ihnen.",
+    "phoneLabel": "Telefonnummer",
+    "mailLabel": "E-Mail-Adresse"
+  },
+  "socials": {
+    "text": "Folgen Sie uns in unseren sozialen Netzwerken:"
   }
 }
+

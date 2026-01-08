@@ -1,5 +1,6 @@
 import React, {useRef, useState} from "react";
 import ReCAPTCHA from "react-google-recaptcha";
+import {useTranslation} from "react-i18next";
 import Select, {SingleValue} from "react-select";
 import {sendContactForm} from "src/components/contactForm/sendContactForm";
 import styles from "src/components/contactForm/ContactForm.module.scss";
@@ -7,6 +8,8 @@ import styles from "src/components/contactForm/ContactForm.module.scss";
 type Option = { value: string; label: string };
 
 export function ContactForm() {
+  const {t} = useTranslation("contactsForm");
+
   const [formData, setFormData] = useState({
     firstname: "",
     lastname: "",
@@ -23,25 +26,14 @@ export function ContactForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const MESSAGE_LIMIT = 100;
-  const CONSENT_TEXT = `
-Ja, ich habe die Datenschutzerklärung gelesen und bin damit einverstanden,
-dass meine Angaben zur Kontaktaufnahme und für Rückfragen elektronisch
-gespeichert und verarbeitet werden. Eine Nutzung erfolgt ausschließlich
-zweckgebunden zur Bearbeitung meiner Anfrage. Mit dem Absenden des Formulars
-erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
-`;
 
-  const subjects = [
-    "Tonstudio",
-    "Videoproduktion",
-    "Digital & Web",
-    "Songwriting & besondere Lieder",
-    "Buchung & Events",
-    "Release & Distribution Service",
-    "Ein anderes Thema",
-  ];
+  const CONSENT_TEXT = t("form.consent");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const subjects = t("form.subjects", {returnObjects: true}) as string[];
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setFormData({...formData, [e.target.name]: e.target.value});
   };
 
@@ -52,19 +44,23 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const allFieldsFilled = Object.values(formData).every((v) => v.trim() !== "");
+    const allFieldsFilled = Object.values(formData).every(
+      (v) => v.trim() !== "",
+    );
     if (!allFieldsFilled) {
-      setSubmitError("Bitte füllen Sie alle Felder aus.");
+      setSubmitError(t("errors.fillAll"));
 
       return;
     }
+
     if (!accepted) {
-      setSubmitError("Bitte akzeptieren Sie die Datenschutzerklärung.");
+      setSubmitError(t("errors.acceptConsent"));
 
       return;
     }
+
     if (!captchaToken) {
-      setSubmitError("Bitte bestätigen Sie das CAPTCHA.");
+      setSubmitError(t("errors.confirmCaptcha"));
 
       return;
     }
@@ -82,22 +78,35 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
         recaptchaToken: captchaToken,
       });
 
-      alert("Nachricht erfolgreich gesendet!");
-      setFormData({firstname: "", lastname: "", email: "", subject: "", message: ""});
+      alert("OK");
+      setFormData({
+        firstname: "",
+        lastname: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
       setAccepted(false);
       setCaptchaToken(null);
       recaptchaRef.current?.reset();
     } catch (err: unknown) {
-      setSubmitError(err instanceof Error ? err.message : "Fehler beim Senden. Bitte erneut versuchen.");
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Error",
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleConsentChange = () => {
-    const allFieldsFilled = Object.values(formData).every((v) => v.trim() !== "");
+    const allFieldsFilled = Object.values(formData).every(
+      (v) => v.trim() !== "",
+    );
+
     if (!allFieldsFilled) {
-      setSubmitError("Bitte füllen Sie zuerst das Formular aus.");
+      setSubmitError(t("errors.fillAll"));
 
       return;
     }
@@ -122,17 +131,18 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
         onSubmit={handleSubmit}
       >
         <h2 className={styles.title}>
-          Bei Fragen schreiben Sie uns.
+          {t("form.title")}
         </h2>
+
         <p className={styles.subtitle}>
-          Schreiben Sie uns – wir helfen gern!
+          {t("form.subtitle")}
           <br />
-          Sie erhalten eine Bestätigung an Ihre E-Mail-Adresse.
+          {t("form.subtitleNote")}
         </p>
 
         <div className={styles.formGroup}>
           <label className={styles.formGroupLabel}>
-            Name
+            {t("form.lastname")}
           </label>
           <input
             type="text"
@@ -146,7 +156,7 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
 
         <div className={styles.formGroup}>
           <label className={styles.formGroupLabel}>
-            Vorname
+            {t("form.firstname")}
           </label>
           <input
             type="text"
@@ -160,7 +170,7 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
 
         <div className={styles.formGroup}>
           <label className={styles.formGroupLabel}>
-            E-Mail
+            {t("form.email")}
           </label>
           <input
             type="email"
@@ -174,60 +184,23 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
 
         <div className={styles.formGroup}>
           <label className={styles.formGroupLabel}>
-            Thema
+            {t("form.subject")}
           </label>
           <Select
-            options={subjects.map(s => ({value: s, label: s}))}
-            value={formData.subject ? {value: formData.subject, label: formData.subject} : null}
+            options={subjects.map((s) => ({value: s, label: s}))}
+            value={
+              formData.subject
+                ? {value: formData.subject, label: formData.subject}
+                : null
+            }
             onChange={handleSelectChange}
-            placeholder="Bitte wählen Sie ein Thema aus"
-            styles={{
-              control: (provided, state) => ({
-                ...provided,
-                border: "1px solid rgb(196 196 196)",
-                borderRadius: "8px",
-                height: "50px",
-                padding: "0 8px",
-                fontFamily: "Inter, sans-serif",
-                fontSize: "14px",
-                lineHeight: "21px",
-                boxShadow: state.isFocused ? "0 0 0 1px rgb(196 196 196)" : "none",
-                "&:hover": {backgroundColor: "rgb(245 245 245)"},
-              }),
-              singleValue: (provided) => ({
-                ...provided,
-                color: "#333",
-              }),
-              placeholder: (provided) => ({
-                ...provided,
-                color: "rgba(213, 213, 215, 1)",
-              }),
-              menu: (provided) => ({
-                ...provided,
-                borderRadius: "8px",
-                backgroundColor: "#fff",
-                boxShadow: "0 2px 6px rgb(0 0 0 / 15%)",
-              }),
-              option: (provided, state) => ({
-                ...provided,
-                color: "#333",
-                backgroundColor: state.isFocused ? "rgb(245 245 245)" : "#fff",
-                cursor: "pointer",
-                padding: "8px 12px",
-              }),
-              dropdownIndicator: (provided) => ({
-                ...provided,
-                color: "#333",
-              }),
-              indicatorSeparator: () => ({display: "none"}),
-            }}
+            placeholder={t("form.subjectPlaceholder")}
           />
-
         </div>
 
         <div className={styles.formGroup}>
           <label className={styles.formGroupLabel}>
-            Nachricht
+            {t("form.message")}
           </label>
           <textarea
             name="message"
@@ -240,7 +213,7 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
           />
           <div className={styles.messageInfo}>
             <span>
-              Ihre Nachricht in ca. 100 Wörtern...
+              {t("form.messageHint")}
             </span>
             <span>
               {MESSAGE_LIMIT - formData.message.length}
@@ -261,16 +234,20 @@ erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.
           </label>
         </div>
 
-        {submitError && <p className={styles.error}>
-          {submitError}
-        </p>}
+        {submitError && (
+          <p className={styles.error}>
+            {submitError}
+          </p>
+        )}
 
         <button
           type="submit"
           disabled={isSubmitting || !captchaToken}
           className={styles.submitBtn}
         >
-          {isSubmitting ? "Wurde geschickt..." : "Schicken"}
+          {isSubmitting
+            ? t("form.sending")
+            : t("form.submit")}
         </button>
       </form>
 
