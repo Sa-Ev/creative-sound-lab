@@ -111,9 +111,11 @@ export function HomePage() {
         <section className={styles.FeedbackContainer}>
           {" "}
 
-          <RevealWrapper direction="left">
+          {/* <RevealWrapper direction="left"> */}
+          <ExplodeInWrapper>
             <Feedback />
-          </RevealWrapper>
+          </ExplodeInWrapper>
+          {/* </RevealWrapper> */}
         </section>
 
         <section className={styles.PartnerContainer}>
