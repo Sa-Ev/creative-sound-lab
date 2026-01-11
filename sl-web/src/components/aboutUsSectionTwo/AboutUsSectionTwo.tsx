@@ -2,7 +2,7 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import section2Image from "src/assets/images/AboutUs_3.avif";
 import {BackgroundTextOverlay} from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay";
-import styles from "src/components/AboutUsSectionTwo/AboutUsSectionTwo.module.scss";
+import styles from "src/components/aboutUsSectionTwo/AboutUsSectionTwo.module.scss";
 
 export function AboutUsSectionTwo() {
   const {t: translate} = useTranslation("about");
@@ -45,5 +45,6 @@ export function AboutUsSectionTwo() {
         />
       </div>
     </div>
+
   );
 }

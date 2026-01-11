@@ -1,3 +1,5 @@
+// Src/components/MessageHero/MessageHero.tsx
+
 import React from "react";
 import {AppRoute} from "src/components/constant/constant";
 import {Link} from "src/components/link/link";

@@ -35,7 +35,7 @@ export function Header() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen, closeMenu]);
 
-  // 🚪 Close when navigating
+  // Close when navigating
   useEffect(() => closeMenu(), [location.pathname, closeMenu]);
 
   const handleLanguageChange = (lang: string): void => {
