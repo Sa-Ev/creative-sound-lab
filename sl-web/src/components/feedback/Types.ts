@@ -1,4 +1,3 @@
-
 export interface FeedbackItem {
 id: number;
 author: string;

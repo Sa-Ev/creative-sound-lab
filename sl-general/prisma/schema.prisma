@@ -32,6 +32,10 @@ model Artist {
   id          Int          @id @default(autoincrement())
   name        String
   photoUrl    String
+  photos      String[]      @default([])
+  genre       String?
+  languages   String?
+  country     String?
   description String
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt

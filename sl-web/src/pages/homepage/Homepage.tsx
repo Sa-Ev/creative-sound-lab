@@ -1,4 +1,3 @@
-
 import React from "react";
 import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
@@ -112,9 +111,11 @@ export function HomePage() {
         <section className={styles.FeedbackContainer}>
           {" "}
 
-          <RevealWrapper direction="left">
+          {/* <RevealWrapper direction="left"> */}
+          <ExplodeInWrapper>
             <Feedback />
-          </RevealWrapper>
+          </ExplodeInWrapper>
+          {/* </RevealWrapper> */}
         </section>
 
         <section className={styles.PartnerContainer}>
@@ -127,3 +128,13 @@ export function HomePage() {
     </>
   );
 }
+
+/// import {Hero} from "src/pages/homepage/hero/Hero";
+
+// export function HomePage() {
+//   return (
+//     <div>
+//       <Hero />
+//     </div>
+//   );
+// }

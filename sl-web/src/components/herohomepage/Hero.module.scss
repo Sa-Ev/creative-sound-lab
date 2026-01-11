@@ -29,7 +29,8 @@
 }
 
 .title {
-  padding: $hero-title-padding-top-desktop-factor $hero-title-padding-left-right-desktop-factor 0;
+  padding: $hero-title-padding-top-desktop-factor
+    $hero-title-padding-left-right-desktop-factor 0;
   text-align: center;
   font-size: $font-l-factor;
   font-weight: $font-weight-medium;
@@ -44,7 +45,8 @@
 
 @media (width <= 576px) {
   .title {
-    padding: $hero-title-padding-top-bottom-mobile-factor $hero-title-padding-left-right-mobile-factor;
+    padding: $hero-title-padding-top-bottom-mobile-factor
+      $hero-title-padding-left-right-mobile-factor;
     font-size: $font-m-factor-mobile;
   }
 }

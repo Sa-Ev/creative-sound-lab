@@ -3,11 +3,11 @@
 import React from "react";
 import {DEFAULT_LOADER_SIZE} from "src/components/constant/constant";
 import {MusicNoteSvg} from "src/components/musicLoader/MusicNoteSvg";
-import styles from "src/components/MusicLoader/MusicLoader.module.scss";
+import styles from "src/components/musicLoader/MusicLoader.module.scss";
 
 interface MusicLoaderProps {
-    size?: number;
-    color?: string;
+  size?: number;
+  color?: string;
 }
 
 export const MusicLoader: React.FC<MusicLoaderProps> = ({

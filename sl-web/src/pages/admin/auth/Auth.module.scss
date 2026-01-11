@@ -1,0 +1,288 @@
+@use "src/styles/main" as *;
+
+.authContainer {
+  @include flex-center;
+
+  min-height: 100vh;
+  background-color: $color-admin-main;
+  padding: $space-4;
+}
+
+.authBox {
+  width: 100%;
+  max-width: $container-min;
+  padding: $space-10;
+  background-color: $color-admin-main;
+  border: $border-width-m solid $color-text-primary;
+  border-radius: $radius-md;
+
+  @include respond(sm) {
+    padding: $space-7;
+    max-width: 100%;
+  }
+}
+
+.authTitle {
+  color: $color-text-primary;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-normal;
+  text-align: center;
+  margin-bottom: $space-8;
+  letter-spacing: 0.5px;
+
+  @include respond(sm) {
+    font-size: $font-size-md;
+    margin-bottom: $space-6;
+  }
+}
+
+.authText {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  text-align: center;
+  margin-bottom: $space-4;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.formLabel {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+}
+
+.formInput {
+  width: 100%;
+  padding: $space-3;
+  background-color: $color-admin-main;
+  border: 1px solid $color-text-primary;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  transition: border-color $transition-fast;
+
+  &::placeholder {
+    color: rgba($color-text-primary, 0.5);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-brand-accent;
+  }
+}
+
+// Wrapper for password field with show/hide button
+.passwordInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .formInput {
+    padding-right: 50px;
+  }
+}
+
+// Show/hide password button
+.passwordToggle {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  width: $space-9;
+  background: transparent;
+  border: none;
+  border-left: 1px solid $color-text-primary;
+  color: $color-text-primary;
+  font-size: $font-size-sl;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: rgba($color-text-primary, 0.1);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// Password strength indicator
+.passwordStrength {
+  margin-top: $space-2;
+}
+
+.strengthBar {
+  height: $space-1;
+  background-color: #e0e0e0;
+  border-radius: $border-width-m;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+  margin-bottom: $space-1;
+}
+
+.strengthText {
+  font-size: $font-size-ssx;
+  font-weight: $font-weight-normal;
+}
+
+.passwordRequirements {
+  margin-top: $space-4;
+  padding: $space-4;
+  background-color: rgba($color-text-primary, 0.05);
+  border-radius: $radius-sm;
+}
+
+.requirementsTitle {
+  color: $color-text-primary;
+  font-size: $font-size-ss;
+  font-weight: $font-weight-medium;
+  margin-bottom: $space-2;
+}
+
+.requirementsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    color: $color-text-primary;
+    font-size: $font-size-ss;
+    padding-left: $space-3;
+    margin-bottom: $space-1;
+    position: relative;
+
+    &::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: $color-brand-accent;
+    }
+  }
+}
+
+.submitButton {
+  width: 100%;
+  padding: $space-3 $space-5;
+  background-color: $color-brand-accent;
+  border: 2px solid $color-brand-accent;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all $transition-fast;
+  margin-top: $space-4;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: transparent;
+    color: $color-brand-accent;
+    transform: translateY(-2px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.cancelButton {
+  width: 100%;
+  padding: $space-2 $space-4;
+  border: 2px solid $color-text-primary;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  display: block;
+
+  &:hover {
+    background-color: rgba($color-text-primary, 0.1);
+    transform: translateY(-$space-0-5);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.formActions {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-top: $space-2;
+}
+
+.authFooter {
+  margin-top: $space-5;
+  text-align: center;
+}
+
+// Links in forms
+.authLink {
+  color: $color-brand-accent;
+  font-size: $font-size-ss;
+  text-decoration: none;
+  transition: opacity $transition-fast;
+
+  &:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+}
+
+.errorMessage {
+  padding: $space-3;
+  background-color: rgba(#f44336, 0.1);
+  border: 1px solid #f44336;
+  border-radius: $radius-sm;
+  color: #f44336;
+  font-size: $font-size-ss;
+  margin-bottom: $space-4;
+  text-align: center;
+}
+
+.errorText {
+  color: $color-danger-error;
+  font-size: $font-size-ssx;
+  margin-top: $space-1;
+}
+
+.successMessage {
+  padding: $space-3;
+  background-color: rgba($color-text-success, 0.1);
+  border: 1px solid #4caf50;
+  border-radius: $radius-sm;
+  color: $color-text-success;
+  font-size: $font-size-ss;
+  margin-bottom: $space-4;
+  text-align: center;
+}
+
+.infoMessage {
+  margin-top: $space-2;
+  font-size: $font-size-ss;
+  color: rgba($color-text-primary, 0.8);
+  line-height: 1.5;
+}

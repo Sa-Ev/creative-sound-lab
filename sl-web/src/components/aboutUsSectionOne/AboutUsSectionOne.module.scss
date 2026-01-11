@@ -19,7 +19,7 @@
 
 .Section1Image {
   border-radius: $border-radius-l 0 0 $border-radius-l;
-  width: 100%;
+  width: auto;
   height: 100%;
 }
 
@@ -125,7 +125,7 @@
 @include respond(sm) {
   .Section1 {
     flex-direction: column;
-    height: $vh-factor-mobile;
+    height: 100%;
     margin-right: $about-offset-factor-left-right-mobile;
     margin-left: $about-offset-factor-left-right-mobile;
     margin-bottom: $about-margin-cart-between-mobile-factor;
@@ -134,9 +134,7 @@
   }
 
   .Section1ImageContainer {
-    height: 55%;
     flex-basis: auto;
-    flex-shrink: 0;
     width: 100%;
 
     .Section1Image {

@@ -1,0 +1,21 @@
+{
+  "adminButton": {
+    "menu": "ADMIN",
+    "changePassword": "Passwort ändern",
+    "createObject": "Objekt erstellen",
+    "deleteRegistration": "Registrierung löschen",
+    "logout": "Ausloggen",
+    "confirmDelete": "Um das Löschen zu bestätigen, geben Sie Ihr Passwort ein:",
+    "registrationRemoved": "Adminregistrierung entfernt",
+    "unknownError": "Ein unbekannter Fehler ist aufgetreten.",
+    "deleteConfirm": "Möchten Sie den Künstler wirklich löschen? Dies wird auch alle zugehörigen Links entfernen. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "deleteSuccess": "Künstler wurde erfolgreich gelöscht.",
+    "deleteError": "Fehler beim Löschen des Künstlers",
+    "deleting": "Wird gelöscht...",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "confirmTitle": "Bestätigen",
+    "inputTitle": "Eingabe",
+    "infoTitle": "Info"
+  }
+}

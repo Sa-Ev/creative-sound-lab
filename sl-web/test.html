@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>sound-lab</title>
+  </head>
+  <body>
+    <div className={styles.Content}>
+      <div className={styles.infoSection}>
+           <button className={styles.carouselButtonLeft}>
+               <img
+                className={styles.icon_leftImage}
+                src={leftImage}
+                alt=""
+               />
+           </button>
+           <div className={styles.carousel}>
+             <div className={styles.photoContainer}>
+                <img
+                 src={photos[currentPhotoIndex]}
+                 alt={`${artist.name} - ${currentPhotoIndex + ARTIST_PHOTO}`}
+                 className={styles.photo}
+                />
+             </div>                      
+          </div>
+          <button className={styles.carouselButtonRight}>
+            <img
+             className={styles.icon_rightImage}
+                src={rightImage}
+                alt=""
+            />
+          </button>
+     </div>
+  </div>
+</body>
+</html>

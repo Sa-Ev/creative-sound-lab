@@ -14,13 +14,20 @@
 }
 
 .grid1Item {
+  display: flex;
+  justify-content: right;
+  align-items: center;
   grid-row: 1 / span 2;
   overflow: hidden;
+  border-radius: $border-radius-l;
 
   .grid1Image {
-    border-radius: $border-radius-l;
-    width: $gallery-width-picture-desktop-large-factor;
-    height: $gallery-height-picture-desktop-large-factor;
+    // border-radius: $border-radius-l;
+    // width: $gallery-width-picture-desktop-large-factor;
+    // height: $gallery-height-picture-desktop-large-factor;
+    // object-fit: cover;
+    width: auto;
+    height: 100%;
   }
 }
 
@@ -33,12 +40,15 @@
 
   .grid2Image1 {
     border-radius: $border-radius-l;
+    object-fit: cover;
     width: $gallery-width-picture-desktop-small-factor;
     height: $gallery-height-picture-desktop-small-factor;
   }
 
   .grid2Image2 {
     border-radius: $border-radius-l;
+    object-fit: cover;
+    object-position: center center;
     width: $gallery-width-picture-desktop-small-factor;
     height: $gallery-height-picture-desktop-small-factor;
   }
@@ -76,7 +86,7 @@
 
     .grid1Image {
       border-radius: $border-radius-l;
-      width: 100%;
+      width: auto;
       height: 100%;
     }
   }
@@ -151,12 +161,14 @@
         width: $gallery-width-picture-mobile-small-factor;
         height: $gallery-height-picture-mobile-small-factor;
         border-radius: $border-radius-l;
+        object-fit: cover;
       }
 
       .grid2Image2 {
         width: $gallery-width-picture-mobile-small-factor;
         height: $gallery-height-picture-mobile-small-factor;
         border-radius: $border-radius-l;
+        object-fit: cover;
       }
     }
 

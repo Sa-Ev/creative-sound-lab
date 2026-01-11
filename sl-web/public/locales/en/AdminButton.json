@@ -1,0 +1,21 @@
+{
+  "adminButton": {
+    "menu": "ADMIN",
+    "changePassword": "Change Password",
+    "createObject": "Create Object",
+    "deleteRegistration": "Delete Registration",
+    "logout": "Logout",
+    "confirmDelete": "To confirm deletion, enter your password:",
+    "registrationRemoved": "Admin registration removed",
+    "unknownError": "An unknown error occurred.",
+    "deleteConfirm": "Are you sure you want to delete the artist? This will also remove all associated links. This action cannot be undone.",
+    "deleteSuccess": "Artist has been successfully deleted.",
+    "deleteError": "Error deleting artist",
+    "deleting": "Deleting...",
+    "delete": "Delete",
+    "edit": "  Edit  ",
+    "confirmTitle": "Confirm",
+    "inputTitle": "Input",
+    "infoTitle": "Info"
+  }
+}

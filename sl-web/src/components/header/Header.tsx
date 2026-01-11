@@ -1,18 +1,18 @@
-import React, {useCallback, useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {NavLink, useLocation} from "react-router-dom";
 import logo from "src/assets/logos/SL_logo.png";
 import {buildPath} from "src/routes/routes";
 import styles from "src/components/header/Header.module.scss";
 
-export function Header(): JSX.Element {
+export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const {t: translate, i18n} = useTranslation("nav");
   const location = useLocation();
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
-  // 🔒 Disable scroll when menu is open
+  //  Disable scroll when menu is open
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
@@ -21,7 +21,7 @@ export function Header(): JSX.Element {
     };
   }, [isMenuOpen]);
 
-  // ⌨️ Close on ESC key
+  //  Close on ESC key
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -35,7 +35,7 @@ export function Header(): JSX.Element {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen, closeMenu]);
 
-  // 🚪 Close when navigating
+  // Close when navigating
   useEffect(() => closeMenu(), [location.pathname, closeMenu]);
 
   const handleLanguageChange = (lang: string): void => {
@@ -45,7 +45,7 @@ export function Header(): JSX.Element {
   const linkClass = ({isActive}: { isActive: boolean }): string =>
     `${styles.link} ${isActive ? styles.linkActive : ""}`;
 
-  // 🌐 SEO Structured Data
+  //  SEO Structured Data
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -263,3 +263,4 @@ export function Header(): JSX.Element {
     </header>
   );
 }
+

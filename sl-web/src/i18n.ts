@@ -10,10 +10,9 @@ void i18n
   .init({
     fallbackLng: "de",
     supportedLngs: ["de", "en"],
-
-    ns: ["common", "nav", "home", "about", "thankyou", "footer", "notFound"],
-
+    ns: ["common", "nav", "home", "about", "thankyou", "footer", "notFound", "artist", "AdminButton", "createObject"],
     defaultNS: "common",
+    /// debug: true,
     detection: {
       order: ["localStorage", "navigator"],
       caches: ["localStorage"],

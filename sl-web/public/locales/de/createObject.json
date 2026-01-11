@@ -1,0 +1,83 @@
+{
+  "createObject": {
+    "title": {
+      "create": "Neuen Künstler erstellen",
+      "edit": "Künstler bearbeiten"
+    },
+    "loading": "Künstlerdaten werden geladen...",
+    "fields": {
+      "name": {
+        "label": "Name *",
+        "placeholder": "z.B. Max Mustermann"
+      },
+      "genre": {
+        "label": "Genre (optional)",
+        "placeholder": "z.B. Popmusik, Rock, Jazz"
+      },
+      "languages": {
+        "label": "Sprachen (optional)",
+        "placeholder": "z.B. Deutsch und Englisch"
+      },
+      "country": {
+        "label": "Land (optional)",
+        "placeholder": "z.B. Deutschland"
+      },
+      "description": {
+        "label": "Beschreibung *",
+        "placeholder": "Biografie des Künstlers..."
+      }
+    },
+    "photos": {
+      "mainTitle": "Hauptfoto hochladen *",
+      "removeMain": "✕ Hauptfoto entfernen",
+      "replaceMain": "Hauptfoto ersetzen",
+      "dropZone": "Bild hierher ziehen oder klicken zum Auswählen",
+      "dropZoneHint": "Unterstützte Formate: JPG, PNG, WEBP (Max. 10MB)",
+      "additionalTitle": "Zusätzliche Fotos für Karussell (optional)",
+      "existingPhotos": "Vorhandene Fotos:",
+      "newPhotos": "Neue Fotos zum Hochladen:",
+      "selectAdditional": "+ Zusätzliche Fotos auswählen",
+      "removePhoto": "Foto entfernen",
+      "photoDeleted": "Foto erfolgreich gelöscht"
+    },
+    "links": {
+      "title": "Links (optional)",
+      "placeholder": "Link {{number}} (z.B. https://instagram.com/...)",
+      "add": "+ Link hinzufügen",
+      "remove": "Link entfernen"
+    },
+    "buttons": {
+      "cancel": "Abbrechen",
+      "create": "Künstler erstellen",
+      "update": "Künstler aktualisieren",
+      "processing": "Wird verarbeitet..."
+    },
+    "progress": {
+      "uploading": "Bilder werden hochgeladen...",
+      "creating": "Künstler wird erstellt...",
+      "updating": "Künstler wird aktualisiert..."
+    },
+    "success": {
+      "created": "Künstler erfolgreich erstellt!",
+      "updated": "Künstler erfolgreich aktualisiert!"
+    },
+    "errors": {
+      "nameRequired": "Bitte geben Sie den Namen des Künstlers ein",
+      "photoRequired": "Bitte laden Sie ein Hauptfoto hoch",
+      "descriptionRequired": "Bitte geben Sie eine Beschreibung ein",
+      "invalidUrl": "Ungültige Link-URL: {{url}}",
+      "invalidFileType": "Bitte wählen Sie eine Bilddatei aus",
+      "fileTooLarge": "Datei ist zu groß. Maximale Größe: 10MB",
+      "fileNameTooLarge": "Datei {{name}} ist zu groß. Maximale Größe: 10MB",
+      "allFilesMustBeImages": "Alle Dateien müssen Bilder sein",
+      "loadFailed": "Fehler beim Laden der Künstlerdaten",
+      "createFailed": "Fehler beim Erstellen des Künstlers",
+      "updateFailed": "Fehler beim Aktualisieren des Künstlers",
+      "deletePhotoFailed": "Fehler beim Löschen des Fotos aus Cloudinary"
+    },
+    "logs": {
+      "deletingOldPhoto": "Lösche altes Hauptfoto vor Ersetzung",
+      "oldPhotoDeleted": "Altes Hauptfoto erfolgreich gelöscht"
+    }
+  }
+}

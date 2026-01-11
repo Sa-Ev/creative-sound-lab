@@ -1,7 +1,8 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import {NavLink} from "react-router-dom";
-import {Facebook, Instagram, MessageCircle} from "lucide-react";
+import {SiFacebook, SiInstagram} from "@icons-pack/react-simple-icons";
+import {MessageCircle} from "lucide-react";
 import logo from "src/assets/logos/SL_logo.png";
 import {buildPath} from "src/routes/routes";
 import styles from "src/components/footer/Footer.module.scss";
@@ -111,7 +112,7 @@ export function Footer() {
                   aria-label="Instagram"
                   className={styles.socialLink}
                 >
-                  <Instagram className={styles.icon} />
+                  <SiInstagram className={styles.icon} />
                 </a>
                 <a
                   href="https://facebook.com"
@@ -120,7 +121,7 @@ export function Footer() {
                   aria-label="Facebook"
                   className={styles.socialLink}
                 >
-                  <Facebook className={styles.icon} />
+                  <SiFacebook className={styles.icon} />
                 </a>
               </div>
             </nav>

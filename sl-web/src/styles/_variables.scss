@@ -1,9 +1,12 @@
+@use "sass:math";
+
 // ===================== 🎨 COLORS =====================
 
 // Base colors
 $color-background-main: #010102;
 $color-background-surface: #111212;
 $color-text-primary: #fff;
+$color-text-link: #1c4ca7;
 $color-text-secondary: #111212;
 $color-text-grey: #696969;
 $color-brand-accent: #d713fa;
@@ -19,6 +22,17 @@ $color-background-deep-black: #010102;
 $color-gradient-accent: linear-gradient(90deg, #ba13d8 0%, #e4ab02 100%);
 $color-overlay-40: rgb(1 1 2 / 40%);
 $color-white-figma: #fff;
+
+// ===================== Colors admin =====================
+$color-text-artistpage: #494949;
+$color-admin-main: #000;
+$color-admin-dropdown: #0b0b0b;
+$color-background-booking: #111212;
+$color-background-page: #fefefe;
+$color-button-platinum: #d5d5d7;
+$color-danger-error: #f44336;
+$color-text-success: #4caf50;
+$color-modal-secondary: #363636;
 
 // ===================== ✍️ TYPOGRAPHY =====================
 
@@ -60,32 +74,56 @@ $line-height-tight: 27px;
 $line_height-sm: 18px;
 
 // Letter spacing
+$letter-spacing-s: 1px;
 $letter-spacing-md: 2%;
 
 // ===================== 📏 SPACING =====================
-
+$space-0-5: 2px;
 $space-1: 4px;
+$space-1-5: 6px;
 $space-2: 8px;
+$space-2-5: 10px;
 $space-3: 12px;
 $space-4: 16px;
+$space-4-5: 18px;
 $space-5: 20px;
+$space-5-5: 22px;
 $space-6: 24px;
 $space-7: 32px;
 $space-8: 40px;
 $space-9: 48px;
 $space-10: 56px;
 $space-11: 60px;
+$space-11-5: 72px;
 $space-12: 80px;
 $space-13: 100px;
 $space-14: 120px;
+$space-15: 130px;
+$space-16: 160px;
+$space-17: 170px;
 
 // ===================== 📐 LAYOUT =====================
 
 $container-max: 1320px;
 $container-max-wide: 1440px;
+$container-l: 1180px;
+$container-lg: 1080px;
+$container-md: 768px;
+$container-sm: 576px;
+$container-min: 560px; // +++
+$container-xs: 430px;
+$container-xxs: 400px;
 $container-pad-desktop: 60px;
 $container-pad-tablet: 24px;
 $container-pad-mobile: 16px;
+
+// ===================== AdminPage sizes ================
+
+$booking-height: 300px;
+$booking-width: 650px;
+$booking-item-width: 600px;
+$booking-width-mob: 536px;
+$carousel-width-desktop: 1098px;
 
 // ===================== 🧭 HEADER =====================
 
@@ -132,7 +170,6 @@ $hero-height-desktop: 750px;
 $hero-height-tablet: 295px;
 $hero-height-mobile: 280px;
 
-
 // ===================== 🛒 CART =====================
 
 $cart-height-desktop: 350px;
@@ -155,14 +192,13 @@ $button-width-md: 170px;
 
 // ===================== 🧱 BORDER & RADIUS =====================
 
-
 $cart-height-desktop: 350px;
 $cart-width-desktop: 500px;
-
 $radius-sm: 6px;
 $radius-md: 8px;
 $radius-lg: 12px;
 $border-radius-l: 16px;
+$border-width-m: 2px;
 $border-width-sm: 1px;
 
 // ===================== 🔣 ICONS =====================
@@ -190,18 +226,8 @@ $transition-slow: 0.3s ease;
 $shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
 $shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
 $shadow-lg: -8px 0 24px rgb(0 0 0 / 35%);
-
-
-$color-text-grey: #696969;
-$header-width-tablet: 118px;
-$header-width-mobile: 118px;
-
-$button-height-md: 40px;
-$button-gap: $space-2;
-$button-padding-y: $space-2;
-$button-padding-x: $space-4;
-$button-width-md: 170px;
-
+$shadow-mm: 0 1px 6px rgb(0 0 0 / 50%);
+$button-width-booking: 257px;
 
 // -------------------NEU 21.11.2025------------//
 // -------------------set points----------------//
@@ -211,6 +237,20 @@ $max-width: 100%;
 $desktop-width: 1440;
 $tablet-width: 768;
 $mobile-width: 576;
+
+///////////////////////////////////////////////////////////////////////
+
+// ============================================
+// HELPER FUNCTION
+// ============================================
+
+/// Calculates responsive factor based on viewport width
+/// @param {Number} $value - The pixel value to convert
+/// @param {Number} $base-width - Base viewport width (desktop/tablet/mobile)
+/// @return {Number} - Calculated responsive value in vw
+@function vw($value, $base-width) {
+  @return math.div($value, $base-width) * 100vw;
+}
 
 // ------------------title-undertirle------------------//
 
@@ -310,11 +350,16 @@ $track-height: 4;
 $scroll-button-size: 48;
 $controls-padding: 60;
 
-$controls-total-width: $slider-width + ($controls-padding * 2) +
-  ($scroll-button-size * 2);
+/// Calculates total controls width
+@function controls-width($slider, $padding, $button) {
+  @return $slider + ($padding * 2) + ($button * 2);
+}
 
-$controls-total-width: $slider-width + ($controls-padding * 2) + ($scroll-button-size * 2);
-
+$controls-total-width: controls-width(
+  $slider-width,
+  $controls-padding,
+  $scroll-button-size
+);
 
 // -----------------feedback-card----------------//
 
@@ -368,367 +413,455 @@ $absolut-font-size-xl: 60;
 $absolut-font-size-l: 50;
 $absolut-font-size-ml: 40;
 
+// ============================================
 // CALCULATED VALUES: DESKTOP
+// ============================================
 
-$hero-title-padding-top-desktop-factor: (
-    $hero-title-padding-top-desktop / $desktop-width
-  ) * 100vw;
-$hero-title-padding-bottom-desktop-factor: (
-    $hero-title-padding-bottom-desktop / $desktop-width
-  ) * 100vw;
-$hero-title-padding-left-right-desktop-factor: (
-    $hero-title-padding-left-right-desktop / $desktop-width
-  ) * 100vw;
-$home-services-margin-left-right-desktop-factor: (
-    $home-services-margin-left-right-desktop / $desktop-width
-  ) * 100vw;
-$home-services-gap-desktop-factor: ($home-services-gap-desktop / $desktop-width) *
-  100vw;
-$home-services-cart-height-factor: ($home-services-cart-height / $desktop-width) *
-  100vw;
-$home-services-cart-width-factor: ($home-services-cart-width / $desktop-width) *
-  100vw;
-$home-services-cart-titel-bottom-factor: (
-    $home-services-cart-titel-bottom / $desktop-width
-  ) * 100vw;
-$home-services-cart-titel-left-right-factor: (
-    $home-services-cart-titel-left-right / $desktop-width
-  ) * 100vw;
-$home-feedback-margin-bottom-desktop-factor: (
-    $home-feedback-margin-bottom / $desktop-width
-  ) * 100vw;
-$home-feedback-margin-left-right-desktop-factor: (
-    $home-feedback-margin-left-right-desktop / $desktop-width
-  ) * 100vw;
-$scroll-button-size-factor: ($scroll-button-size / $desktop-width) * 100vw;
-$slider-width-factor: ($slider-width / $desktop-width) * 100vw;
-$controls-padding-factor-desktop: ($controls-padding / $desktop-width) * 100vw;
-$feedback-slider-margin-top-desktop-factor: (
-    $slider-margin-top-desktop / $desktop-width
-  ) * 100vw;
-$arrow-icon-size-factor-desktop: ($arrow-icon-size / $desktop-width) * 100vw;
-$runner-size-factor: ($runner-size / $desktop-width) * 100vw;
-$track-height-factor: ($track-height / $desktop-width) * 100vw;
-$card-photo-wrapper-size-factor: ($card-photo-wrapper-size / $desktop-width) *
-  100vw;
-$card-photo-whapper-margin-bottom-factor: (
-    $card-photo-whapper-margin-bottom / $desktop-width
-  ) * 100vw;
-$card-photo-padding-factor: ($card-photo-padding / $desktop-width) * 100vw;
-$card-author-title-margin-top-factor: (
-    $card-author-title-margin-top / $desktop-width
-  ) * 100vw;
-$card-raiting-margin-top-factor: ($card-raiting-margin-top / $desktop-width) *
-  100vw;
+$hero-title-padding-top-desktop-factor: vw(
+  $hero-title-padding-top-desktop,
+  $desktop-width
+);
+$hero-title-padding-bottom-desktop-factor: vw(
+  $hero-title-padding-bottom-desktop,
+  $desktop-width
+);
+$hero-title-padding-left-right-desktop-factor: vw(
+  $hero-title-padding-left-right-desktop,
+  $desktop-width
+);
+$home-services-margin-left-right-desktop-factor: vw(
+  $home-services-margin-left-right-desktop,
+  $desktop-width
+);
+$home-services-gap-desktop-factor: vw(
+  $home-services-gap-desktop,
+  $desktop-width
+);
+$home-services-cart-height-factor: vw(
+  $home-services-cart-height,
+  $desktop-width
+);
+$home-services-cart-width-factor: vw($home-services-cart-width, $desktop-width);
+$home-services-cart-titel-bottom-factor: vw(
+  $home-services-cart-titel-bottom,
+  $desktop-width
+);
+$home-services-cart-titel-left-right-factor: vw(
+  $home-services-cart-titel-left-right,
+  $desktop-width
+);
+$home-feedback-margin-bottom-desktop-factor: vw(
+  $home-feedback-margin-bottom,
+  $desktop-width
+);
+$home-feedback-margin-left-right-desktop-factor: vw(
+  $home-feedback-margin-left-right-desktop,
+  $desktop-width
+);
+$scroll-button-size-factor: vw($scroll-button-size, $desktop-width);
+$slider-width-factor: vw($slider-width, $desktop-width);
+$controls-padding-factor-desktop: vw($controls-padding, $desktop-width);
+$feedback-slider-margin-top-desktop-factor: vw(
+  $slider-margin-top-desktop,
+  $desktop-width
+);
+$arrow-icon-size-factor-desktop: vw($arrow-icon-size, $desktop-width);
+$runner-size-factor: vw($runner-size, $desktop-width);
+$track-height-factor: vw($track-height, $desktop-width);
+$card-photo-wrapper-size-factor: vw($card-photo-wrapper-size, $desktop-width);
+$card-photo-whapper-margin-bottom-factor: vw(
+  $card-photo-whapper-margin-bottom,
+  $desktop-width
+);
+$card-photo-padding-factor: vw($card-photo-padding, $desktop-width);
+$card-author-title-margin-top-factor: vw(
+  $card-author-title-margin-top,
+  $desktop-width
+);
+$card-raiting-margin-top-factor: vw($card-raiting-margin-top, $desktop-width);
+$card-margin-desktop-factor: vw($card-margin-desktop, $desktop-width);
+$card-height-desktop-factor: vw($card-height-desktop, $desktop-width);
+$card-width-desktop-factor: vw($card-width-desktop, $desktop-width);
+$card-header-margin-factor: vw($card-header-margin, $desktop-width);
+$partner-margin-top-desktop-factor: vw(
+  $partner-margin-top-desktop,
+  $desktop-width
+);
+$partner-gap-desktop-factor: vw($partner-gap-desktop, $desktop-width);
+$partner-logo-gap-desktop-factor: vw($partner-logo-gap-desktop, $desktop-width);
+$partner-logo-margin-top-desktop-factor: vw(
+  $partner-logo-margin-top-desktop,
+  $desktop-width
+);
+$partner-logo-margin-bottom-desktop-factor: vw(
+  $partner-logo-margin-bottom-desktop,
+  $desktop-width
+);
+$partner-logo-image-size-desktop-factor: vw(
+  $partner-logo-image-size-desktop,
+  $desktop-width
+);
+$partner-logo-title-width-desktop-factor: vw(
+  $partner-logo-title-width-desktop,
+  $desktop-width
+);
+$partner-logo-title-height-desktop-factor: vw(
+  $partner-logo-title-height-desktop,
+  $desktop-width
+);
+$title-section-height-desktop-factor: vw(
+  $title-section-height-desktop,
+  $desktop-width
+);
+$vh-factor-desktop: vw($cart-height-desktop-large, $desktop-width);
+$undertitel-margin-top-desktop-factor: vw(
+  $undertitel-margin-top-desktop,
+  $desktop-width
+);
+$undertitel-margin-bottom-desktop-factor: vw(
+  $undertitel-margin-bottom-desktop,
+  $desktop-width
+);
+$about-offset-factor-left-right-desktop: vw(
+  $about-cart-padding-left-right-desktop,
+  $desktop-width
+);
+$about-margin-factor-cart-between-desktop: vw(
+  $about-margin-cart-between-desktop,
+  $desktop-width
+);
+$about-between-text-margin-factor-l-desktop: vw(
+  $about-between-text-margin-l,
+  $desktop-width
+);
+$font-s-factor: vw($absolut-font-size-s, $desktop-width);
+$about-cart-margin-factor-desktop: vw(
+  $about-margin-cart-desktop,
+  $desktop-width
+);
+$absolut-font-size-factor-m: vw($absolut-font-size-m, $desktop-width);
+$about-between-text-margin-factor-m: vw(
+  $about-between-text-margin-m,
+  $desktop-width
+);
+$font-ss-factor: vw($absolut-font-size-ss, $desktop-width);
+$font-sm-factor: vw($absolut-font-size-sm, $desktop-width);
+$font-ms-factor: vw($absolut-font-size-ms, $desktop-width);
+$font-m-factor: vw($absolut-font-size-m, $desktop-width);
+$font-xl-factor: vw($absolut-font-size-xl, $desktop-width);
+$font-l-factor: vw($absolut-font-size-l, $desktop-width);
+$font-ml-factor: vw($absolut-font-size-ml, $desktop-width);
+$gallery-margin-top-factor-desktop: vw(
+  $gallery-margin-top-desktop,
+  $desktop-width
+);
+$gallery-margin-bottom-factor-desktop: vw(
+  $gallery-margin-bottom-desktop,
+  $desktop-width
+);
+$gallery-margin-left-right-factor-desktop: vw(
+  $gallery-margin-left-right-desktop,
+  $desktop-width
+);
+$gallery-gap-factor-desktop: vw($gallery-gap-desktop, $desktop-width);
+$gallery-width-picture-desktop-large-factor: vw(
+  $gallery-width-picture-desktop-large,
+  $desktop-width
+);
+$gallery-width-picture-desktop-small-factor: vw(
+  $gallery-width-picture-desktop-small,
+  $desktop-width
+);
+$gallery-height-picture-desktop-large-factor: vw(
+  $gallery-height-picture-desktop-large,
+  $desktop-width
+);
+$gallery-height-picture-desktop-small-factor: vw(
+  $gallery-height-picture-desktop-small,
+  $desktop-width
+);
+$hero-title-padding-tablet-factor: vw(
+  $hero-title-padding-tablet,
+  $tablet-width
+);
 
-$card-margin-desktop-factor: ($card-margin-desktop / $desktop-width) * 100vw;
-$card-height-desktop-factor: ($card-height-desktop / $desktop-width) * 100vw;
-$card-width-desktop-factor: ($card-width-desktop / $desktop-width) * 100vw;
-$card-header-margin-factor: ($card-header-margin / $desktop-width) * 100vw;
-
-$partner-margin-top-desktop-factor: (
-    $partner-margin-top-desktop / $desktop-width
-  ) * 100vw;
-$partner-gap-desktop-factor: ($partner-gap-desktop / $desktop-width) * 100vw;
-$partner-logo-gap-desktop-factor: ($partner-logo-gap-desktop / $desktop-width) *
-  100vw;
-$partner-logo-margin-top-desktop-factor: (
-    $partner-logo-margin-top-desktop / $desktop-width
-  ) * 100vw;
-$partner-logo-margin-bottom-desktop-factor: (
-    $partner-logo-margin-bottom-desktop / $desktop-width
-  ) * 100vw;
-$partner-logo-image-size-desktop-factor: (
-    $partner-logo-image-size-desktop / $desktop-width
-  ) * 100vw;
-$partner-logo-title-width-desktop-factor: (
-    $partner-logo-title-width-desktop / $desktop-width
-  ) * 100vw;
-$partner-logo-title-height-desktop-factor: (
-    $partner-logo-title-height-desktop / $desktop-width
-  ) * 100vw;
-$title-section-height-desktop-factor: (
-    $title-section-height-desktop / $desktop-width
-  ) * 100vw;
-$vh-factor-desktop: ($cart-height-desktop-large / $desktop-width) * 100vw;
-$undertitel-margin-top-desktop-factor: (
-    $undertitel-margin-top-desktop / $desktop-width
-  ) * 100vw;
-$undertitel-margin-bottom-desktop-factor: (
-    $undertitel-margin-bottom-desktop / $desktop-width
-  ) * 100vw;
-$about-offset-factor-left-right-desktop: (
-    $about-cart-padding-left-right-desktop / $desktop-width
-  ) * 100vw;
-$about-margin-factor-cart-between-desktop: (
-    $about-margin-cart-between-desktop / $desktop-width
-  ) * 100vw;
-$about-between-text-margin-factor-l-desktop: (
-    $about-between-text-margin-l / $desktop-width
-  ) * 100vw;
-$font-s-factor: ($absolut-font-size-s / $desktop-width) * 100vw;
-$about-cart-margin-factor-desktop: ($about-margin-cart-desktop / $desktop-width) *
-  100vw;
-$absolut-font-size-factor-m: ($absolut-font-size-m / $desktop-width) * 100vw;
-$about-between-text-margin-factor-m: (
-    $about-between-text-margin-m / $desktop-width
-  ) * 100vw;
-
-$font-ss-factor: ($absolut-font-size-ss / $desktop-width) * 100vw;
-$font-sm-factor: ($absolut-font-size-sm / $desktop-width) * 100vw;
-$font-ms-factor: ($absolut-font-size-ms / $desktop-width) * 100vw;
-$font-m-factor: ($absolut-font-size-m / $desktop-width) * 100vw;
-$font-xl-factor: ($absolut-font-size-xl / $desktop-width) * 100vw;
-$font-l-factor: ($absolut-font-size-l / $desktop-width) * 100vw;
-$font-ml-factor: ($absolut-font-size-ml / $desktop-width) * 100vw;
-
-$gallery-margin-top-factor-desktop: (
-    $gallery-margin-top-desktop / $desktop-width
-  ) * 100vw;
-$gallery-margin-bottom-factor-desktop: (
-    $gallery-margin-bottom-desktop / $desktop-width
-  ) * 100vw;
-$gallery-margin-left-right-factor-desktop: (
-    $gallery-margin-left-right-desktop / $desktop-width
-  ) * 100vw;
-$gallery-gap-factor-desktop: ($gallery-gap-desktop / $desktop-width) * 100vw;
-$gallery-width-picture-desktop-large-factor: (
-    $gallery-width-picture-desktop-large / $desktop-width
-  ) * 100vw;
-$gallery-width-picture-desktop-small-factor: (
-    $gallery-width-picture-desktop-small / $desktop-width
-  ) * 100vw;
-$gallery-height-picture-desktop-large-factor: (
-    $gallery-height-picture-desktop-large / $desktop-width
-  ) * 100vw;
-$gallery-height-picture-desktop-small-factor: (
-    $gallery-height-picture-desktop-small / $desktop-width
-  ) * 100vw;
-$hero-title-padding-tablet-factor: ($hero-title-padding-tablet / $tablet-width) *
-  100vw;
-
-
+// ============================================
 // CALCULATED VALUES: TABLET
+// ============================================
 
-$vh-factor-tablet: ($cart-height-tablet-large / $tablet-width) * 100vw;
+$vh-factor-tablet: vw($cart-height-tablet-large, $tablet-width);
+$title-section-height-tablet-factor: vw(
+  $title-section-height-tablet,
+  $tablet-width
+);
+$home-services-cart-width-tablet-factor: vw(
+  $home-services-cart-width-tablet,
+  $tablet-width
+);
+$home-services-cart-height-tablet-factor: vw(
+  $home-services-cart-height-tablet,
+  $tablet-width
+);
+$home-services-margin-left-right-tablet-factor: vw(
+  $home-services-margin-left-right-tablet,
+  $tablet-width
+);
+$home-services-cart-titel-bottom-tablet-factor: vw(
+  $home-services-cart-titel-bottom,
+  $tablet-width
+);
+$home-services-cart-titel-left-right-tablet-factor: vw(
+  $home-services-cart-titel-left-right,
+  $tablet-width
+);
+$home-feedback-margin-left-right-tablet-factor: vw(
+  $home-feedback-margin-left-right-tablet,
+  $tablet-width
+);
+$home-feedback-margin-bottom-tablet-factor: vw(
+  $home-feedback-margin-bottom,
+  $tablet-width
+);
+$home-feedback-between-card-tablet-factor: vw(
+  $home-feedback-between-card-tablet,
+  $tablet-width
+);
+$card-margin-tablet-factor: vw($card-margin-tablet, $tablet-width);
+$card-height-tablet-factor: vw($card-height-tablet, $tablet-width);
+$card-width-tablet-factor: vw($card-width-tablet, $tablet-width);
+$card-header-margin-factor-tablet: vw(
+  $card-header-margin-tablet,
+  $tablet-width
+);
+$card-photo-wrapper-size-tablet-factor: vw(
+  $card-photo-wrapper-size-tablet,
+  $tablet-width
+);
+$card-photo-margin-bottom-factor-tablet: vw(
+  $card-photo-margin-bottom-tablet,
+  $tablet-width
+);
+$arrow-icon-size-factor-tablet: vw($arrow-icon-size, $tablet-width);
+$scroll-button-size-factor-tablet: vw($scroll-button-size, $tablet-width);
+$partner-logo-image-size-tablet-factor: vw(
+  $partner-logo-image-size-tablet,
+  $tablet-width
+);
+$partner-logo-title-width-tablet-factor: vw(
+  $partner-logo-title-width-tablet,
+  $tablet-width
+);
+$partner-logo-title-height-tablet-factor: vw(
+  $partner-logo-title-height-tablet,
+  $tablet-width
+);
+$about-offset-factor-left-right-tablet: vw(
+  $about-cart-padding-left-right-tablet,
+  $tablet-width
+);
+$about-margin-factor-cart-between-tablet: vw(
+  $about-margin-cart-between-tablet,
+  $tablet-width
+);
+$about-between-text-margin-factor-l-tablet: vw(
+  $about-between-text-margin-l,
+  $tablet-width
+);
+$about-cart-margin-factor-tablet: vw($about-cart-margin-tablet, $tablet-width);
+$about-between-text-margin-factor-m-tablet: vw(
+  $about-between-text-margin-m,
+  $tablet-width
+);
+$font-sm-factor-tablet: vw($absolut-font-size-sm, $tablet-width);
+$font-ss-factor-tablet: vw($absolut-font-size-ss, $tablet-width);
+$font-l-factor-tablet: vw($absolut-font-size-l, $tablet-width);
+$font-m-factor-tablet: vw($absolut-font-size-m, $tablet-width);
+$font-ms-factor-tablet: vw($absolut-font-size-ms, $tablet-width);
+$font-s-factor-tablet: vw($absolut-font-size-s, $tablet-width);
+$font-ml-factor-tablet: vw($absolut-font-size-ml, $tablet-width);
+$font-msl-factor-tablet: vw($absolut-font-size-msl, $tablet-width);
+$undertitel-margin-top-tablet-factor: vw(
+  $undertitel-margin-top-tablet,
+  $tablet-width
+);
+$undertitel-margin-bottom-tablet-factor: vw(
+  $undertitel-margin-bottom-tablet,
+  $tablet-width
+);
+$gallery-width-picture-tablet-large-factor: vw(
+  $gallery-width-picture-tablet-large,
+  $tablet-width
+);
+$gallery-width-picture-tablet-small-factor: vw(
+  $gallery-width-picture-tablet-small,
+  $tablet-width
+);
+$gallery-height-picture-tablet-large-factor: vw(
+  $gallery-height-picture-tablet-large,
+  $tablet-width
+);
+$gallery-height-picture-tablet-small-factor: vw(
+  $gallery-height-picture-tablet-small,
+  $tablet-width
+);
+$gallery-margin-top-tablet-factor: vw(
+  $gallery-margin-top-tablet,
+  $tablet-width
+);
+$gallery-margin-bottom-tablet-factor: vw(
+  $gallery-margin-bottom-tablet,
+  $tablet-width
+);
+$gallery-margin-left-right-tablet-factor: vw(
+  $gallery-margin-left-right-tablet,
+  $tablet-width
+);
+$gallery-gap-tablet-factor: vw($gallery-gap-tablet, $tablet-width);
 
-$title-section-height-tablet-factor: (
-    $title-section-height-tablet / $tablet-width
-  ) * 100vw;
-$home-services-cart-width-tablet-factor: (
-    $home-services-cart-width-tablet / $tablet-width
-  ) * 100vw;
-$home-services-cart-height-tablet-factor: (
-    $home-services-cart-height-tablet / $tablet-width
-  ) * 100vw;
-$home-services-margin-left-right-tablet-factor: (
-    $home-services-margin-left-right-tablet / $tablet-width
-  ) * 100vw;
-$home-services-cart-titel-bottom-tablet-factor: (
-    $home-services-cart-titel-bottom / $tablet-width
-  ) * 100vw;
-$home-services-cart-titel-left-right-tablet-factor: (
-    $home-services-cart-titel-left-right / $tablet-width
-  ) * 100vw;
-$home-feedback-margin-left-right-tablet-factor: (
-    $home-feedback-margin-left-right-tablet / $tablet-width
-  ) * 100vw;
-$home-feedback-margin-bottom-tablet-factor: (
-    $home-feedback-margin-bottom / $tablet-width
-  ) * 100vw;
-$home-feedback-between-card-tablet-factor: (
-    $home-feedback-between-card-tablet / $tablet-width
-  ) * 100vw;
-$card-margin-tablet-factor: ($card-margin-tablet / $tablet-width) * 100vw;
-$card-height-tablet-factor: ($card-height-tablet / $tablet-width) * 100vw;
-$card-width-tablet-factor: ($card-width-tablet / $tablet-width) * 100vw;
-$card-header-margin-factor-tablet: ($card-header-margin-tablet / $tablet-width) *
-  100vw;
-$card-photo-wrapper-size-tablet-factor: (
-    $card-photo-wrapper-size-tablet / $tablet-width
-  ) * 100vw;
-$card-photo-margin-bottom-factor-tablet: (
-    $card-photo-margin-bottom-tablet / $tablet-width
-  ) * 100vw;
-$arrow-icon-size-factor-tablet: ($arrow-icon-size / $tablet-width) * 100vw;
-$scroll-button-size-factor-tablet: ($scroll-button-size / $tablet-width) * 100vw;
-$partner-logo-image-size-tablet-factor: (
-    $partner-logo-image-size-tablet / $tablet-width
-  ) * 100vw;
-$partner-logo-title-width-tablet-factor: (
-    $partner-logo-title-width-tablet / $tablet-width
-  ) * 100vw;
-$partner-logo-title-height-tablet-factor: (
-    $partner-logo-title-height-tablet / $tablet-width
-  ) * 100vw;
-$about-offset-factor-left-right-tablet: (
-    $about-cart-padding-left-right-tablet / $tablet-width
-  ) * 100vw;
-$about-margin-factor-cart-between-tablet: (
-    $about-margin-cart-between-tablet / $tablet-width
-  ) * 100vw;
-$about-between-text-margin-factor-l-tablet: (
-    $about-between-text-margin-l / $tablet-width
-  ) * 100vw;
-$about-cart-margin-factor-tablet: ($about-cart-margin-tablet / $tablet-width) *
-  100vw;
-$about-between-text-margin-factor-m-tablet: (
-    $about-between-text-margin-m / $tablet-width
-  ) * 100vw;
-
-$font-sm-factor-tablet: ($absolut-font-size-sm / $tablet-width) * 100vw;
-$font-ss-factor-tablet: ($absolut-font-size-ss / $tablet-width) * 100vw;
-$font-l-factor-tablet: ($absolut-font-size-l / $tablet-width) * 100vw;
-$font-m-factor-tablet: ($absolut-font-size-m / $tablet-width) * 100vw;
-$font-ms-factor-tablet: ($absolut-font-size-ms / $tablet-width) * 100vw;
-$font-s-factor-tablet: ($absolut-font-size-s / $tablet-width) * 100vw;
-$font-ml-factor-tablet: ($absolut-font-size-ml / $tablet-width) * 100vw;
-$font-msl-factor-tablet: ($absolut-font-size-msl / $tablet-width) * 100vw;
-
-$undertitel-margin-top-tablet-factor: (
-    $undertitel-margin-top-tablet / $tablet-width
-  ) * 100vw;
-$undertitel-margin-bottom-tablet-factor: (
-    $undertitel-margin-bottom-tablet / $tablet-width
-  ) * 100vw;
-$gallery-width-picture-tablet-large-factor: (
-    $gallery-width-picture-tablet-large / $tablet-width
-  ) * 100vw;
-$gallery-width-picture-tablet-small-factor: (
-    $gallery-width-picture-tablet-small / $tablet-width
-  ) * 100vw;
-$gallery-height-picture-tablet-large-factor: (
-    $gallery-height-picture-tablet-large / $tablet-width
-  ) * 100vw;
-$gallery-height-picture-tablet-small-factor: (
-    $gallery-height-picture-tablet-small / $tablet-width
-  ) * 100vw;
-$gallery-margin-top-tablet-factor: ($gallery-margin-top-tablet / $tablet-width) *
-  100vw;
-$gallery-margin-bottom-tablet-factor: (
-    $gallery-margin-bottom-tablet / $tablet-width
-  ) * 100vw;
-$gallery-margin-left-right-tablet-factor: (
-    $gallery-margin-left-right-tablet / $tablet-width
-  ) * 100vw;
-
-$gallery-gap-tablet-factor: ($gallery-gap-tablet / $tablet-width) * 100vw;
-
+// ============================================
 // CALCULATED VALUES: MOBILE
+// ============================================
 
-
-$hero-title-padding-top-bottom-mobile-factor: (
-    $hero-title-padding-top-bottom-mobile / $mobile-width
-  ) * 100vw;
-$hero-title-padding-left-right-mobile-factor: (
-    $hero-title-padding-left-right-mobile / $mobile-width
-  ) * 100vw;
-$vh-factor-mobile: ($cart-height-mobile-large / $mobile-width) * 100vw;
-$title-section-height-mobile-factor: (
-    $title-section-height-mobile / $mobile-width
-  ) * 100vw;
-$home-services-cart-width-mobile-factor: (
-    $home-services-cart-width-mobile / $mobile-width
-  ) * 100vw;
-$home-services-cart-height-mobile-factor: (
-    $home-services-cart-height-mobile / $mobile-width
-  ) * 100vw;
-$home-services-margin-left-right-mobile-factor: (
-    $home-services-margin-left-right-mobile / $mobile-width
-  ) * 100vw;
-$home-services-margin-bottom-mobile-factor: (
-    $home-services-margin-bottom-mobile / $mobile-width
-  ) * 100vw;
-$home-services-cart-titel-bottom-mobile-factor: (
-    $home-services-cart-titel-bottom / $mobile-width
-  ) * 100vw;
-$home-services-cart-titel-left-right-mobile-factor: (
-    $home-services-cart-titel-left-right / $mobile-width
-  ) * 100vw;
-$about-offset-factor-left-right-mobile: (
-    $about-cart-padding-left-right-mobile / $mobile-width
-  ) * 100vw;
-$about-cart-margin-factor-mobile: ($about-cart-margin-mobile / $mobile-width) *
-  100vw;
-$home-feedback-margin-left-right-mobile-factor: (
-    $home-feedback-margin-left-right-mobile / $mobile-width
-  ) * 100vw;
-$home-feedback-margin-bottom-mobile-factor: (
-    $home-feedback-margin-bottom-mobile / $mobile-width
-  ) * 100vw;
-$home-feedback-between-card-mobile-factor: (
-    $home-feedback-between-card-mobile / $mobile-width
-  ) * 100vw;
-$controls-padding-factor-mobile: ($controls-padding / $mobile-width) * 100vw;
-$feedback-slider-margin-top-mobile-factor: (
-    $feedback-slider-margin-top-mobile / $mobile-width
-  ) * 100vw;
-
-$scroll-button-size-factor-mobile: ($scroll-button-size / $mobile-width) * 100vw;
-$arrow-icon-size-factor-mobile: ($arrow-icon-size / $mobile-width) * 100vw;
-$card-margin-mobile-factor: ($card-margin-mobile / $mobile-width) * 100vw;
-$card-height-mobile-factor: ($card-height-mobile / $mobile-width) * 100vw;
-$card-width-mobile-factor: ($card-width-mobile / $mobile-width) * 100vw;
-
-$card-header-margin-factor-mobile: ($card-header-margin-mobile / $mobile-width) *
-  100vw;
-$card-photo-wrapper-size-mobile-factor: (
-    $card-photo-wrapper-size-mobile / $mobile-width
-  ) * 100vw;
-$card-photo-margin-bottom-factor-mobile: (
-    $card-photo-margin-bottom-mobile / $mobile-width
-  ) * 100vw;
-$partner-logo-image-size-mobile-factor: (
-    $partner-logo-image-size-mobile / $mobile-width
-  ) * 100vw;
-$partner-logo-title-width-mobile-factor: (
-    $partner-logo-title-width-mobile / $mobile-width
-  ) * 100vw;
-$partner-logo-title-height-mobile-factor: (
-    $partner-logo-title-height-mobile / $mobile-width
-  ) * 100vw;
-
-$font-ss-factor-mobile: ($absolut-font-size-ss / $mobile-width) * 100vw;
-$font-sm-factor-mobile: ($absolut-font-size-sm / $mobile-width) * 100vw;
-$font-s-factor-mobile: ($absolut-font-size-s / $mobile-width) * 100vw;
-$font-ml-factor-mobile: ($absolut-font-size-ml / $mobile-width) * 100vw;
-$font-ms-factor-mobile: ($absolut-font-size-ms / $mobile-width) * 100vw;
-$font-m-factor-mobile: ($absolut-font-size-m / $mobile-width) * 100vw;
-
-$about-between-text-margin-factor-l-mobile: (
-    $about-between-text-margin-l / $mobile-width
-  ) * 100vw;
-$about-between-text-margin-factor-m-mobile: (
-    $about-between-text-margin-m / $mobile-width
-  ) * 100vw;
-$undertitel-margin-top-mobile-factor: (
-    $undertitel-margin-top-mobile / $mobile-width
-  ) * 100vw;
-$about-margin-cart-between-mobile-factor: (
-    $about-margin-cart-between-mobile / $mobile-width
-  ) * 100vw;
-$undertitel-margin-bottom-mobile-factor: (
-    $undertitel-margin-bottom-mobile / $mobile-width
-  ) * 100vw;
-$gallery-width-picture-mobile-large-factor: (
-    $gallery-width-picture-mobile-large / $mobile-width
-  ) * 100vw;
-$gallery-width-picture-mobile-small-factor: (
-    $gallery-width-picture-mobile-small / $mobile-width
-  ) * 100vw;
-$gallery-height-picture-mobile-large-factor: (
-    $gallery-height-picture-mobile-large / $mobile-width
-  ) * 100vw;
-$gallery-height-picture-mobile-small-factor: (
-    $gallery-height-picture-mobile-small / $mobile-width
-  ) * 100vw;
-$gallery-margin-top-mobile-factor: ($gallery-margin-top-mobile / $mobile-width) *
-  100vw;
-$gallery-margin-bottom-mobile-factor: (
-    $gallery-margin-bottom-mobile / $mobile-width
-  ) * 100vw;
-$gallery-margin-left-right-mobile-factor: (
-    $gallery-margin-left-right-mobile / $mobile-width
-  ) * 100vw;
-
-$gallery-gap-mobile-factor: ($gallery-gap-mobile / $mobile-width) * 100vw;
+$hero-title-padding-top-bottom-mobile-factor: vw(
+  $hero-title-padding-top-bottom-mobile,
+  $mobile-width
+);
+$hero-title-padding-left-right-mobile-factor: vw(
+  $hero-title-padding-left-right-mobile,
+  $mobile-width
+);
+$vh-factor-mobile: vw($cart-height-mobile-large, $mobile-width);
+$title-section-height-mobile-factor: vw(
+  $title-section-height-mobile,
+  $mobile-width
+);
+$home-services-cart-width-mobile-factor: vw(
+  $home-services-cart-width-mobile,
+  $mobile-width
+);
+$home-services-cart-height-mobile-factor: vw(
+  $home-services-cart-height-mobile,
+  $mobile-width
+);
+$home-services-margin-left-right-mobile-factor: vw(
+  $home-services-margin-left-right-mobile,
+  $mobile-width
+);
+$home-services-margin-bottom-mobile-factor: vw(
+  $home-services-margin-bottom-mobile,
+  $mobile-width
+);
+$home-services-cart-titel-bottom-mobile-factor: vw(
+  $home-services-cart-titel-bottom,
+  $mobile-width
+);
+$home-services-cart-titel-left-right-mobile-factor: vw(
+  $home-services-cart-titel-left-right,
+  $mobile-width
+);
+$about-offset-factor-left-right-mobile: vw(
+  $about-cart-padding-left-right-mobile,
+  $mobile-width
+);
+$about-cart-margin-factor-mobile: vw($about-cart-margin-mobile, $mobile-width);
+$home-feedback-margin-left-right-mobile-factor: vw(
+  $home-feedback-margin-left-right-mobile,
+  $mobile-width
+);
+$home-feedback-margin-bottom-mobile-factor: vw(
+  $home-feedback-margin-bottom-mobile,
+  $mobile-width
+);
+$home-feedback-between-card-mobile-factor: vw(
+  $home-feedback-between-card-mobile,
+  $mobile-width
+);
+$controls-padding-factor-mobile: vw($controls-padding, $mobile-width);
+$feedback-slider-margin-top-mobile-factor: vw(
+  $feedback-slider-margin-top-mobile,
+  $mobile-width
+);
+$scroll-button-size-factor-mobile: vw($scroll-button-size, $mobile-width);
+$arrow-icon-size-factor-mobile: vw($arrow-icon-size, $mobile-width);
+$card-margin-mobile-factor: vw($card-margin-mobile, $mobile-width);
+$card-height-mobile-factor: vw($card-height-mobile, $mobile-width);
+$card-width-mobile-factor: vw($card-width-mobile, $mobile-width);
+$card-header-margin-factor-mobile: vw(
+  $card-header-margin-mobile,
+  $mobile-width
+);
+$card-photo-wrapper-size-mobile-factor: vw(
+  $card-photo-wrapper-size-mobile,
+  $mobile-width
+);
+$card-photo-margin-bottom-factor-mobile: vw(
+  $card-photo-margin-bottom-mobile,
+  $mobile-width
+);
+$partner-logo-image-size-mobile-factor: vw(
+  $partner-logo-image-size-mobile,
+  $mobile-width
+);
+$partner-logo-title-width-mobile-factor: vw(
+  $partner-logo-title-width-mobile,
+  $mobile-width
+);
+$partner-logo-title-height-mobile-factor: vw(
+  $partner-logo-title-height-mobile,
+  $mobile-width
+);
+$font-ss-factor-mobile: vw($absolut-font-size-ss, $mobile-width);
+$font-sm-factor-mobile: vw($absolut-font-size-sm, $mobile-width);
+$font-s-factor-mobile: vw($absolut-font-size-s, $mobile-width);
+$font-ml-factor-mobile: vw($absolut-font-size-ml, $mobile-width);
+$font-ms-factor-mobile: vw($absolut-font-size-ms, $mobile-width);
+$font-m-factor-mobile: vw($absolut-font-size-m, $mobile-width);
+$about-between-text-margin-factor-l-mobile: vw(
+  $about-between-text-margin-l,
+  $mobile-width
+);
+$about-between-text-margin-factor-m-mobile: vw(
+  $about-between-text-margin-m,
+  $mobile-width
+);
+$undertitel-margin-top-mobile-factor: vw(
+  $undertitel-margin-top-mobile,
+  $mobile-width
+);
+$about-margin-cart-between-mobile-factor: vw(
+  $about-margin-cart-between-mobile,
+  $mobile-width
+);
+$undertitel-margin-bottom-mobile-factor: vw(
+  $undertitel-margin-bottom-mobile,
+  $mobile-width
+);
+$gallery-width-picture-mobile-large-factor: vw(
+  $gallery-width-picture-mobile-large,
+  $mobile-width
+);
+$gallery-width-picture-mobile-small-factor: vw(
+  $gallery-width-picture-mobile-small,
+  $mobile-width
+);
+$gallery-height-picture-mobile-large-factor: vw(
+  $gallery-height-picture-mobile-large,
+  $mobile-width
+);
+$gallery-height-picture-mobile-small-factor: vw(
+  $gallery-height-picture-mobile-small,
+  $mobile-width
+);
+$gallery-margin-top-mobile-factor: vw(
+  $gallery-margin-top-mobile,
+  $mobile-width
+);
+$gallery-margin-bottom-mobile-factor: vw(
+  $gallery-margin-bottom-mobile,
+  $mobile-width
+);
+$gallery-margin-left-right-mobile-factor: vw(
+  $gallery-margin-left-right-mobile,
+  $mobile-width
+);
+$gallery-gap-mobile-factor: vw($gallery-gap-mobile, $mobile-width);
