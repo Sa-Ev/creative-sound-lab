@@ -100,7 +100,7 @@ export const MusicNoteSvg: React.FC<MusicNoteSvgProps> = ({color, animationClass
       <g className={animationClassName}>
         <path
           fill={color}
-          d={musicNotePath} // Используем объединенный путь
+          d={musicNotePath}
         />
       </g>
     </svg>

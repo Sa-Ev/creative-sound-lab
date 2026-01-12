@@ -1,11 +1,55 @@
-$color-background-main: #000;
-$color-background-surface: #0b0b0b;
+@use "sass:math";
+
+// ===================== 🎨 COLORS =====================
+
+// Base colors
+$color-background-main: #010102;
+$color-background-surface: #111212;
 $color-text-primary: #fff;
+$color-text-link: #1c4ca7;
 $color-text-secondary: #111212;
 $color-text-grey: #696969;
 $color-brand-accent: #d713fa;
 $color-overlay-dark: rgb(0 0 0 / 60%);
 $hover-darken-amount: 20%;
+
+// Extended Figma colors
+$color-brand-accent-figma: #ba13d8;
+$color-accent-warm: #e4ab02;
+$color-gray-figma: #5d5d5d;
+$color-background-extra-dark: #111212;
+$color-background-deep-black: #010102;
+$color-gradient-accent: linear-gradient(90deg, #ba13d8 0%, #e4ab02 100%);
+$color-overlay-40: rgb(1 1 2 / 40%);
+$color-white-figma: #fff;
+
+// ===================== Colors admin =====================
+$color-text-artistpage: #494949;
+$color-admin-main: #000;
+$color-admin-dropdown: #0b0b0b;
+$color-background-booking: #111212;
+$color-background-page: #fefefe;
+$color-button-platinum: #d5d5d7;
+$color-danger-error: #f44336;
+$color-text-success: #4caf50;
+$color-modal-secondary: #363636;
+
+// ===================== ✍️ TYPOGRAPHY =====================
+
+$font-family-base: "Inter", sans-serif;
+$font-family-main: "Inter", sans-serif;
+
+// Inter font rendering optimization
+$font-synthesis-none: none;
+$font-feature-settings-main: "cv11", "ss01";
+$font-variation-settings-main: "slnt" 0;
+
+// Font smoothing (like footer)
+$font-smoothing-webkit: antialiased;
+$font-smoothing-moz: grayscale;
+$text-rendering-optimized: optimizelegibility;
+
+// Font sizes
 $font-size-xxl: 60px;
 $font-size-xl: 50px;
 $font-size-l: 40px;
@@ -15,64 +59,175 @@ $font-size-sl: 18px;
 $font-size-sm: 16px;
 $font-size-ss: 14px;
 $font-size-ssx: 12px;
+
+// Font weights
 $font-weight-regular: 400;
 $font-weight-normal: 500;
 $font-weight-medium: 600;
 $font-weight-bold: 700;
+
+// Line heights
 $line-height-heading: 60px;
 $line-height-md: 1.4;
 $line-height-base: 1.5;
+$line-height-tight: 27px;
+$line_height-sm: 18px;
+
+// Letter spacing
+$letter-spacing-s: 1px;
 $letter-spacing-md: 2%;
+
+// ===================== 📏 SPACING =====================
+$space-0-5: 2px;
 $space-1: 4px;
+$space-1-5: 6px;
 $space-2: 8px;
+$space-2-5: 10px;
 $space-3: 12px;
 $space-4: 16px;
+$space-4-5: 18px;
 $space-5: 20px;
+$space-5-5: 22px;
 $space-6: 24px;
 $space-7: 32px;
 $space-8: 40px;
 $space-9: 48px;
 $space-10: 56px;
 $space-11: 60px;
+$space-11-5: 72px;
 $space-12: 80px;
 $space-13: 100px;
 $space-14: 120px;
+$space-15: 130px;
+$space-16: 160px;
+$space-17: 170px;
+
+// ===================== 📐 LAYOUT =====================
+
 $container-max: 1320px;
 $container-max-wide: 1440px;
+$container-l: 1180px;
+$container-lg: 1080px;
+$container-md: 768px;
+$container-sm: 576px;
+$container-min: 560px; // +++
+$container-xs: 430px;
+$container-xxs: 400px;
 $container-pad-desktop: 60px;
 $container-pad-tablet: 24px;
 $container-pad-mobile: 16px;
-$header-width-desktop: 155px;
+
+// ===================== AdminPage sizes ================
+
+$booking-height: 300px;
+$booking-width: 650px;
+$booking-item-width: 600px;
+$booking-width-mob: 536px;
+$carousel-width-desktop: 1098px;
+
+// ===================== 🧭 HEADER =====================
+
+// Header heights
+$header-height-desktop: 150px;
+$header-height-tablet: 120px;
+$header-height-mobile: 120px;
+
+// Logo sizes (updated per Figma)
+$header-width-desktop: 154px;
 $header-width-tablet: 118px;
-$header-width-mobile: 118px;
+$header-width-mobile: 100px;
+$header-logo-height-desktop: 60px;
+$header-logo-height-tablet: 46px;
+$header-logo-height-mobile: 39px;
+
+// Burger menu
+$header-burger-width: 32px;
+$header-burger-height: 32px;
+$header-burger-gap: 6px;
+$header-burger-line-width: 36px;
+$header-burger-line-height: 4px;
+
+// Drawer menu (tablet/mobile)
+$drawer-width-tablet: 374px;
+$drawer-height-tablet: 522px;
+$drawer-width-mobile: 279px;
+$drawer-height-mobile: 477px;
+
+// Language switch
+$lang-switch-width: 42px;
+$lang-switch-height: 35px;
+$lang-divider-height-desktop: $space-9;
+$lang-divider-height-mobile: $space-8;
+
+// Drawer overlay + breakpoint
+$overlay-blur-strength: 1px;
+$header-mobile-breakpoint: 430px;
+$drawer-width-percentage: 85vw;
+
+// ===================== 🦸‍♀️ HERO =====================
+
 $hero-height-desktop: 750px;
 $hero-height-tablet: 295px;
 $hero-height-mobile: 280px;
+
+// ===================== 🛒 CART =====================
+
+$cart-height-desktop: 350px;
+$cart-width-desktop: 500px;
+
+// =====================  FOOTER =====================
+
+$footer-left-min: 280px;
+$footer-left-max: 400px;
+$footer-logo-width: 118px;
+$footer-logo-height: 46px;
+
+// ===================== 🔘 BUTTONS =====================
+
+$button-height-md: 40px;
+$button-gap: $space-2;
+$button-padding-y: $space-2;
+$button-padding-x: $space-4;
+$button-width-md: 170px;
+
+// ===================== 🧱 BORDER & RADIUS =====================
+
 $cart-height-desktop: 350px;
 $cart-width-desktop: 500px;
 $radius-sm: 6px;
 $radius-md: 8px;
 $radius-lg: 12px;
 $border-radius-l: 16px;
+$border-width-m: 2px;
 $border-width-sm: 1px;
-$z-header: 1000;
-$z-overlay: 1100;
-$z-modal: 1200;
+
+// ===================== 🔣 ICONS =====================
+
+$icon-size-md: 20px;
+
+// ===================== 🧩 Z-INDEX =====================
+
 $z-base: 0;
 $z-content: 1;
 $z-floating: 2;
 $z-background: -1;
+$z-header: 1000;
+$z-overlay: 1100;
+$z-modal: 1200;
+
+// ===================== ⚡ TRANSITIONS =====================
+
 $transition-fast: 0.2s ease;
 $transition-base: 0.25s ease;
 $transition-slow: 0.3s ease;
+
+// ===================== 🌑 SHADOWS =====================
+
 $shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
 $shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
 $shadow-lg: -8px 0 24px rgb(0 0 0 / 35%);
-$button-height-md: 40px;
-$button-gap: $space-2;
-$button-padding-y: $space-2;
-$button-padding-x: $space-4;
-$button-width-md: 170px;
+$shadow-mm: 0 1px 6px rgb(0 0 0 / 50%);
+$button-width-booking: 257px;
 
 // -------------------NEU 21.11.2025------------//
 // -------------------set points----------------//
@@ -82,6 +237,20 @@ $max-width: 100%;
 $desktop-width: 1440;
 $tablet-width: 768;
 $mobile-width: 576;
+
+///////////////////////////////////////////////////////////////////////
+
+// ============================================
+// HELPER FUNCTION
+// ============================================
+
+/// Calculates responsive factor based on viewport width
+/// @param {Number} $value - The pixel value to convert
+/// @param {Number} $base-width - Base viewport width (desktop/tablet/mobile)
+/// @return {Number} - Calculated responsive value in vw
+@function vw($value, $base-width) {
+  @return math.div($value, $base-width) * 100vw;
+}
 
 // ------------------title-undertirle------------------//
 
@@ -181,8 +350,16 @@ $track-height: 4;
 $scroll-button-size: 48;
 $controls-padding: 60;
 
-// prettier-ignore
-$controls-total-width: $slider-width + ($controls-padding * 2) + ($scroll-button-size * 2);
+/// Calculates total controls width
+@function controls-width($slider, $padding, $button) {
+  @return $slider + ($padding * 2) + ($button * 2);
+}
+
+$controls-total-width: controls-width(
+  $slider-width,
+  $controls-padding,
+  $scroll-button-size
+);
 
 // -----------------feedback-card----------------//
 
@@ -412,7 +589,9 @@ $hero-title-padding-tablet-factor: vw(
   $tablet-width
 );
 
+// ============================================
 // CALCULATED VALUES: TABLET
+// ============================================
 
 $vh-factor-tablet: vw($cart-height-tablet-large, $tablet-width);
 $title-section-height-tablet-factor: vw(
@@ -543,7 +722,9 @@ $gallery-margin-left-right-tablet-factor: vw(
 );
 $gallery-gap-tablet-factor: vw($gallery-gap-tablet, $tablet-width);
 
+// ============================================
 // CALCULATED VALUES: MOBILE
+// ============================================
 
 $hero-title-padding-top-bottom-mobile-factor: vw(
   $hero-title-padding-top-bottom-mobile,

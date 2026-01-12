@@ -1,5 +1,3 @@
-// Src/constants/constants.ts
-
 export const AppRoutes = {
   HOME: "/",
   CONTACTS: "/contacts",

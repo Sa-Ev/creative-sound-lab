@@ -1,0 +1,83 @@
+{
+  "createObject": {
+    "title": {
+      "create": "Create New Artist",
+      "edit": "Edit Artist"
+    },
+    "loading": "Loading artist data...",
+    "fields": {
+      "name": {
+        "label": "Name *",
+        "placeholder": "e.g. Max Mustermann"
+      },
+      "genre": {
+        "label": "Genre (optional)",
+        "placeholder": "e.g. Pop music, Rock, Jazz"
+      },
+      "languages": {
+        "label": "Languages (optional)",
+        "placeholder": "e.g. German and English"
+      },
+      "country": {
+        "label": "Country (optional)",
+        "placeholder": "e.g. Germany"
+      },
+      "description": {
+        "label": "Description *",
+        "placeholder": "Artist biography..."
+      }
+    },
+    "photos": {
+      "mainTitle": "Upload Main Photo *",
+      "removeMain": "✕ Remove Main Photo",
+      "replaceMain": "Replace Main Photo",
+      "dropZone": "Drag image here or click to select",
+      "dropZoneHint": "Supported formats: JPG, PNG, WEBP (Max. 10MB)",
+      "additionalTitle": "Additional Photos for Carousel (optional)",
+      "existingPhotos": "Existing Photos:",
+      "newPhotos": "New Photos to Upload:",
+      "selectAdditional": "+ Select Additional Photos",
+      "removePhoto": "Remove Photo",
+      "photoDeleted": "Photo deleted successfully"
+    },
+    "links": {
+      "title": "Links (optional)",
+      "placeholder": "Link {{number}} (e.g. https://instagram.com/...)",
+      "add": "+ Add Link",
+      "remove": "Remove Link"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "create": "Create Artist",
+      "update": "Update Artist",
+      "processing": "Processing..."
+    },
+    "progress": {
+      "uploading": "Uploading images...",
+      "creating": "Creating artist...",
+      "updating": "Updating artist..."
+    },
+    "success": {
+      "created": "Artist successfully created!",
+      "updated": "Artist successfully updated!"
+    },
+    "errors": {
+      "nameRequired": "Please enter the artist's name",
+      "photoRequired": "Please upload a main photo",
+      "descriptionRequired": "Please enter a description",
+      "invalidUrl": "Invalid link URL: {{url}}",
+      "invalidFileType": "Please select an image file",
+      "fileTooLarge": "File is too large. Maximum size: 10MB",
+      "fileNameTooLarge": "File {{name}} is too large. Maximum size: 10MB",
+      "allFilesMustBeImages": "All files must be images",
+      "loadFailed": "Error loading artist data",
+      "createFailed": "Error creating artist",
+      "updateFailed": "Error updating artist",
+      "deletePhotoFailed": "Error deleting photo from Cloudinary"
+    },
+    "logs": {
+      "deletingOldPhoto": "Deleting old main photo before replacement",
+      "oldPhotoDeleted": "Old main photo deleted successfully"
+    }
+  }
+}

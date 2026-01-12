@@ -37,6 +37,7 @@
   margin: -1px;
   border: 0;
   padding: 0;
+  clip-path: inset(0 0 0 0);
   overflow: hidden;
 }
 
@@ -92,9 +93,19 @@
     @media (width <= 1080px) {
       @content;
     }
+  } @else if $breakpoint == l {
+    @media (width <= 1180px) {
+      @content;
+    }
   } @else if $breakpoint == xxl {
     @media (width <= 1440px) {
       @content;
     }
   }
+}
+
+@mixin text-smooth {
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

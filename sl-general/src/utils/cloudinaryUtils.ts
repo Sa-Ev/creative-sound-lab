@@ -1,5 +1,5 @@
 import {cloudinary} from 'src/config/cloudinary';
-import {AuditEvent, logError, logWarning} from 'src/utils/auditLogger';
+import {AuditEvent, logError, logSuccess, logWarning} from 'src/utils/auditLogger';
 import fs from 'fs/promises';
 
 export async function uploadImage(
@@ -17,10 +17,16 @@ export async function uploadImage(
     } catch (err) {
       const error = err as NodeJS.ErrnoException;
       if (error.code !== 'ENOENT') {
-        logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
-          details: {reason: 'Failed to delete temp file', filePath},
-          error,
-        });
+        logWarning(
+          AuditEvent.ARTIST_OPERATION_ERROR,
+          undefined,
+          {
+            details: {
+              reason: 'Failed to delete temp file',
+              filePath, errorCode: error.code,
+              errorMessage: error.message,
+            },
+          });
       }
     }
 
@@ -39,19 +45,25 @@ export async function deleteImage(
   folder = 'artists',
 ): Promise<void> {
   try {
-    const escapedFolder = folder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const parts = imageUrl.split('/upload/');
+    const PARTS_LENGTH = 2;
+    if (parts.length < PARTS_LENGTH) {
+      logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+        details: {
+          reason: 'Invalid Cloudinary URL format',
+          imageUrl,
+        },
+      });
 
-    const regex = new RegExp(`${escapedFolder}/(.+)\\.[a-zA-Z]+$`);
+      return;
+    }
 
-    const MATCH_INDEX = 1;
-    const match = imageUrl.match(regex);
-    const publicId = match?.[MATCH_INDEX]
-      ? `${folder}/${match[MATCH_INDEX]}`
-      : undefined;
+    const MIN_PART = 1;
+    const afterUpload = parts[MIN_PART];
+    const withoutVersion = afterUpload.replace(/^v\d+\//, '');
+    const publicId = withoutVersion.replace(/\.[^.]+$/, '');
 
-    if (publicId) {
-      await cloudinary.uploader.destroy(publicId);
-    } else {
+    if (!publicId || publicId.length === 0) {
       logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
         details: {
           reason: 'Failed to extract public_id from URL',
@@ -59,13 +71,48 @@ export async function deleteImage(
           folder,
         },
       });
+
+      return;
+    }
+
+    const result = await cloudinary.uploader.destroy(publicId, {invalidate: true});
+
+    if (result.result === 'ok') {
+      logSuccess(AuditEvent.ARTIST_DELETED, undefined, {
+        details: {
+          operation: 'deleteImage',
+          publicId,
+          imageUrl,
+          result: result.result,
+        },
+      });
+    } else if (result.result === 'not found') {
+      logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+        details: {
+          reason: 'Image not found in Cloudinary (already deleted?)',
+          publicId,
+          imageUrl,
+          result: result.result,
+        },
+      });
+    } else {
+      logWarning(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
+        details: {
+          reason: 'Unexpected result from Cloudinary',
+          publicId,
+          imageUrl,
+          result: result.result,
+        },
+      });
     }
   } catch (err) {
+    const error = err as Error;
     logError(AuditEvent.ARTIST_OPERATION_ERROR, undefined, {
       details: {
         reason: 'Failed to delete image from Cloudinary',
         imageUrl,
         folder,
+        errorMessage: error.message,
       },
       error: err,
     });

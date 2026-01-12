@@ -1,5 +1,6 @@
 @use "src/styles/mixins" as mixin;
 @use "src/styles/main" as *;
+@use "sass:math";
 
 .feedbackSection {
   position: relative;
@@ -70,7 +71,7 @@
   height: $track-height-factor;
   background-color: #ccc;
   width: 100%;
-  border-radius: $track-height-factor / 2;
+  border-radius: math.div($track-height-factor, 2);
   cursor: pointer;
 }
 
