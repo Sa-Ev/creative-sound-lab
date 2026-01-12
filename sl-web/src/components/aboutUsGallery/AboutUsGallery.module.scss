@@ -110,65 +110,67 @@
       height: 100%;
     }
   }
+}
 
-  /* ------------------ Media Queries (SM) ------------------ */
+/* ------------------ Media Queries (SM) ------------------ */
 
-  @include respond(sm) {
-    .galleryContainer {
-      margin: $gallery-margin-top-mobile-factor
-        $gallery-margin-left-right-mobile-factor
-        $gallery-margin-bottom-mobile-factor
-        $gallery-margin-left-right-mobile-factor;
-      display: flex;
-      flex-direction: column;
-      grid-template-columns: 100%;
-      grid-template-rows: unset;
-      gap: $gallery-gap-mobile-factor;
-    }
+@include respond(sm) {
+  .galleryContainer {
+    margin: $gallery-margin-top-mobile-factor
+      $gallery-margin-left-right-mobile-factor
+      $gallery-margin-bottom-mobile-factor
+      $gallery-margin-left-right-mobile-factor;
+    display: flex;
+    grid-template-rows:
+      $gallery-height-picture-mobile-large-factor
+      $gallery-height-picture-mobile-small-factor
+      $gallery-height-picture-mobile-small-factor;
+    flex-direction: column;
+    grid-template-columns: 100%;
+    gap: $gallery-gap-mobile-factor;
+  }
 
-    .grid1Item {
+  .grid1Item {
+    width: 100%;
+    height: $gallery-height-picture-mobile-large-factor;
+    grid-row: unset;
+    overflow: hidden;
+
+    .grid1Image {
+      height: 100%;
       width: 100%;
-      height: $gallery-height-picture-mobile-large-factor;
-      grid-row: unset;
-      overflow: hidden;
+    }
+  }
 
-      .grid1Image {
-        height: 100%;
-        width: 100%;
-        object-position: top center;
-      }
+  .grid2Item {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: $gallery-height-picture-mobile-small-factor;
+    gap: $gallery-gap-mobile-factor;
+    overflow: hidden;
+
+    .grid2Image1 {
+      width: $gallery-width-picture-mobile-small-factor;
+      height: $gallery-height-picture-mobile-small-factor;
+      border-radius: $border-radius-l;
     }
 
-    .grid2Item {
-      display: flex;
-      flex-direction: row;
+    .grid2Image2 {
+      width: $gallery-width-picture-mobile-small-factor;
+      height: $gallery-height-picture-mobile-small-factor;
+      border-radius: $border-radius-l;
+    }
+  }
+
+  .grid3Item {
+    width: $gallery-width-picture-mobile-large-factor;
+    height: $gallery-height-picture-mobile-small-factor;
+    overflow: hidden;
+
+    .grid3Image {
       width: 100%;
-      height: $gallery-height-picture-mobile-small-factor;
-      gap: $gallery-gap-mobile-factor;
-      overflow: hidden;
-
-      .grid2Image1 {
-        width: $gallery-width-picture-mobile-small-factor;
-        height: $gallery-height-picture-mobile-small-factor;
-        border-radius: $border-radius-l;
-      }
-
-      .grid2Image2 {
-        width: $gallery-width-picture-mobile-small-factor;
-        height: $gallery-height-picture-mobile-small-factor;
-        border-radius: $border-radius-l;
-      }
-    }
-
-    .grid3Item {
-      width: $gallery-width-picture-mobile-large-factor;
-      height: $gallery-height-picture-mobile-small-factor;
-      overflow: hidden;
-
-      .grid3Image {
-        width: 100%;
-        height: 100%;
-      }
+      height: 100%;
     }
   }
 }

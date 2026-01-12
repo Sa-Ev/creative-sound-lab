@@ -173,10 +173,11 @@
         height: auto;
         align-items: center;
       }
+    }
 
-      .Section1Text {
-        font-size: $font-s-factor-mobile;
-      }
+    .Section1Text {
+      font-size: $font-s-factor-mobile;
+      font-weight: $font-weight-unbold;
     }
   }
 }

@@ -76,7 +76,7 @@ export function Footer() {
             Dienstleistungen
           </NavLink>
           <NavLink
-            to={buildPath("projects")}
+            to={buildPath("artists")}
             className={styles.link}
           >
             Projekte / Referenzen

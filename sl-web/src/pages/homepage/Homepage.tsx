@@ -2,7 +2,6 @@
 import React from "react";
 import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
-import {ExplodeInWrapper} from "src/components/explodeInWrapper/ExplodeInWrapper";
 import {Feedback} from "src/components/feedback/Feedback";
 import {Hero} from "src/components/herohomepage/Hero";
 import {Partner} from "src/components/partner/Partner";
@@ -78,9 +77,9 @@ export function HomePage() {
         </section>
 
         <section className={styles.ServicesContainer}>
-          <ExplodeInWrapper>
-            <ServicesOnHome />
-          </ExplodeInWrapper>
+
+          <ServicesOnHome />
+
         </section>
 
         <section className={styles.visuallyHidden}>
