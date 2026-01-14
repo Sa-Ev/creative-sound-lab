@@ -149,6 +149,9 @@
     .grid1Image {
       height: 100%;
       width: 100%;
+      object-fit: cover;
+      object-position: 20% 20%;
+      transform: scale(1.03);
     }
   }
 
@@ -166,26 +169,14 @@
       border-radius: $border-radius-l;
       gap: $gallery-gap-mobile-factor;
       overflow: hidden;
-
-      .grid2Image1 {
-        width: $gallery-width-picture-mobile-small-factor;
-        height: $gallery-height-picture-mobile-small-factor;
-        border-radius: $border-radius-l;
-        object-fit: cover;
-      }
-
-      .grid2Image2 {
-        width: $gallery-width-picture-mobile-small-factor;
-        height: $gallery-height-picture-mobile-small-factor;
-        border-radius: $border-radius-l;
-        object-fit: cover;
-      }
+      object-fit: cover;
     }
 
     .grid2Image2 {
       width: $gallery-width-picture-mobile-small-factor;
       height: $gallery-height-picture-mobile-small-factor;
       border-radius: $border-radius-l;
+      object-fit: cover;
     }
   }
 
@@ -197,6 +188,9 @@
     .grid3Image {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: 20% 50%;
+      transform: scale(1.03);
     }
   }
 }

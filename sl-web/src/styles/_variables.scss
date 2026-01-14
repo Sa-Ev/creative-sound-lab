@@ -413,8 +413,6 @@ $absolut-font-size-xl: 60;
 $absolut-font-size-l: 50;
 $absolut-font-size-ml: 40;
 
-@use "sass:math";
-
 @function vw($px-value, $layout-width) {
   @return math.div($px-value, $layout-width) * 100vw;
 }

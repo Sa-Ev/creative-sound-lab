@@ -10,7 +10,6 @@ interface RevealWrapperProps {
   rootMargin?: string;
 }
 
-const LIMIT = 0.1;
 export function RevealWrapper({
   children,
   direction = "left",
