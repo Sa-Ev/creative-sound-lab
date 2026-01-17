@@ -93,18 +93,12 @@ export function HomePage() {
         </section>
 
         <section className={styles.UnderTitle}>
-
           <h2 className={styles.UnderTitlep1}>
             {underTitle3}
           </h2>
-          <a
-            href="/services"
-            className={styles.UnderTitleLink}
-          >
-            <p className={styles.UnderTitlep2}>
-              {underTitle4}
-            </p>
-          </a>
+          <p className={styles.UnderTitlep2}>
+            {underTitle4}
+          </p>
         </section>
 
         <section className={styles.FeedbackContainer}>
