@@ -3,7 +3,6 @@ import {useTranslation} from "react-i18next";
 import {NavLink} from "react-router-dom";
 import {SiFacebook, SiInstagram} from "@icons-pack/react-simple-icons";
 import {MessageCircle} from "lucide-react";
-import logo from "src/assets/logos/SL_logo.png";
 import {buildPath} from "src/routes/routes";
 import styles from "src/components/footer/Footer.module.scss";
 
@@ -24,8 +23,9 @@ export function Footer() {
               className={styles.logo}
             >
               <img
-                src={logo}
-                alt="SL Logo"
+                src="/SL_logo.png"
+                alt="TLSG Studio Logo"
+                className={styles.logo}
                 loading="lazy"
               />
             </NavLink>
@@ -161,12 +161,7 @@ export function Footer() {
       {/* ===== Bottom Line ===== */}
       <div className={styles.bottom}>
         <div className={styles.bottomInner}>
-          <span>
-            {translate("copyright", {
-              year: new Date().getFullYear(),
-              defaultValue: `© ${new Date().getFullYear()} SL Agency. All rights reserved.`,
-            })}
-          </span>
+          <span dangerouslySetInnerHTML={{__html: translate("copyright", {year: new Date().getFullYear()})}} />
         </div>
       </div>
     </footer>
