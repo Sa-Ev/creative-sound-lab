@@ -1,5 +1,5 @@
 import React from "react";
-import {ServiceCard} from "src/components/ServiceCard/ServiceCard";
+import {ServiceCard} from "src/components/serviceCard/ServiceCard";
 import styles from "src/pages/services/ServicesPage.module.scss";
 
 const services = [

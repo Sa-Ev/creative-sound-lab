@@ -1,0 +1,30 @@
+{
+  "artist": {
+    "loading": "Loading artist data...",
+    "backToList": "Back to artist list",
+    "description": "Description",
+    "errors": {
+      "title": "Error",
+      "idNotFound": "Artist ID not found",
+      "loadFailed": "Error loading artist data",
+      "notFound": "Artist not found"
+    },
+    "carousel": {
+      "previous": "Previous image",
+      "next": "Next image",
+      "goTo": "Go to image"
+    },
+    "booking": {
+      "title": "Book a Performer for Your Project",
+      "description": "We work exclusively with proven top artists. Book an artist and create a sound worthy of a professional stage.",
+      "button": "Book an Artist"
+    },
+    "social": {
+      "title": "Listen on Platforms"
+    }
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "artists": "Artists"
+  }
+}

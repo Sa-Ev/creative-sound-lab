@@ -1,0 +1,73 @@
+@use "src/styles/main" as *;
+
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: $space-5;
+
+  svg {
+    display: block;
+    width: $max-width;
+    height: $max-height;
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 50%));
+  }
+}
+
+.complexMusicNote {
+  transform-origin: $half-width $half-height;
+  animation:
+    pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
+    hop-and-slide $animation-duration-pulse ease-in-out infinite alternate;
+}
+
+@keyframes hop-and-slide {
+  0% {
+    transform: translate($space-3, $space-3) scale(0.9);
+  }
+
+  50% {
+    transform: translate($space-9, -$space-1) scale(1.05);
+  }
+
+  100% {
+    transform: translate($space-12, $space-3) scale(1.1);
+  }
+}
+
+@keyframes pulse-shadow {
+  // Controls only the drop-shadow (filter)
+  0% {
+    filter: drop-shadow(0 0 $space-1 rgb(239 231 234 / 50%));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 $space-4 rgb(234 232 233 / 80%));
+  }
+}
+
+// ===============================================
+// MEDIA QUERIES
+// ===============================================
+
+@media (width <= 576px) {
+  .complexMusicNote {
+    animation:
+      pulse-shadow $animation-duration-pulse ease-in-out infinite alternate,
+      hop-and-slide-sm $animation-duration-pulse ease-in-out infinite alternate;
+  }
+
+  @keyframes hop-and-slide-sm {
+    0% {
+      transform: translate($space-1, $space-1) scale(0.9);
+    }
+
+    50% {
+      transform: translate($space-7, -$space-1) scale(1.05);
+    }
+
+    100% {
+      transform: translate($space-9, $space-3) scale(1.1);
+    }
+  }
+}

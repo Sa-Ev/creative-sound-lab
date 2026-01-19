@@ -1,19 +1,21 @@
 import {HTTP_STATUS} from 'src/constants/httpStatus';
 import * as artistService from 'src/services/artistService';
+import {ArtistCreateData, ArtistUpdateData} from 'src/services/artistService';
 import {
-  ArtistCreateData,
-  ArtistLinks,
-  ArtistLinksUpdate,
-  ArtistUpdateData,
-} from 'src/services/artistService';
-import {AuditEvent, logError, logSuccess} from 'src/utils/auditLogger';
-import {parseCreateLinks, parseUpdateLinks} from 'src/utils/parseArtistLinks';
+  AuditEvent,
+  logError,
+  logSuccess,
+} from 'src/utils/auditLogger';
 import {Request, Response} from 'express';
 
 export type ArtistWithLinks = {
   id: number;
   name: string;
   photoUrl: string;
+  photos?: string[] | null;
+  genre?: string | null;
+  languages?: string | null;
+  country?: string | null;
   description: string;
   createdAt: Date;
   updatedAt: Date;
@@ -70,29 +72,18 @@ export const createArtist = async (
   res: Response<ArtistWithLinks | string>,
 ) => {
   try {
-    if (!req.file) {
-      return res.status(HTTP_STATUS.BAD_REQUEST).send('Photo is required');
-    }
-    if (!req.body?.name) {
+    if (!req.body?.name || !req.body?.photoUrl) {
       return res.status(HTTP_STATUS.BAD_REQUEST).send('Name is required');
+    }
+    if (!req.body?.photoUrl) {
+      return res.status(HTTP_STATUS.BAD_REQUEST).send('Photo is required');
     }
     if (!req.body?.description) {
       return res
         .status(HTTP_STATUS.BAD_REQUEST)
         .send('Description is required');
     }
-    const rawLinks = req.body.links as string | string[] | undefined | null;
-
-    const links: ArtistLinks | undefined = parseCreateLinks(rawLinks);
-
-    const artistData: ArtistCreateData = {
-      name: req.body.name,
-      description: req.body.description,
-      photoUrl: req.file.path,
-      ...(links ? {links} : {}),
-    };
-
-    const artist = await artistService.createArtist(artistData);
+    const artist = await artistService.createArtist(req.body);
 
     logSuccess(AuditEvent.ARTIST_CREATED, req, {details: {artistId: artist.id, artistName: artist.name}});
 
@@ -116,21 +107,7 @@ export const updateArtist = async (
       return res.status(HTTP_STATUS.BAD_REQUEST).send('Invalid ID');
     }
 
-    const rawLinks = req.body.links as
-      | string
-      | ArtistLinksUpdate
-      | undefined
-      | null;
-
-    const links: ArtistLinksUpdate | undefined = parseUpdateLinks(rawLinks);
-
-    const artistData: ArtistUpdateData = {
-      ...req.body,
-      photoUrl: req.file?.path ?? req.body.photoUrl,
-      ...(links ? {links} : {}),
-    };
-
-    const artist = await artistService.updateArtist(id, artistData);
+    const artist = await artistService.updateArtist(id, req.body);
 
     if (!artist) {
       return res.status(HTTP_STATUS.NOT_FOUND).send('Artist not found');
@@ -141,11 +118,7 @@ export const updateArtist = async (
     res.status(HTTP_STATUS.OK).json(artist);
   } catch (err) {
     logError(AuditEvent.ARTIST_OPERATION_ERROR, req, {
-      details: {
-        operation: 'updateArtist',
-        artistId: req.params.id,
-        artistData: req.body,
-      },
+      details: {operation: 'updateArtist', artistId: req.params.id, artistData: req.body},
       error: err,
     });
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
@@ -177,3 +150,4 @@ export const deleteArtist = async (
     res.status(HTTP_STATUS.SERVER_ERROR).send('Server error');
   }
 };
+

@@ -1,0 +1,108 @@
+@use "src/styles/main" as *;
+
+.adminDropdown {
+  position: fixed;
+  right: $space-8;
+  z-index: $z-modal;
+}
+
+.adminButton {
+  margin-top: $space-5-5;
+  padding: $space-2-5 $space-4;
+  background-color: $color-admin-main;
+  color: $color-text-primary;
+  border: $border-width-m solid $color-button-platinum;
+  border-radius: $radius-md;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-shadow: $shadow-mm;
+
+  &:hover {
+    background-color: $color-button-platinum;
+    border-color: $color-text-primary;
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @include respond(sm) {
+    padding: $space-1.5 $space-3;
+    font-size: 14px;
+  }
+}
+
+.adminDropdownContent {
+  position: absolute;
+  top: calc(100% + $space-2);
+  right: 0;
+  min-width: 200px;
+  background-color: $color-admin-dropdown;
+  border: 3px solid $color-text-primary;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  opacity: 0.6;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+
+  @include respond(sm) {
+    min-width: 200px;
+  }
+}
+
+// Menu appearance animation
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Menu item
+.adminDropdownItem {
+  display: block;
+  width: 100%;
+  padding: $space-4 $space-5;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba($color-text-primary, 0.1);
+  color: $color-text-primary;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: rgba($color-brand-accent, 0.2);
+    color: $color-brand-accent;
+    padding-left: $space-6;
+  }
+
+  &:active {
+    background-color: rgba($color-brand-accent, 0.3);
+  }
+
+  @include respond(sm) {
+    padding: $space-3 $space-4;
+    font-size: 14px;
+
+    &:hover {
+      padding-left: $space-5;
+    }
+  }
+}

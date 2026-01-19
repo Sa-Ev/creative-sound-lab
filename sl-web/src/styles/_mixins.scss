@@ -37,7 +37,7 @@
   margin: -1px;
   border: 0;
   padding: 0;
-  clip: rect(0 0 0 0);
+  clip-path: inset(0 0 0 0);
   overflow: hidden;
 }
 
@@ -47,6 +47,15 @@
 
 @mixin radius($size: $radius-md) {
   border-radius: $size;
+}
+
+@mixin inter-font-feature {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+  font-synthesis: none;
+  font-feature-settings: "cv11", "ss01";
+  font-variation-settings: "slnt" 0;
 }
 
 @mixin shadow($level: md) {
@@ -72,6 +81,10 @@
     @media (width <= 768px) {
       @content;
     }
+  } @else if $breakpoint == llg {
+    @media (width <= 800px) and (width >= 577px) {
+      @content;
+    }
   } @else if $breakpoint == lg {
     @media (width <= 992px) {
       @content;
@@ -80,9 +93,19 @@
     @media (width <= 1080px) {
       @content;
     }
+  } @else if $breakpoint == l {
+    @media (width <= 1180px) {
+      @content;
+    }
   } @else if $breakpoint == xxl {
     @media (width <= 1440px) {
       @content;
     }
   }
+}
+
+@mixin text-smooth {
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
