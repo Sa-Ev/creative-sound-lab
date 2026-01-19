@@ -7,67 +7,59 @@ import styles from "src/components/aboutUsSectionOne/AboutUsSectionOne.module.sc
 export function AboutUsSectionOne() {
   const {t: translate} = useTranslation("about");
 
-  const Section1Headding1 = translate("section1.headding1");
-  const Section1Headding2 = translate("section1.headding2");
-
   return (
     <div className={styles.Section1}>
       <div className={styles.Section1ImageContainer}>
         <img
           src={section1Image}
-          alt="Section1_img"
+          alt="About us"
           className={styles.Section1Image}
         />
       </div>
+
       <div className={styles.Section1Content}>
         <BackgroundTextOverlay className={styles.Section1BackgroundImage} />
-        <div className={styles.Section1TitleText} />
+
         <div className={styles.Section1TitleText}>
           <div className={styles.Section1TitleTexth1}>
-
-            {Section1Headding1}
-
+            {translate("section1.headding1")}
           </div>
           <div className={styles.Section1TitleTexth2}>
-
-            {Section1Headding2}
-
+            {translate("section1.headding2")}
           </div>
           <div className={styles.Section1TitleTexth3}>
-
             <strong>
               {translate("section1.underheadding_bold")}
-              &nbsp;
+              {" "}
             </strong>
             {translate("section1.underheadding_part1")}
-            &nbsp;&nbsp;
             <strong className={styles.divider}>
+              {" "}
               {translate("section1.underheadding_bold")}
-              &nbsp;
+              {" "}
             </strong>
             {translate("section1.underheadding_part2")}
-            &nbsp;&nbsp;
             <strong className={styles.divider}>
+              {" "}
               {translate("section1.underheadding_bold")}
-              &nbsp;
+              {" "}
             </strong>
             {translate("section1.underheadding_part3")}
-            &nbsp;&nbsp;
-
           </div>
         </div>
+
         <div className={styles.Section1Text}>
-          <p>
+          <p className={styles.Section1Paragraph}>
             {translate("section1.paragraph_part1")}
-            <strong>
+            <strong className={styles.Section1ParagraphBold}>
               {translate("section1.paragraph_part2")}
             </strong>
             {translate("section1.paragraph_part3")}
-            <strong>
+            <strong className={styles.Section1ParagraphBold}>
               {translate("section1.paragraph_part4")}
             </strong>
             {translate("section1.paragraph_part5")}
-            <strong>
+            <strong className={styles.Section1Paragraph}>
               {translate("section1.paragraph_part6")}
             </strong>
             {translate("section1.paragraph_part7")}
