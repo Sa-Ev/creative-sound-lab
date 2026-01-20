@@ -25,6 +25,8 @@ export function Partner() {
       <div className={styles.PartnerLogosContainer}>
         <a
           href="https://makarovstudios.com/"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={translate("partner.linkDescription")}
         >
           <div className={styles.PartnerImageContainer}>
