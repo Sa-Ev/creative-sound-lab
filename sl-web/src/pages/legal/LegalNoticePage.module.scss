@@ -1,3 +1,58 @@
+@use "sass:color";
+@use "src/styles/variables" as *;
+@use "src/styles/mixins" as *;
+
 .container {
-  min-height: 1px;
+  padding-top: $space-6;
+  padding-bottom: $space-6;
+  color: $color-text-primary;
+  font-family: var(--font-sans);
+  background-color: $color-background-surface;
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+  margin-bottom: $space-6;
+  text-align: center;
+}
+
+.section {
+  margin-bottom: $space-8;
+}
+
+.sectionTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  margin-bottom: $space-3;
+}
+
+.sectionSubtitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  margin-bottom: $space-3;
+}
+
+.paragraph {
+  margin-bottom: $space-4;
+  line-height: 1.6;
+
+  padding-left: $space-4;
+  padding-right: $space-4;
+
+  @media (width >= 1024px) {
+    padding-left: $space-6;
+    padding-right: $space-6;
+  }
+
+  a {
+    color: $color-text-link;
+    text-decoration: underline;
+
+    @include transition(color);
+
+    &:hover {
+      color: color.adjust($color-brand-accent, $lightness: -10%);
+    }
+  }
 }
