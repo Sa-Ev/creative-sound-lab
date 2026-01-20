@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow" />
 
-    <title>
-      TLSG Studio – Kreatives Musik- und Sounddesign Labor in Münster
-    </title>
+    <title>TLSG Studio – Musik- & Sounddesign in Münster</title>
 
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
@@ -18,33 +16,23 @@
       rel="stylesheet"
     />
 
-    <!-- ✅ ОПИСАНИЕ -->
-    <!-- ℹ️ Описание видно в поиске Google под заголовком страницы -->
-    <!-- 🔸 Добавлены английские ключевые запросы для расширения охвата -->
     <meta
       name="description"
-      content="TLSG Studio – kreatives Musik- und Sounddesign-Labor in Münster. Professionelle Tonaufnahmen, Mixing, Mastering, Komposition, Musikproduktion, Audiomarketing, Videoproduktion und Events. Also available for international clients: recording studio Münster, music production Germany, sound design for film and advertising."
+      content="TLSG Studio – Musik- und Sounddesign-Labor in Münster. Professionelle Aufnahmen, Mixing, Mastering, Komposition, Musikproduktion und Audiomarketing."
     />
 
-    <!-- ✅ КЛЮЧЕВЫЕ СЛОВА -->
-    <!-- ℹ️ Используются поисковыми системами для дополнительного контекста -->
     <meta
       name="keywords"
-      content="Musikstudio Münster, Tonstudio, Sounddesign, Musikproduktion, Mastering, Mixing, Videoproduktion, Audio Branding, Musiklabor, Musikagentur, Musik für Werbung, Filmvertonung, Recording studio Münster, Music production Germany, Audio post production, Creative sound lab, Sound design Münster"
+      content="Musikstudio Münster, Tonstudio, Sounddesign, Musikproduktion, Mixing, Mastering, Audio Branding, Musikagentur, Filmvertonung"
     />
 
-    <!-- ✅ Автор сайта -->
     <meta name="author" content="Sergiy Grachov" />
 
-    <!-- ✅ FAVICONS -->
-    <!-- ⚠️ Проверь, что все иконки лежат в public/ -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#000000" />
-
-    <!-- ✅ Open Graph (для Facebook, LinkedIn и мессенджеров) -->
     <meta
       property="og:title"
       content="TLSG Studio – Musik- & Sounddesign Münster"
@@ -53,13 +41,11 @@
       property="og:description"
       content="Professionelles Musik- und Sounddesign-Studio in Münster. Musikproduktion, Mixing, Mastering und Komposition für Marken, Film und Werbung."
     />
-    <!-- ⚠️ Абсолютный путь нужен, чтобы изображение подгружалось при шаринге -->
     <meta property="og:image" content="https://tlsglabel.com/SL_logo.png" />
     <meta property="og:url" content="https://tlsglabel.com" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
-
-    <!-- ✅ Twitter Card (если будут соцсети или интеграции) -->
+    <meta property="og:site_name" content="TLSG Studio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -71,10 +57,8 @@
     />
     <meta name="twitter:image" content="https://tlsglabel.com/SL_logo.png" />
 
-    <!-- ✅ CANONICAL (основной URL страницы) -->
     <link rel="canonical" href="https://tlsglabel.com/" />
 
-    <!-- ✅ Structured Data (структурированные данные для Google) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -83,7 +67,7 @@
         "url": "https://tlsglabel.com",
         "logo": "https://tlsglabel.com/SL_logo.png",
         "image": "https://tlsglabel.com/SL_logo.png",
-        "description": "TLSG Studio – kreatives Musik- und Sounddesign-Labor in Münster. Professionelle Audioproduktion, Mixing, Mastering und Musikkomposition. Also known as recording studio Münster and music production Germany.",
+        "description": "TLSG Studio – kreatives Musik- und Sounddesign-Labor in Münster. Professionelle Audioproduktion, Mixing, Mastering und Musikkomposition.",
         "telephone": "+49 151 25938086",
         "email": "tlsgstudio@gmail.com",
         "address": {
@@ -111,15 +95,17 @@
     </script>
 
     <!-- ✅ GOOGLE SEARCH CONSOLE -->
+
     <meta
       name="google-site-verification"
-      content="PLACEHOLDER_GOOGLE_VERIFICATION_CODE"
+      content="%VITE_GOOGLE_VERIFICATION_CODE%"
     />
 
     <!-- ✅ GOOGLE ANALYTICS -->
+
     <script
       async
-      src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_ANALYTICS_ID"
+      src="https://www.googletagmanager.com/gtag/js?id=%VITE_GOOGLE_ANALYTICS_ID%"
     ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -127,13 +113,15 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-      gtag("config", "G-PLACEHOLDER_ANALYTICS_ID");
+      gtag("config", "%VITE_GOOGLE_ANALYTICS_ID%");
     </script>
 
-    <!-- 🟡 ДОПОЛНИТЕЛЬНЫЕ ПОДСКАЗКИ -->
-    <!-- 🔸 После деплоя обязательно добавь сайт в Google Search Console -->
-    <!-- 🔸 Когда появятся соцсети — замени ссылки в блоке "sameAs" -->
-    <!-- 🔸 Можно добавить Open Graph для отдельных страниц (например, "Über uns", "Kontakt") -->
+    <!-- 🟡 ПОДСКАЗКИ -->
+    <!-- После деплоя:
+         1️⃣ Вставь реальные ключи в файл .env (см. ниже).
+         2️⃣ Убедись, что они начинаются с VITE_.
+         3️⃣ При билде Vite автоматически заменит %...% на реальные значения.
+    -->
   </head>
 
   <body>
