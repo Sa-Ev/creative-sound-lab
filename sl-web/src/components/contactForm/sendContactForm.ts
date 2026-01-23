@@ -17,14 +17,21 @@ export const sendContactForm = async (data: ContactFormPayload) => {
       {headers: {"Content-Type": "application/json"}},
     );
 
-    return response.data;
-  } catch (err: unknown) {
-    let message = "Unbekannter Fehler beim Senden.";
-    if (axios.isAxiosError(err)) {
-      message = err.response?.data?.error || err.message || message;
-    } else if (err instanceof Error) {
-      message = err.message;
+    if (response.data?.success === false) {
+      return {
+        success: false,
+        errorCode: response.data.errorCode || "SERVER_ERROR",
+      };
     }
-    throw new Error(message);
+
+    return {success: true, data: response.data};
+  } catch (err: unknown) {
+    let errorCode = "UNKNOWN_ERROR";
+
+    if (axios.isAxiosError(err)) {
+      errorCode = err.response?.data?.errorCode || "NETWORK_ERROR";
+    }
+
+    return {success: false, errorCode};
   }
 };

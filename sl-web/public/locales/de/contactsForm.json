@@ -27,11 +27,14 @@
       "Buchung & Events",
       "Release & Distribution Service",
       "Ein anderes Thema"
-    ]
+    ],
+    "success": "Ihre Nachricht wurde erfolgreich gesendet!"
   },
   "errors": {
     "fillAll": "Bitte füllen Sie alle Felder aus.",
     "acceptConsent": "Bitte akzeptieren Sie die Datenschutzerklärung.",
-    "confirmCaptcha": "Bitte bestätigen Sie das CAPTCHA."
+    "confirmCaptcha": "Bitte bestätigen Sie das CAPTCHA.",
+    "network": "Es gibt ein Problem mit der Netzwerkverbindung. Bitte versuchen Sie es später erneut.",
+    "server": "Es ist ein Serverfehler aufgetreten. Bitte versuchen Sie es später erneut."
   }
 }

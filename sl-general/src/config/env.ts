@@ -28,4 +28,6 @@ export const env = cleanEnv(process.env, {
   EMAIL_ADMIN: str(),
   EMAIL_ADMIN_PASS: str(),
   SMTP_SSL_PORT: port(),
+  EMAIL_FROM: str(),
+  RECAPTCHA_SECRET_KEY: str(),
 });

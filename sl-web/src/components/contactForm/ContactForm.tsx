@@ -1,4 +1,4 @@
-import React, {useRef, useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import {useTranslation} from "react-i18next";
 import Select, {SingleValue} from "react-select";
@@ -21,15 +21,50 @@ export function ContactForm() {
   const [accepted, setAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaTime, setCaptchaTime] = useState<number | null>(null);
+
   const [showCaptchaModal, setShowCaptchaModal] = useState(false);
+
+  useEffect(() => {
+    if (successMessage) {
+      const timer = setTimeout(() => {
+        setSuccessMessage(null);
+        // eslint-disable-next-line no-magic-numbers
+      }, 2000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [successMessage]);
+
+  useEffect(() => {
+    if (submitError) {
+      const timer = setTimeout(() => {
+        setSubmitError(null);
+        // eslint-disable-next-line no-magic-numbers
+      }, 5000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [submitError]);
+
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
-  const MESSAGE_LIMIT = 100;
-
+  const MESSAGE_LIMIT = 1000;
   const CONSENT_TEXT = t("form.consent");
-
   const subjects = t("form.subjects", {returnObjects: true}) as string[];
+  // eslint-disable-next-line no-magic-numbers
+  const CAPTCHA_TTL_MS = 2 * 60 * 1000;
+
+  const isCaptchaExpired = () => {
+    if (!captchaToken || !captchaTime) {
+      return true;
+    }
+
+    return Date.now() - captchaTime > CAPTCHA_TTL_MS;
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -44,9 +79,7 @@ export function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const allFieldsFilled = Object.values(formData).every(
-      (v) => v.trim() !== "",
-    );
+    const allFieldsFilled = Object.values(formData).every((v) => v.trim() !== "");
     if (!allFieldsFilled) {
       setSubmitError(t("errors.fillAll"));
 
@@ -61,12 +94,21 @@ export function ContactForm() {
 
     if (!captchaToken) {
       setSubmitError(t("errors.confirmCaptcha"));
+      setShowCaptchaModal(true);
+
+      return;
+    }
+
+    if (isCaptchaExpired()) {
+      setSubmitError(t("errors.confirmCaptcha"));
+      setShowCaptchaModal(true);
 
       return;
     }
 
     setIsSubmitting(true);
     setSubmitError(null);
+    setSuccessMessage(null);
 
     try {
       await sendContactForm({
@@ -78,7 +120,8 @@ export function ContactForm() {
         recaptchaToken: captchaToken,
       });
 
-      alert("OK");
+      setSuccessMessage(t("form.success"));
+
       setFormData({
         firstname: "",
         lastname: "",
@@ -88,23 +131,36 @@ export function ContactForm() {
       });
       setAccepted(false);
       setCaptchaToken(null);
+      setCaptchaTime(null);
       recaptchaRef.current?.reset();
     } catch (err: unknown) {
-      setSubmitError(
-        err instanceof Error
-          ? err.message
-          : "Error",
-      );
+      setSuccessMessage(null);
+
+      const errorCode = (err as { errorCode?: string })?.errorCode;
+
+      switch (errorCode) {
+        case "NETWORK":
+          setSubmitError(t("errors.network"));
+          break;
+
+        case "CAPTCHA":
+          setSubmitError(t("errors.confirmCaptcha"));
+          break;
+
+        case "SERVER":
+          setSubmitError(t("errors.server"));
+          break;
+
+        default:
+          setSubmitError(t("errors.server"));
+      }
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleConsentChange = () => {
-    const allFieldsFilled = Object.values(formData).every(
-      (v) => v.trim() !== "",
-    );
-
+    const allFieldsFilled = Object.values(formData).every((v) => v.trim() !== "");
     if (!allFieldsFilled) {
       setSubmitError(t("errors.fillAll"));
 
@@ -116,11 +172,11 @@ export function ContactForm() {
     setSubmitError(null);
 
     if (newAccepted) {
-      setShowCaptchaModal(true);
+      if (!captchaToken || isCaptchaExpired()) {
+        setShowCaptchaModal(true);
+      }
     } else {
       setShowCaptchaModal(false);
-      setCaptchaToken(null);
-      recaptchaRef.current?.reset();
     }
   };
 
@@ -133,7 +189,6 @@ export function ContactForm() {
         <h2 className={styles.title}>
           {t("form.title")}
         </h2>
-
         <p className={styles.subtitle}>
           {t("form.subtitle")}
           <br />
@@ -188,11 +243,7 @@ export function ContactForm() {
           </label>
           <Select
             options={subjects.map((s) => ({value: s, label: s}))}
-            value={
-              formData.subject
-                ? {value: formData.subject, label: formData.subject}
-                : null
-            }
+            value={formData.subject ? {value: formData.subject, label: formData.subject} : null}
             onChange={handleSelectChange}
             placeholder={t("form.subjectPlaceholder")}
           />
@@ -240,15 +291,20 @@ export function ContactForm() {
           </p>
         )}
 
+        {successMessage && (
+          <p className={styles.success}>
+            {successMessage}
+          </p>
+        )}
+
         <button
           type="submit"
-          disabled={isSubmitting || !captchaToken}
+          disabled={isSubmitting || isCaptchaExpired()}
           className={styles.submitBtn}
         >
-          {isSubmitting
-            ? t("form.sending")
-            : t("form.submit")}
+          {isSubmitting ? t("form.sending") : t("form.submit")}
         </button>
+
       </form>
 
       {showCaptchaModal && (
@@ -256,12 +312,15 @@ export function ContactForm() {
           <div className={styles.modalContent}>
             <ReCAPTCHA
               sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
-              onChange={(token) => {
-                setCaptchaToken(token);
-                setShowCaptchaModal(false);
-                setSubmitError(null);
-              }}
               ref={recaptchaRef}
+              onChange={(token) => {
+                if (token) {
+                  setCaptchaToken(token);
+                  setCaptchaTime(Date.now());
+                  setShowCaptchaModal(false);
+                  setSubmitError(null);
+                }
+              }}
             />
           </div>
         </div>
