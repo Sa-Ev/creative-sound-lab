@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="de" data-lang="de-en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <title>TLSG Studio – Musik- & Sounddesign in Münster</title>
 
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
@@ -15,9 +15,115 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <title>sound-lab</title>
+
+    <meta
+      name="description"
+      content="TLSG Studio – Musik- und Sounddesign-Labor in Münster. Professionelle Aufnahmen, Mixing, Mastering, Komposition, Musikproduktion und Audiomarketing."
+    />
+
+    <meta
+      name="keywords"
+      content="Musikstudio Münster, Tonstudio, Sounddesign, Musikproduktion, Mixing, Mastering, Audio Branding, Musikagentur, Filmvertonung"
+    />
+
+    <meta name="author" content="Sergiy Grachov" />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      property="og:title"
+      content="TLSG Studio – Musik- & Sounddesign Münster"
+    />
+    <meta
+      property="og:description"
+      content="Professionelles Musik- und Sounddesign-Studio in Münster. Musikproduktion, Mixing, Mastering und Komposition für Marken, Film und Werbung."
+    />
+    <meta property="og:image" content="https://tlsglabel.com/SL_logo.png" />
+    <meta property="og:url" content="https://tlsglabel.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="TLSG Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="TLSG Studio – Musik- & Sounddesign Münster"
+    />
+    <meta
+      name="twitter:description"
+      content="Kreatives Studio für Musikproduktion und Sounddesign in Münster. Professionelle Klanggestaltung für Film, Werbung und Marken."
+    />
+    <meta name="twitter:image" content="https://tlsglabel.com/SL_logo.png" />
+
+    <link rel="canonical" href="https://tlsglabel.com/" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "TLSG Studio",
+        "url": "https://tlsglabel.com",
+        "logo": "https://tlsglabel.com/SL_logo.png",
+        "image": "https://tlsglabel.com/SL_logo.png",
+        "description": "TLSG Studio – kreatives Musik- und Sounddesign-Labor in Münster. Professionelle Audioproduktion, Mixing, Mastering und Musikkomposition.",
+        "telephone": "+49 151 25938086",
+        "email": "tlsgstudio@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Münster",
+          "addressCountry": "DE"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Sergiy Grachov",
+          "jobTitle": "Musikproduzent & Komponist"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+49 151 25938086",
+          "contactType": "Kundenservice",
+          "availableLanguage": ["Deutsch", "Englisch"]
+        },
+        "sameAs": [
+          "https://www.instagram.com/",
+          "https://www.facebook.com/",
+          "https://www.youtube.com/"
+        ]
+      }
+    </script>
+
+    <!-- ✅ GOOGLE SEARCH CONSOLE -->
+
+    <meta
+      name="google-site-verification"
+      content="%VITE_GOOGLE_VERIFICATION_CODE%"
+    />
+
+    <!-- ✅ GOOGLE ANALYTICS -->
+
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=%VITE_GOOGLE_ANALYTICS_ID%"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "%VITE_GOOGLE_ANALYTICS_ID%");
+    </script>
+
+    <!-- 🟡 ПОДСКАЗКИ -->
+    <!-- После деплоя:
+         1️⃣ Вставь реальные ключи в файл .env (см. ниже).
+         2️⃣ Убедись, что они начинаются с VITE_.
+         3️⃣ При билде Vite автоматически заменит %...% на реальные значения.
+    -->
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
