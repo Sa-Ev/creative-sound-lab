@@ -6,14 +6,16 @@
   padding-top: $space-6;
   padding-bottom: $space-6;
   color: $color-text-primary;
-  font-family: var(--font-sans);
+  font-family: $font-family-base;
   background-color: $color-background-surface;
 }
 
 .title {
-  font-size: $font-size-md;
-  font-weight: $font-weight-bold;
-  margin-bottom: $space-6;
+  font-family:"Montserrat", san-serif;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-lg;
+  line-height: 48px;
+ letter-spacing: $letter-spacing-md;
   text-align: center;
 }
 
