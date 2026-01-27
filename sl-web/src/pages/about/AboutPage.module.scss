@@ -3,6 +3,14 @@
 
 /* ------------------ Title Section ------------------ */
 
+.aboutPageContainer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
 .titleSection {
   position: relative;
   width: 100%;

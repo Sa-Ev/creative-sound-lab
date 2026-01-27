@@ -10,6 +10,7 @@
   margin-bottom: $about-margin-factor-cart-between-desktop;
   border-radius: $border-radius-l;
   box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
+  overflow: hidden;
 }
 
 .Section2ImageContainer {
@@ -102,7 +103,6 @@
     height: $vh-factor-mobile;
     margin-right: $about-offset-factor-left-right-mobile;
     margin-left: $about-offset-factor-left-right-mobile;
-    overflow-y: auto;
     box-sizing: border-box;
   }
 
