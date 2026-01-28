@@ -1,7 +1,7 @@
 import React from "react";
 import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
-import {Facebook, Instagram, Mail, MessageCircle, Phone} from "lucide-react";
+import {Facebook, Instagram, Linkedin, Mail, Phone, Youtube} from "lucide-react";
 import leftContactFoto from "src/assets/images/left_contact.avif";
 import rightContactFoto from "src/assets/images/right_contact.avif";
 import heroFoto from "src/assets/images/sl_contacts.avif";
@@ -123,27 +123,46 @@ export function ContactsPage () {
 
                     <div className={styles.socialIcons}>
                       <a
-                        href="#"
-                        aria-label="WhatsApp"
-                        className={styles.socialIcon}
-                      >
-                        <MessageCircle />
-                      </a>
-                      <a
-                        href="#"
-                        aria-label="Facebook"
-                        className={styles.socialIcon}
-                      >
-                        <Facebook />
-                      </a>
-                      <a
-                        href="#"
+                        href="https://www.instagram.com/tlsgstudio"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label="Instagram"
                         className={styles.socialIcon}
                       >
                         <Instagram />
                       </a>
+
+                      <a
+                        href="https://www.facebook.com/tlsgstudio"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook"
+                        className={styles.socialIcon}
+                      >
+                        <Facebook />
+                      </a>
+
+                      <a
+                        href="https://www.linkedin.com/groups/16941018/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                        className={styles.socialIcon}
+                      >
+                        <Linkedin />
+                      </a>
+
+                      <a
+                        href="https://www.youtube.com/@tlsg4330"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="YouTube"
+                        className={styles.socialIcon}
+                      >
+                        <Youtube />
+                      </a>
                     </div>
+
                   </div>
                 </div>
               </div>
