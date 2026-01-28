@@ -1,24 +1,24 @@
 @use "src/styles/main" as *;
 
 .section {
-  width: 100%;
+  width: $max-width;
   text-align: center;
   overflow: hidden;
 }
 
 .hero {
-  width: 100%;
+  width: $max-width;
   height: $hero-height-desktop;
   position: relative;
   overflow: hidden;
   margin-bottom: $space-12;
 
-  @media (width <= 768px) {
+  @media (width <= $tablet-width) {
     height: $hero-height-tablet;
     margin-bottom: $space-11;
   }
 
-  @media (width <= 576px) {
+  @media (width <= $mobile-width) {
     height: $hero-height-mobile;
   }
 
@@ -37,7 +37,7 @@
 }
 
 .heroImage {
-  width: 100%;
+  width: $max-width;
   height: 100%;
   object-fit: cover;
   position: relative;
@@ -59,7 +59,7 @@
   vertical-align: middle;
   z-index: $z-floating;
 
-  @media (width <= 768px) {
+  @media (width <= $tablet-width) {
     font-size: $font-size-xl;
   }
 }
@@ -68,15 +68,15 @@
   padding: 0;
 
   @media (width <= 1200px) {
-    padding: 0 120px;
+    padding: 0 $space-14;
   }
 
-  @media (width <= 768px) {
-    padding: 0 40px;
+  @media (width <= $tablet-width) {
+    padding: 0 $space-8;
   }
 
   @media (width <= 425px) {
-    padding: 0 20px;
+    padding: 0 $space-5;
   }
 }
 
@@ -87,21 +87,21 @@
   justify-content: center;
   align-items: stretch;
   border-radius: 16px;
-  margin: 80px auto;
+  margin: $space-12 auto;
   box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
 
   @media (width <= 1000px) {
     flex-direction: column;
     align-items: center;
     max-width: 690px;
-    margin: 60px auto;
+    margin: $space-11 auto;
   }
 }
 
 .leftCart {
-  border-top-left-radius: 16px;
-  border-bottom-left-radius: 16px;
-  max-width: 580px;
+  border-top-left-radius: $border-radius-l;
+  border-bottom-left-radius: $border-radius-l;
+  max-width: $mobile-width;
   height: 850px;
   position: relative;
   display: flex;
@@ -111,9 +111,9 @@
   text-align: center;
   overflow: hidden;
 
-  @media (width <= 768px) {
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+  @media (width <= $tablet-width) {
+    border-top-left-radius: $border-radius-l;
+    border-top-right-radius: $border-radius-l;
     border-bottom-left-radius: 0;
     max-width: 690px;
   }
@@ -122,18 +122,18 @@
 .left_contactImage {
   position: absolute;
   inset: 0;
-  width: 100%;
+  width: $max-width;
   height: 100%;
   object-fit: cover;
   opacity: 0.03;
-  z-index: 1;
+  z-index: $z-content;
 }
 
 .contactFormContainer {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  padding: 24px;
+  z-index: $z-floating;
+  width: $max-width;
+  padding: $space-6;
   max-height: 100%;
   overflow-y: auto;
 }
@@ -142,10 +142,10 @@
   max-width: 540px;
   height: 850px;
   position: relative;
-  border-top-right-radius: 16px;
-  border-bottom-right-radius: 16px;
+  border-top-right-radius: $border-radius-l;
+  border-bottom-right-radius: $border-radius-l;
   overflow: hidden;
-  background: #fff;
+  background: $color-text-primary;
   box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
   display: flex;
   align-items: center;
@@ -153,16 +153,16 @@
 
   @media (width <= 768px) {
     border-top-right-radius: 0;
-    border-bottom-right-radius: 16px;
-    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: $border-radius-l;
+    border-bottom-left-radius: $border-radius-l;
     max-width: 690px;
-    width: 100%;
+    width: $max-width;
     height: 770px;
   }
 }
 
 .contactImage {
-  width: 100%;
+  width: $max-width;
   height: 100%;
   object-fit: cover;
 }
@@ -170,8 +170,8 @@
 .overlayContent {
   position: absolute;
   inset: 0;
-  padding: 24px;
-  color: white;
+  padding: $space-6;
+  color: $color-white-figma;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -185,7 +185,7 @@
   );
 
   @media (width <= 600px) {
-    padding: 16px;
+    padding: $space-4;
   }
 }
 
@@ -202,41 +202,39 @@
   flex-direction: column;
   justify-content: flex-end;
   height: 100%;
-  gap: 24px;
+  gap: $space-6;
 }
 
 .infoBlock {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  width: 100%;
+  gap: $space-7;
+  width: $max-width;
   align-items: center;
 }
 
 .topBlockTitle {
-  font-weight: 600;
+  font-weight: $font-weight-medium;
   font-style: semibold;
-  font-size: 24px;
-  line-height: 36px;
-  letter-spacing: 0%;
+  font-size: $font-size-md;
+  line-height: $line-height-base;
   text-align: center;
-  margin-top: 32px;
+  margin-top: $space-7;
 }
 
 .topBlockText {
-  font-family: Inter, sans-serif;
-  font-weight: 400;
+  font-family: $font-family-base;
+  font-weight: $font-weight-regular;
   font-style: regular;
-  font-size: 14px;
-  line-height: 21px;
-  letter-spacing: 0%;
+  font-size: $font-size-ss;
+  line-height: $line-height-base;
   text-align: center;
-  margin-top: 16px;
+  margin-top: $space-4;
 }
 
 .infoRow {
   display: flex;
-  gap: 16px;
+  gap: $space-4;
 }
 
 .clickable {
@@ -251,45 +249,42 @@
 }
 
 .label {
-  font-family: Inter, sans-serif;
-  font-weight: 500;
+  font-family: $font-family-base;
+  font-weight: $font-weight-normal;
   font-style: medium;
-  font-size: 18px;
-  line-height: 27px;
-  letter-spacing: 0%;
+  font-size: $font-size-sl;
+  line-height: $line-height-base;
   text-align: center;
 }
 
 .value {
-  font-family: Inter, sans-serif;
-  font-weight: 400;
+  font-family: $font-family-base;
+  font-weight: $font-weight-regular;
   font-style: regular;
-  font-size: 14px;
-  line-height: 21px;
-  letter-spacing: 0%;
+  font-size: $font-size-ss;
+  line-height: $line-height-base;
   text-align: center;
 }
 
 .socials {
-  gap: 24px;
+  gap: $space-6;
   max-width: 225px;
 
   .socialText {
-    font-family: Inter, sans-serif;
-    font-weight: 400;
+    font-family: $font-family-base;
+    font-weight: $font-weight-regular;
     font-style: regular;
-    font-size: 18px;
-    line-height: 27px;
-    letter-spacing: 0%;
+    font-size: $font-size-sl;
+    line-height: $line-height-base;
     text-align: center;
   }
 
   .socialIcons {
     display: flex;
-    gap: 8px;
+    gap: $space-2;
 
     .socialIcon {
-      color: white;
+      color: $color-white-figma;
       font-size: 26px;
       transition: opacity 0.2s;
 
