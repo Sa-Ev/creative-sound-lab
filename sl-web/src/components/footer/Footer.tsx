@@ -1,4 +1,5 @@
 import React from "react";
+import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
 import {NavLink} from "react-router-dom";
 import {SiFacebook, SiInstagram} from "@icons-pack/react-simple-icons";
@@ -14,6 +15,16 @@ export function Footer() {
 
   return (
     <footer className={styles.footer}>
+      <Helmet>
+        <title>
+          TLSG Studio – Musik- & Sounddesign Münster
+        </title>
+        <meta
+          name="description"
+          content="TLSG Studio – Kreatives Musik Sounddesign-Studio in Münster. Professionelle Audioproduktion, Mixing Mastering."
+        />
+      </Helmet>
+
       <div className={styles.upperBlock}>
         <div className={styles.container}>
           {/* ===== Left Section ===== */}
@@ -30,10 +41,10 @@ export function Footer() {
               />
             </NavLink>
             <p className={styles.text1}>
-              {translate("text1", {defaultValue: "Your creative agency"})}
+              {translate("text1", {defaultValue: "Ihre kreative Agentur"})}
             </p>
             <p className={styles.text2}>
-              {translate("text2", {defaultValue: "Creating experiences that inspire"})}
+              {translate("text2", {defaultValue: "Wir schaffen Klangerlebnisse, die inspirieren"})}
             </p>
           </div>
 
@@ -106,7 +117,7 @@ export function Footer() {
                   <MessageCircle className={styles.icon} />
                 </a>
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/tlsgstudio"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                   aria-label="Instagram"
@@ -115,7 +126,7 @@ export function Footer() {
                   <SiInstagram className={styles.icon} />
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/tlsgstudio"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                   aria-label="Facebook"
