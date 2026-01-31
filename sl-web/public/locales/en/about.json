@@ -1,4 +1,6 @@
 {
+  "meta_description": "Learn about our mission, core values, and the dedicated team behind TLSG. We provide integrated music, media, and digital solutions.",
+  "title_image_alt": "Portrait of founder Sergiy Grachov in a creative setting.",
   "title": "About Us",
   "undertitle": "who we are",
   "section1": {
@@ -7,7 +9,7 @@
     "underheadding_part1": "Music Producer",
     "underheadding_part2": "Composer",
     "underheadding_part3": "Arranger",
-    "underheadding_bold": "• ",
+    "underheadding_bold": "•",
     "paragraph_part1": "He has worked with international stars, produced TV shows such as ",
     "paragraph_part2": "“The Masked Singer Ukraine” ",
     "paragraph_part3": "and was ",

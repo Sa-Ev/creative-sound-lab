@@ -3,5 +3,7 @@
   "services": "Leistungen",
   "projects": "Künstler",
   "about": "Über uns",
-  "contact": "Kontakt"
+  "contact": "Kontakt",
+  "openMenu": "Menü öffnen",
+  "closeMenu": "Menü schließen"
 }

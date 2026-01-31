@@ -13,11 +13,3 @@ export const getAdminById = async (id: number) => {
     },
   });
 };
-
-// Export const getAdminByEmail = async (email: string) => {
-//   return await prisma.admin.findUnique({where: {email}});
-// };
-
-// export const getAdminByUsername = async (username: string) => {
-//   return await prisma.admin.findUnique({where: {username}});
-// };

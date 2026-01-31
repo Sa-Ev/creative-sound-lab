@@ -1,0 +1,23 @@
+{
+  "logo": "TLSG",
+  "text1": "TLSG – das kreative Labor von Sergiy Grachov",
+  "text2": "Wir verbinden Kunst, Technologie und Inspiration.",
+  "navigation": {
+    "title": "Navigation",
+    "home": "Startseite",
+    "services": "Leistungen",
+    "about": "Über uns",
+    "contacts": "Kontakte"
+  },
+  "legal": {
+    "title": "Rechtliches",
+    "privacy": "Datenschutz",
+    "legalNotice": "Impressum"
+  },
+  "contact": {
+    "title": "Kontakte",
+    "phone": "+49 151 25938806",
+    "email": "tlsgstudio@gmail.com"
+  },
+  "copyright": "TLSG © {{year}} Alle Rechte vorbehalten. Website entwickelt von Webstudio XXX."
+}
