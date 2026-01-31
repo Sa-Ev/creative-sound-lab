@@ -11,7 +11,7 @@
 }
 
 .title {
-  font-family:"Montserrat", sans-serif;
+  font-family: Montserrat, sans-serif;
   font-size: $font-size-lg;
   font-weight: $font-weight-medium;
   line-height: 48px;
@@ -25,14 +25,14 @@
 }
 
 .sectionTitle {
-  font-family:"Montserrat", sans-serif;
+  font-family: Montserrat, sans-serif;
   font-size: $font-size-sm;
   font-weight: $font-weight-bold;
   margin-bottom: $space-3;
 }
 
 .sectionSubtitle {
-  font-family:"Montserrat", sans-serif;
+  font-family: Montserrat, sans-serif;
   font-size: $font-size-sm;
   font-weight: $font-weight-regular;
   margin-bottom: $space-3;
@@ -63,11 +63,13 @@
       color: color.adjust($color-brand-accent, $lightness: -10%);
     }
   }
-  h2, h3 {
-  font-family:"Montserrat", sans-serif;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-regular;
-  margin-bottom: $space-3;
-  line-height: 24px;
-}
+
+  h2,
+  h3 {
+    font-family: Montserrat, sans-serif;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-regular;
+    margin-bottom: $space-3;
+    line-height: 24px;
+  }
 }

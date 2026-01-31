@@ -1,3 +1,297 @@
-.Contacts-page {
-  display: block;
+@use "src/styles/main" as *;
+
+.section {
+  width: $max-width;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero {
+  width: $max-width;
+  height: $hero-height-desktop;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: $space-12;
+
+  @media (width <= $tablet-width) {
+    height: $hero-height-tablet;
+    margin-bottom: $space-11;
+  }
+
+  @media (width <= $mobile-width) {
+    height: $hero-height-mobile;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      183.07deg,
+      rgb($color-background-main, 20%) 76.02%,
+      rgb($color-background-main, 70%) 88.9%,
+      rgb($color-background-main, 95%) 98.69%
+    );
+    z-index: $z-content;
+  }
+}
+
+.heroImage {
+  width: $max-width;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: $z-base;
+}
+
+.heroTitle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: $color-text-primary;
+  font-weight: $font-weight-bold;
+  font-style: bold;
+  font-size: $font-size-xxl;
+  line-height: $line-height-base;
+  letter-spacing: $letter-spacing-md;
+  text-align: center;
+  vertical-align: middle;
+  z-index: $z-floating;
+
+  @media (width <= $tablet-width) {
+    font-size: $font-size-xl;
+  }
+}
+
+.sectionCart {
+  padding: 0;
+
+  @media (width <= 1200px) {
+    padding: 0 $space-14;
+  }
+
+  @media (width <= $tablet-width) {
+    padding: 0 $space-8;
+  }
+
+  @media (width <= 425px) {
+    padding: 0 $space-5;
+  }
+}
+
+.cart {
+  display: flex;
+  max-width: 1120px;
+  min-height: 850px;
+  justify-content: center;
+  align-items: stretch;
+  border-radius: 16px;
+  margin: $space-12 auto;
+  box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
+
+  @media (width <= 1000px) {
+    flex-direction: column;
+    align-items: center;
+    max-width: 690px;
+    margin: $space-11 auto;
+  }
+}
+
+.leftCart {
+  border-top-left-radius: $border-radius-l;
+  border-bottom-left-radius: $border-radius-l;
+  max-width: $mobile-width;
+  height: 850px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+
+  @media (width <= $tablet-width) {
+    border-top-left-radius: $border-radius-l;
+    border-top-right-radius: $border-radius-l;
+    border-bottom-left-radius: 0;
+    max-width: 690px;
+  }
+}
+
+.left_contactImage {
+  position: absolute;
+  inset: 0;
+  width: $max-width;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.03;
+  z-index: $z-content;
+}
+
+.contactFormContainer {
+  position: relative;
+  z-index: $z-floating;
+  width: $max-width;
+  padding: $space-6;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.rightCart {
+  max-width: 540px;
+  height: 850px;
+  position: relative;
+  border-top-right-radius: $border-radius-l;
+  border-bottom-right-radius: $border-radius-l;
+  overflow: hidden;
+  background: $color-text-primary;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (width <= 768px) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: $border-radius-l;
+    border-bottom-left-radius: $border-radius-l;
+    max-width: 690px;
+    width: $max-width;
+    height: 770px;
+  }
+}
+
+.contactImage {
+  width: $max-width;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlayContent {
+  position: absolute;
+  inset: 0;
+  padding: $space-6;
+  color: $color-white-figma;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 80%) 43.27%,
+    rgb(0 0 0 / 90%) 58.17%,
+    #000 71.63%
+  );
+
+  @media (width <= 600px) {
+    padding: $space-4;
+  }
+}
+
+.topBlock,
+.socials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 340px;
+}
+
+.bottomBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  gap: $space-6;
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-7;
+  width: $max-width;
+  align-items: center;
+}
+
+.topBlockTitle {
+  font-weight: $font-weight-medium;
+  font-style: semibold;
+  font-size: $font-size-md;
+  line-height: $line-height-base;
+  text-align: center;
+  margin-top: $space-7;
+}
+
+.topBlockText {
+  font-family: $font-family-base;
+  font-weight: $font-weight-regular;
+  font-style: regular;
+  font-size: $font-size-ss;
+  line-height: $line-height-base;
+  text-align: center;
+  margin-top: $space-4;
+}
+
+.infoRow {
+  display: flex;
+  gap: $space-4;
+}
+
+.clickable {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.7;
+    cursor: pointer;
+  }
+}
+
+.label {
+  font-family: $font-family-base;
+  font-weight: $font-weight-normal;
+  font-style: medium;
+  font-size: $font-size-sl;
+  line-height: $line-height-base;
+  text-align: center;
+}
+
+.value {
+  font-family: $font-family-base;
+  font-weight: $font-weight-regular;
+  font-style: regular;
+  font-size: $font-size-ss;
+  line-height: $line-height-base;
+  text-align: center;
+}
+
+.socials {
+  gap: $space-6;
+  max-width: 225px;
+
+  .socialText {
+    font-family: $font-family-base;
+    font-weight: $font-weight-regular;
+    font-style: regular;
+    font-size: $font-size-sl;
+    line-height: $line-height-base;
+    text-align: center;
+  }
+
+  .socialIcons {
+    display: flex;
+    gap: $space-2;
+
+    .socialIcon {
+      color: $color-white-figma;
+      font-size: 26px;
+      transition: opacity 0.2s;
+      margin: 0 5px;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
 }
