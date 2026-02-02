@@ -1,0 +1,116 @@
+{
+  "heroTitle": "Services",
+  "subtitle": "What we do",
+  "title": "Services",
+  "buttonText": "More",
+  "services": {
+    "tonstudio": {
+      "title": "Recording Studio",
+      "description": "We transform an artist's ideas through recording, mixing, and mastering into a finished audio product.",
+      "links": [
+        {
+          "label": "Recording vocals and instruments / Podcast recording",
+          "url": "/services/tonstudio/recording"
+        },
+        {
+          "label": "Arrangements & music production",
+          "url": "/services/tonstudio/arrangements"
+        },
+        {
+          "label": "Mix & Mastering",
+          "url": "/services/tonstudio/mix-mastering"
+        }
+      ]
+    },
+    "videoproduktion": {
+      "title": "Video Production",
+      "description": "We bring creative ideas to life through professional planning, shooting, and editing.",
+      "links": [
+        {
+          "label": "Music videos and promotional videos",
+          "url": "/services/videoproduktion/music-videos"
+        },
+        {
+          "label": "Content for social media",
+          "url": "/services/videoproduktion/social-media"
+        },
+        {
+          "label": "Mix & Mastering",
+          "url": "/services/videoproduktion/mix-mastering"
+        }
+      ]
+    },
+    "digitalWeb": {
+      "title": "Digital & Web",
+      "description": "We transform an artist's online presence through modern design and digital strategies into a strong brand.",
+      "links": [
+        {
+          "label": "Websites for artists and companies",
+          "url": "/services/digital-web/websites"
+        },
+        {
+          "label": "Design and branding",
+          "url": "/services/digital-web/design-branding"
+        },
+        {
+          "label": "Social media (posts, releases, marketing strategies)",
+          "url": "/services/digital-web/social-media"
+        }
+      ]
+    },
+    "songwriting": {
+      "title": "Songwriting & Special Songs",
+      "description": "We transform personal stories and emotions through tailored songwriting into unique songs.",
+      "links": [
+        {
+          "label": "Custom songs (gifts and singles)",
+          "url": "/services/songwriting/custom-songs"
+        },
+        {
+          "label": "Professional songs for artists",
+          "url": "/services/songwriting/professional-songs"
+        }
+      ]
+    },
+    "buchungEvents": {
+      "title": "Booking & Events",
+      "description": "We bring musical projects to the stage through targeted planning and organization.",
+      "links": [
+        {
+          "label": "Casting artists for events",
+          "url": "/services/buchung-events/casting"
+        },
+        {
+          "label": "Show program organization",
+          "url": "/services/buchung-events/show-programs"
+        },
+        {
+          "label": "Artist management",
+          "url": "/services/buchung-events/artist-management"
+        },
+        {
+          "label": "Project and event production",
+          "url": "/services/buchung-events/production"
+        }
+      ]
+    },
+    "releaseDistribution": {
+      "title": "Release & Distribution Service",
+      "description": "We bring finished productions to the world through strategic release management.",
+      "links": [
+        {
+          "label": "Music videos and promotional videos",
+          "url": "/services/release-distribution/music-videos"
+        },
+        {
+          "label": "Content for social media",
+          "url": "/services/release-distribution/social-media"
+        },
+        {
+          "label": "Post-production, editing, color grading, effects",
+          "url": "/services/release-distribution/post-production"
+        }
+      ]
+    }
+  }
+}

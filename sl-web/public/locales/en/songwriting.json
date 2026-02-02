@@ -1,0 +1,54 @@
+{
+  "breadcrumb": {
+    "home": "Home",
+    "services": "Services",
+    "songwriting": "Songwriting & Special Songs"
+  },
+  "buttonText": "Request",
+  "card1": {
+    "title": "Songs as a Gift for Special Occasions",
+    "text1": "Whether it’s a birthday, anniversary or wedding – we write your very own personal song. For your wife, dad, child or as a surprise from the children for their parents.",
+
+    "list": [
+      "Professional lyrics & music",
+      "Studio recording available",
+      "Completely customized to your wishes"
+    ],
+
+    "priceBold": "Price:",
+    "priceText": "from 500 Euro",
+
+    "closingBold": "An unforgettable gift that lasts forever.",
+    "closingText": "As a special extra, you will receive a small video as a gift – offering insights into how your song was recorded and produced."
+  },
+
+  "card2": {
+    "title": "Professional Song for Artists",
+    "text1": "Want to launch your career as a singer? Then you need a professional hit that everyone can sing along to. We develop your song entirely in-house – from the first idea through lyrics and arrangement to recording, mixing & mastering.",
+
+    "list": [
+      "Individually tailored to your voice, style & image",
+      "100% of the rights stay with you",
+      "Songwriting, production & mastering – full service"
+    ],
+
+    "text2": "A tailor-made song that makes you stand out as an artist.",
+
+    "howTitle": "How does it work?",
+
+    "steps": [
+      {
+        "title": "Consultation –",
+        "text": "We talk about your goals, voice & style."
+      },
+      {
+        "title": "Songwriting –",
+        "text": "Idea, lyrics & arrangement are created."
+      },
+      {
+        "title": "Production –",
+        "text": "Recording, mixing & mastering – your hit is ready."
+      }
+    ]
+  }
+}

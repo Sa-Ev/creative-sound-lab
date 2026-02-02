@@ -1,0 +1,19 @@
+@use "src/styles/mixins" as mixin;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; // ⭐ ВАЖНО
+  gap: 48px;
+}
+
+.text {
+  white-space: pre-line;
+}
+
+.breadcrumb {
+  align-self: flex-start;
+  margin-bottom: 32px;
+  font-size: 0.875rem;
+  color: #666;
+}
