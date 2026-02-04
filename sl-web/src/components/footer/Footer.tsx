@@ -2,8 +2,7 @@ import React from "react";
 import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
 import {NavLink} from "react-router-dom";
-import {SiFacebook, SiInstagram} from "@icons-pack/react-simple-icons";
-import {MessageCircle} from "lucide-react";
+import {SiFacebook, SiInstagram, SiWhatsapp} from "@icons-pack/react-simple-icons";
 import {buildPath} from "src/routes/routes";
 import styles from "src/components/footer/Footer.module.scss";
 
@@ -108,13 +107,13 @@ export function Footer() {
               {/* Social Links */}
               <div className={styles.socials}>
                 <a
-                  href="https://wa.me/"
+                  href="https://wa.me/4915125938806"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                   aria-label="WhatsApp"
                   className={styles.socialLink}
                 >
-                  <MessageCircle className={styles.icon} />
+                  <SiWhatsapp className={styles.icon} />
                 </a>
                 <a
                   href="https://www.instagram.com/tlsgstudio"
