@@ -362,7 +362,7 @@ $controls-total-width: controls-width(
 );
 
 // -----------------feedback-card----------------//
-
+$card-author-title-height: 100;
 $card-margin-desktop: 24;
 $card-margin-tablet: 8;
 $card-margin-mobile: 8;
@@ -485,6 +485,7 @@ $card-margin-desktop-factor: vw($card-margin-desktop, $desktop-width);
 $card-height-desktop-factor: vw($card-height-desktop, $desktop-width);
 $card-width-desktop-factor: vw($card-width-desktop, $desktop-width);
 $card-header-margin-factor: vw($card-header-margin, $desktop-width);
+$card-author-title-height-factor: vw($card-author-title-height, $desktop-width);
 $partner-margin-top-desktop-factor: vw(
   $partner-margin-top-desktop,
   $desktop-width

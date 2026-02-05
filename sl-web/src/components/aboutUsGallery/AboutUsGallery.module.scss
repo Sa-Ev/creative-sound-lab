@@ -27,7 +27,6 @@
   object-fit: cover;
   width: auto;
   height: 100%;
-  object-position: 20% 20%;
   transform: scale(1.012) translateX(10%);
 }
 
@@ -135,6 +134,7 @@
       height: 100%;
       width: 100%;
       object-fit: cover;
+      object-position: 20% 20%;
       transform: scale(1.003) translateX(1%);
     }
   }
