@@ -96,18 +96,12 @@
   }
 }
 
-.readMoreBtn {
-  color: $color-text-secondary;
-  cursor: pointer;
-  background-color: color-text-primary;
-  margin-top: 20px;
-}
-
+.readMoreBtn,
 .readLessBtn {
   color: $color-text-secondary;
-  cursor: pointer;
-  background-color: color-text-primary;
+  background-color: transparent;
   margin-top: 20px;
+  border-color: transparent;
 }
 
 /* ------------------ Media Queries ------------------ */

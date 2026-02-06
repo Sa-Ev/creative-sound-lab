@@ -25,13 +25,12 @@
     "makarovLogoAlt": "Makarov Studios Logo",
     "makarovTextAlt": "Makarov Studios Text",
     "linkDescription": "Zur Webseite von Makarov Studios"
- 
   },
 
   "undertitle1": "was wir tun",
   "undertitle2": "Leistungen",
   "undertitle3": "Kundenbewertungen",
   "undertitle4": "Was unsere Kunden über uns sagen",
-   "read_more": "Mehr anzeigen",
+  "read_more": "Mehr anzeigen",
   "read_less": "Weniger anzeigen"
 }
