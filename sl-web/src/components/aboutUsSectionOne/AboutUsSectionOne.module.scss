@@ -10,17 +10,19 @@
   margin-bottom: $about-margin-factor-cart-between-desktop;
   border-radius: $border-radius-l;
   box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
+  overflow: hidden;
 }
 
 .Section1ImageContainer {
   height: 100%;
-  width: 60%;
+  width: 48%;
 }
 
 .Section1Image {
   border-radius: $border-radius-l 0 0 $border-radius-l;
-  width: auto;
+  width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .Section1Content {
@@ -29,7 +31,8 @@
 
   @include inter-font-feature;
 
-  flex: 1 1 60%;
+  color: $color-text-artistpage;
+  flex: 1;
   overflow-wrap: break-word;
   margin: $about-cart-margin-factor-desktop;
   position: relative;
@@ -49,7 +52,6 @@
 
 .Section1TitleText {
   .Section1TitleTexth1 {
-    font-style: normal;
     font-size: $font-s-factor;
     margin-bottom: $about-between-text-margin-factor-l-desktop;
     font-weight: $font-weight-medium;
@@ -66,18 +68,26 @@
     font-weight: $font-weight-regular;
     line-height: 27px;
     margin-bottom: $about-between-text-margin-factor-l-desktop;
-    word-spacing: 0.5em;
   }
 }
 
-.Section1Text {
+.Section1Paragraph {
   font-family: Inter, sans-serif;
 
   @include inter-font-feature;
 
   font-size: $font-sm-factor;
-  font-style: normal;
   font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+.Section1ParagraphBold {
+  font-family: Inter, sans-serif;
+
+  @include inter-font-feature;
+
+  font-size: $font-sm-factor;
+  font-weight: $font-weight-bold;
   line-height: $line-height-base;
 }
 
@@ -92,30 +102,32 @@
   }
 
   .Section1ImageContainer {
-    height: 100%;
-    width: 63%;
+    width: 49%;
   }
 
   .Section1Content {
     margin: $about-cart-margin-factor-tablet;
   }
 
-  .Section1TitleTexth1 {
+  .Section1TitleText {
+    .Section1TitleTexth1 {
+      font-size: $font-ss-factor-tablet;
+    }
+
+    .Section1TitleTexth2 {
+      font-size: $font-sm-factor-tablet;
+    }
+
+    .Section1TitleTexth3 {
+      font-size: $font-ss-factor-tablet;
+    }
+  }
+
+  .Section1Paragraph {
     font-size: $font-ss-factor-tablet;
-    margin-bottom: $about-between-text-margin-factor-l-tablet;
   }
 
-  .Section1TitleTexth2 {
-    font-size: $font-sm-factor-tablet;
-    margin-bottom: $about-between-text-margin-factor-m-tablet;
-  }
-
-  .Section1TitleTexth3 {
-    font-size: $font-ss-factor-tablet;
-    margin-bottom: $about-between-text-margin-factor-l-tablet;
-  }
-
-  .Section1Text {
+  .Section1ParagraphBold {
     font-size: $font-ss-factor-tablet;
   }
 }
@@ -125,56 +137,48 @@
 @include respond(sm) {
   .Section1 {
     flex-direction: column;
-    height: 100%;
-    margin-right: $about-offset-factor-left-right-mobile;
-    margin-left: $about-offset-factor-left-right-mobile;
-    margin-bottom: $about-margin-cart-between-mobile-factor;
-    overflow-y: auto;
-    box-sizing: border-box;
+    height: 504px;
+    min-height: 100%;
+    margin: 0 $about-offset-factor-left-right-mobile
+      $about-margin-cart-between-mobile-factor;
   }
 
   .Section1ImageContainer {
-    flex-basis: auto;
     width: 100%;
+    height: 56%;
 
     .Section1Image {
-      width: 100%;
-      object-position: center center;
-      border-radius: 0;
       border-radius: $border-radius-l $border-radius-l 0 0;
     }
   }
 
   .Section1Content {
-    flex-basis: 100%;
     margin: $about-cart-margin-factor-mobile;
-    padding-top: 0;
-    line-height: 21px;
 
     .Section1TitleText {
       .Section1TitleTexth1 {
         font-size: $font-ss-factor-mobile;
-        margin-bottom: $about-between-text-margin-factor-l-mobile;
       }
 
       .Section1TitleTexth2 {
         font-size: $font-sm-factor-mobile;
-        margin-bottom: $about-between-text-margin-factor-m-mobile;
-        height: 18px;
+        height: auto;
       }
 
       .Section1TitleTexth3 {
         font-size: $font-ss-factor-mobile;
-        font-weight: $font-weight-regular;
-        line-height: 27px;
-        margin-bottom: $about-between-text-margin-factor-l-mobile;
-        height: auto;
-        align-items: center;
+        line-height: 22px;
       }
+    }
 
-      .Section1Text {
-        font-size: $font-s-factor-mobile;
-      }
+    .Section1Paragraph {
+      font-size: $font-s-factor-mobile;
+      font-weight: $font-weight-regular;
+    }
+
+    .Section1ParagraphBold {
+      font-size: $font-s-factor-mobile;
+      font-weight: $font-weight-regular;
     }
   }
 }

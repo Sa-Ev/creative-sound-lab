@@ -362,7 +362,7 @@ $controls-total-width: controls-width(
 );
 
 // -----------------feedback-card----------------//
-
+$card-author-title-height: 100;
 $card-margin-desktop: 24;
 $card-margin-tablet: 8;
 $card-margin-mobile: 8;
@@ -413,10 +413,12 @@ $absolut-font-size-xl: 60;
 $absolut-font-size-l: 50;
 $absolut-font-size-ml: 40;
 
-// ============================================
-// CALCULATED VALUES: DESKTOP
-// ============================================
+@function vw($px-value, $layout-width) {
+  @return math.div($px-value, $layout-width) * 100vw;
+}
 
+// =====================================================================
+// CALCULATED VALUES: DESKTOP
 $hero-title-padding-top-desktop-factor: vw(
   $hero-title-padding-top-desktop,
   $desktop-width
@@ -483,6 +485,7 @@ $card-margin-desktop-factor: vw($card-margin-desktop, $desktop-width);
 $card-height-desktop-factor: vw($card-height-desktop, $desktop-width);
 $card-width-desktop-factor: vw($card-width-desktop, $desktop-width);
 $card-header-margin-factor: vw($card-header-margin, $desktop-width);
+$card-author-title-height-factor: vw($card-author-title-height, $desktop-width);
 $partner-margin-top-desktop-factor: vw(
   $partner-margin-top-desktop,
   $desktop-width
@@ -865,3 +868,4 @@ $gallery-margin-left-right-mobile-factor: vw(
   $mobile-width
 );
 $gallery-gap-mobile-factor: vw($gallery-gap-mobile, $mobile-width);
+$font-weight-unbold: 300;

@@ -2,7 +2,7 @@ import {ReactNode, useEffect, useRef, useState} from "react";
 import styles from "src/components/revealWrapper/RevealWrapper.module.scss";
 
 type Direction = "left" | "right" | "top" | "bottom";
-
+const thresholdDefault = 0.1;
 interface RevealWrapperProps {
   children: ReactNode;
   direction?: Direction;
@@ -10,11 +10,10 @@ interface RevealWrapperProps {
   rootMargin?: string;
 }
 
-const LIMIT = 0.1;
 export function RevealWrapper({
   children,
   direction = "left",
-  threshold = LIMIT,
+  threshold = thresholdDefault,
   rootMargin = "0px",
 }: RevealWrapperProps) {
   const ref = useRef<HTMLDivElement | null>(null);

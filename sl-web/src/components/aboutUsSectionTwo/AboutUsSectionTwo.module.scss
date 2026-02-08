@@ -9,7 +9,8 @@
   margin-left: $about-offset-factor-left-right-desktop;
   margin-bottom: $about-margin-factor-cart-between-desktop;
   border-radius: $border-radius-l;
-  box-shadow: 0 1px 15px #2f2f2f;
+  box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
+  overflow: hidden;
 }
 
 .Section2ImageContainer {
@@ -29,6 +30,7 @@
 
   @include inter-font-feature;
 
+  color: $color-text-artistpage;
   flex: 1 1 60%;
   overflow-wrap: break-word;
   margin: $about-cart-margin-factor-desktop;
@@ -102,7 +104,6 @@
     height: $vh-factor-mobile;
     margin-right: $about-offset-factor-left-right-mobile;
     margin-left: $about-offset-factor-left-right-mobile;
-    overflow-y: auto;
     box-sizing: border-box;
   }
 
@@ -130,9 +131,9 @@
       font-size: $font-ss-factor-mobile;
       margin-bottom: $about-between-text-margin-factor-l-mobile;
     }
-  }
 
-  .Section2Text {
-    font-size: $font-s-factor-mobile;
+    .Section2Text {
+      font-size: $font-s-factor-mobile;
+    }
   }
 }

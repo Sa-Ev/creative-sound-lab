@@ -1,11 +1,9 @@
-import React, {ReactNode, useEffect, useRef, useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import styles from "src/components/explodeInWrapper/ExplodeInWrapper.module.scss";
-
 interface ExplodeInWrapperProps {
-  children: ReactNode;
+  children: React.ReactNode;
   delay?: number;
 }
-
 export function ExplodeInWrapper({children, delay = 0}: ExplodeInWrapperProps) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
