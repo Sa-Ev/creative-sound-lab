@@ -383,7 +383,11 @@ $card-photo-margin-bottom-tablet: 8;
 $card-photo-margin-bottom-mobile: 8;
 $card-photo-padding: 10;
 $card-author-title-margin-top: 5;
-$card-raiting-margin-top: 8;
+$card-raiting-margin-bottom: 16;
+$card-raiting-height: 16;
+$card-info-minsize-desktop: 100;
+$card-info-minsize-tablet: 140;
+$card-info-minsize-mobile: 160;
 
 // -------------------partners------------------//
 $partner-margin-top-desktop: 60;
@@ -480,12 +484,20 @@ $card-author-title-margin-top-factor: vw(
   $card-author-title-margin-top,
   $desktop-width
 );
-$card-raiting-margin-top-factor: vw($card-raiting-margin-top, $desktop-width);
+$card-raiting-margin-bottom-factor-desktop: vw(
+  $card-raiting-margin-bottom,
+  $desktop-width
+);
 $card-margin-desktop-factor: vw($card-margin-desktop, $desktop-width);
 $card-height-desktop-factor: vw($card-height-desktop, $desktop-width);
 $card-width-desktop-factor: vw($card-width-desktop, $desktop-width);
 $card-header-margin-factor: vw($card-header-margin, $desktop-width);
 $card-author-title-height-factor: vw($card-author-title-height, $desktop-width);
+$card-raiting-height-factor-desktop: vw($card-raiting-height, $desktop-width);
+$card-info-minsize-desktop-factor: vw(
+  $card-info-minsize-desktop,
+  $desktop-width
+);
 $partner-margin-top-desktop-factor: vw(
   $partner-margin-top-desktop,
   $desktop-width
@@ -646,6 +658,12 @@ $card-photo-margin-bottom-factor-tablet: vw(
 );
 $arrow-icon-size-factor-tablet: vw($arrow-icon-size, $tablet-width);
 $scroll-button-size-factor-tablet: vw($scroll-button-size, $tablet-width);
+$card-raiting-height-factor-tablet: vw($card-raiting-height, $tablet-width);
+$card-raiting-margin-bottom-factor-tablet: vw(
+  $card-raiting-margin-bottom,
+  $tablet-width
+);
+$card-info-minsize-tablet-factor: vw($card-info-minsize-tablet, $tablet-width);
 $partner-logo-image-size-tablet-factor: vw(
   $partner-logo-image-size-tablet,
   $tablet-width
@@ -801,6 +819,12 @@ $card-photo-margin-bottom-factor-mobile: vw(
   $card-photo-margin-bottom-mobile,
   $mobile-width
 );
+$card-raiting-height-factor-mobile: vw($card-raiting-height, $mobile-width);
+$card-raiting-margin-bottom-factor-mobile: vw(
+  $card-raiting-margin-bottom,
+  $mobile-width
+);
+$card-info-minsize-mobile-factor: vw($card-info-minsize-mobile, $mobile-width);
 $partner-logo-image-size-mobile-factor: vw(
   $partner-logo-image-size-mobile,
   $mobile-width

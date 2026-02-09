@@ -28,21 +28,16 @@ export function AboutUsSectionOne() {
             {translate("section1.headding2")}
           </div>
           <div className={styles.Section1TitleTexth3}>
-            <strong>
+            <strong className={styles.dividerFirst}>
               {translate("section1.underheadding_bold")}
-              {" "}
             </strong>
             {translate("section1.underheadding_part1")}
             <strong className={styles.divider}>
-              {" "}
               {translate("section1.underheadding_bold")}
-              {" "}
             </strong>
             {translate("section1.underheadding_part2")}
             <strong className={styles.divider}>
-              {" "}
               {translate("section1.underheadding_bold")}
-              {" "}
             </strong>
             {translate("section1.underheadding_part3")}
           </div>
@@ -51,17 +46,17 @@ export function AboutUsSectionOne() {
         <div className={styles.Section1Text}>
           <p className={styles.Section1Paragraph}>
             {translate("section1.paragraph_part1")}
-            <strong className={styles.Section1ParagraphBold}>
+            <span className={styles.Section1ParagraphBold}>
               {translate("section1.paragraph_part2")}
-            </strong>
+            </span>
             {translate("section1.paragraph_part3")}
-            <strong className={styles.Section1ParagraphBold}>
+            <span className={styles.Section1ParagraphBold}>
               {translate("section1.paragraph_part4")}
-            </strong>
+            </span>
             {translate("section1.paragraph_part5")}
-            <strong className={styles.Section1Paragraph}>
+            <span className={styles.Section1ParagraphBold}>
               {translate("section1.paragraph_part6")}
-            </strong>
+            </span>
             {translate("section1.paragraph_part7")}
           </p>
         </div>
