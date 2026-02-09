@@ -2,15 +2,19 @@
 @use "src/styles/variables" as *;
 @use "sass:color" as color;
 
+/* =====================
+   BASE (desktop ≥ 1033)
+   ===================== */
+
 .card {
   display: flex;
-  width: min(1125px, 100%);
+  width: min(1125px, 78.125vw);
   height: 451px;
   background-color: #fff;
   box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
   border-radius: 16px;
   overflow: hidden;
-  margin: 40px auto;
+  margin: 0;
 }
 
 .imageWrapper {
@@ -38,7 +42,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 27px;
+  padding: 24px;
   flex: 1;
   height: 451px;
   z-index: 1;
@@ -60,27 +64,27 @@
 .text {
   display: flex;
   flex-direction: column;
-  gap: 16px;
 
   h3 {
     white-space: pre-line;
     font-family: Montserrat, sans-serif;
     font-size: 32px;
     font-weight: 600;
-    line-height: 48px;
+    line-height: 1.5;
     letter-spacing: 0.02em;
     margin: 0;
+    padding-bottom: 16px;
     color: #111212;
   }
 
-  .subtitle {
-    font-family: Inter, sans-serif;
-    font-weight: 500;
-    font-size: 18px;
-    line-height: 27px;
-    color: #444;
-    margin: 0 0 8px;
-  }
+  // .subtitle {
+  //   font-family: Inter, sans-serif;
+  //   font-weight: 500;
+  //   font-size: 18px;
+  //   line-height: 27px;
+  //   color: #444;
+  //   margin: 0 0 8px;
+  // }
 
   .description {
     font-family: Inter, sans-serif;
@@ -89,7 +93,8 @@
     line-height: 1.5;
     letter-spacing: 0;
     color: #494949;
-    margin-bottom: 32px;
+    padding-bottom: 32px;
+    margin: 0;
   }
 }
 
@@ -105,9 +110,10 @@
     line-height: 1.5;
     letter-spacing: 0;
     color: #1c4ca7;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
+    text-decoration: underline solid 1px;
+
+    // text-decoration-thickness: 1px;
+    text-underline-offset: 0.1em;
     text-decoration-skip-ink: auto;
     background: none;
     transition: color 0.2s ease;
@@ -153,55 +159,48 @@
 
 @media (width <= 1440px) {
   .card {
-    height: 451px;
-    width: 95%;
+    // height: 451px;
+    width: 85%;
   }
 
   .imageWrapper {
     flex: 0 0 47.7%;
     height: auto;
 
-    img {
-      border-radius: 16px 0 0 16px;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    // img {
+    //   border-radius: 16px 0 0 16px;
+    //   width: 100%;
+    //   height: 100%;
+    //   object-fit: cover;
+    // }
   }
 
   .content {
-    display: flex;
-    flex-direction: column;
+    // display: flex;
+    // flex-direction: column;
+    // flex: 0 0 52.3%;
     flex: 0 0 52.3%;
-    padding: 18px;
     height: auto;
 
-    &::before {
-      border-radius: 0 16px 16px 0;
-    }
+    // &::before {
+    //   border-radius: 0 16px 16px 0;
+    // }
   }
 
-  .text h3 {
-    font-size: 18px;
-    font-family: Montserrat, sans-serif;
-    line-height: 27px;
-    letter-spacing: 0;
-    margin: 0;
-    color: #111212;
-  }
+  // .text {
 
-  .subtitle {
-    font-size: 18px;
-  }
+  //   h3 {
+  //      font-size: clamp(18px, 1.85vw, 32px);
+  //      }
+  // }
 
-  .description {
-    font-size: 12px;
-    line-height: 1.5;
-  }
+  // .subtitle {
+  //   font-size: 18px;
+  // }
 
-  .links .linkItem {
-    font-size: 12px;
-  }
+  // .links .linkItem {
+  //   font-size: 18px;
+  // }
 
   .button {
     position: relative;
@@ -212,11 +211,99 @@
   }
 }
 
+@media (width >= 769px) and (width <= 1032px) {
+  .card {
+    height: auto;
+    align-items: stretch;
+  }
+
+  .imageWrapper {
+    flex: 0 0 48%;
+    height: auto;
+    aspect-ratio: 6 / 5; // подбери при желании
+  }
+
+  .imageWrapper img {
+    // width: 100%;
+    // height: 100%;
+    // object-fit: cover;
+    object-position: center top;
+  }
+
+  .content {
+    height: auto;
+    padding: clamp(16px, 2.2vw, 24px);
+  }
+
+  .text {
+    h3 {
+      font-size: clamp(20px, 2.6vw, 28px);
+      padding-bottom: clamp(8px, 1.5vw, 16px);
+    }
+
+    .description {
+      font-size: clamp(14px, 1.8vw, 16px);
+      padding-bottom: clamp(16px, 2vw, 24px);
+    }
+  }
+
+  .links {
+    gap: clamp(8px, 1.5vw, 16px);
+
+    .linkItem {
+      font-size: clamp(14px, 1.8vw, 16px);
+
+      // padding-left: 1em;
+
+      &::before {
+        left: 4px;
+      }
+    }
+  }
+}
+
+@media (width <= 768px) {
+  .card {
+    height: 281px;
+    width: 90%;
+  }
+
+  .content {
+    padding: 16px;
+
+    // height: auto;
+  }
+
+  .text {
+    h3 {
+      font-size: 18px;
+      font-family: Inter, sans-serif;
+      line-height: 1.5;
+      letter-spacing: 0;
+      padding-bottom: 8px;
+      color: #111212;
+    }
+
+    .description {
+      font-size: 12px;
+      padding-bottom: 16px;
+    }
+  }
+
+  .links {
+    gap: 8px;
+
+    .linkItem {
+      font-size: 12px;
+    }
+  }
+}
+
 @media (width <= 576px) {
   .card {
-    flex-direction: column !important;
+    flex-direction: column;
     height: auto;
-    width: 100%;
+    width: 78%;
     border-radius: 16px;
     margin: 24px auto;
   }
@@ -228,9 +315,9 @@
     border-radius: 16px 16px 0 0 !important;
 
     img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      // width: 100%;
+      // height: 100%;
+      // object-fit: cover;
       border-radius: inherit !important;
     }
   }
@@ -239,13 +326,9 @@
     width: 100%;
     aspect-ratio: 450 / 281;
     border-radius: 0 0 16px 16px;
-    padding: 21px;
-    display: flex;
-    flex-direction: column;
-  }
 
-  .text {
-    gap: 12px;
+    // display: flex;
+    // flex-direction: column;
   }
 
   .subtitle {
@@ -254,18 +337,27 @@
 
   .description {
     font-size: 14px;
-    line-height: 1.5;
   }
 
-  .links .linkItem {
-    font-size: 14px;
+  .links {
+    .linkItem {
+      font-size: 14px;
+    }
   }
 
   .button {
-    position: relative;
-    bottom: unset;
-    right: unset;
-    margin-top: auto;
-    align-self: flex-end;
+    // position: relative;
+    // bottom: unset;
+    // right: unset;
+    // margin-top: auto;
+    // align-self: flex-end;
+    // font-size: clamp(14px, 1.8vw, 16px);
+    // width: clamp(110px, 14vw, 139px);
+    // height: 36px;
+    // padding: 6px 12px;
+    font-size: 14px;
+    width: 120px;
+    height: 36px;
+    padding: 6px 12px;
   }
 }

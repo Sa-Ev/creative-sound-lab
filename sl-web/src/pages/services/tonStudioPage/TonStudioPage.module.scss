@@ -24,7 +24,7 @@
   gap: 8px;
   align-self: flex-start;
   margin-top: 40px;
-  margin-left: 254px;
+  margin-left: 0;
 
   // margin-top: 152px;
   // margin-left: 40px;
@@ -48,9 +48,9 @@
 .breadcrumbSeparator {
   /* Safari, iOS */
 
- /* Firefox */
+  /* Firefox */
 
- /* Edge (legacy) */
+  /* Edge (legacy) */
   user-select: none; /* Modern browsers */
   width: 24px;
 }
@@ -68,40 +68,17 @@
   display: none;
 }
 
-/* ---------- ≤ 1200px ---------- */
-
-/* ============================= */
-
-/* ========= DESKTOP ========= */
-
-/* ============================= */
-// .container {
-//   display: flex;
-//   flex-direction: column;
-//   align-items: center;
-//   gap: 48px;
-//   padding: 0 152px;
-//   padding-bottom: 80px;
-// }
-
-/* Breadcrumbs — базовое состояние */
-// .breadcrumbs {
-//   align-self: flex-start;
-//   margin-top: 40px;
-//   margin-left: 254px;
-// }
-
-/* ============================= */
-
-/* ========= TABLET (≤768) ===== */
-
-/* ============================= */
 @media (width <= 768px) and (width >= 576px) {
   .container {
     align-items: stretch; /* карточки на всю ширину */
-    padding: 0 40px; /* ⬅️➡️ как в макете */
+    // padding: 0 40px;
+
+    /* ⬅️➡️ как в макете */
     gap: 40px; /* ✅ расстояние между карточками */
-    padding-bottom: 60px; /* ✅ от последней карточки до футера */
+    // padding-bottom: 60px;
+
+    /* ✅ от последней карточки до футера */
+    padding: 0 152px 80px;
   }
 
   .breadcrumbs {
@@ -110,7 +87,7 @@
     gap: 8px;
     margin-top: 34px;
     margin-bottom: 32px;
-    margin-left: 0; /* ❗ убираем десктопный сдвиг */
+    margin-left: 0;
     align-self: flex-start;
   }
 }
@@ -122,8 +99,7 @@
 /* ============================= */
 @media (width <= 578px) {
   .container {
-    padding: 0 63px;
-    padding-bottom: 60px;
+    padding: 0 63px 60px;
   }
 
   .breadcrumbs {
@@ -156,11 +132,6 @@
   }
 
   .mobileTitle {
-    width: 426px; /* поле для текста */
-    height: 21px;
-    text-align: center; /* по центру */
-    font-family: Inter, sans-serif;
-    font-size: 14px;
     font-weight: 500;
     color: #111212;
   }

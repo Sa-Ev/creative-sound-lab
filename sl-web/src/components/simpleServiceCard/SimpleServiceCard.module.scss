@@ -131,6 +131,12 @@ ul {
 /* ================= MEDIA > 768px ================= */
 
 @media (width <= 768px) {
+  .card {
+    width: min(688px, 100%);
+
+    // overflow: hidden;
+  }
+
   .title {
     font-size: 18px;
   }

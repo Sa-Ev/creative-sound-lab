@@ -15,6 +15,7 @@ import {BookArtistPage} from "src/pages/bookArtist/BookArtistPage";
 import {ContactsPage} from "src/pages/contacts/ContactsPage";
 import {HomePage} from "src/pages/homepage/Homepage";
 import {LegalNoticePage} from "src/pages/legal/LegalNoticePage";
+import {NotFoundPage} from "src/pages/notfound/NotFoundPage";
 import {PrivacyPolicyPage} from "src/pages/privacy/PrivacyPolicyPage";
 import {ReviewsPage} from "src/pages/reviews/ReviewsPage";
 import {BookingEventsPage} from "src/pages/services/bookingEventsPage/BookingEventsPage";
@@ -132,6 +133,10 @@ export function App() {
             <Route
               path={PATHS.thankyou}
               element={<ThankYouPage />}
+            />
+            <Route
+              path="*"
+              element={<NotFoundPage />}
             />
             {/* Admin routes */}
             <Route

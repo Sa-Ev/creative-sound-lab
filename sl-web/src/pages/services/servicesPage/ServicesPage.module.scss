@@ -5,8 +5,6 @@
 .servicesPage {
   background-color: #fefefe;
   color: $color-text-primary;
-
-  // font-family: "Inter", sans-serif;
   padding-bottom: 80px;
 }
 
@@ -49,7 +47,7 @@
 
 /* Header section */
 .header {
-  padding: 4rem 2rem 2rem;
+  padding: 80px 0 32px;
   font-family: Montserrat, sans-serif;
 
   // margin: 0;
@@ -70,6 +68,7 @@
     font-weight: 500;
     font-size: 40px;
     line-height: 1.5;
+    padding-top: 8px;
 
     // margin-top: 8px;
     letter-spacing: 0.02em;
@@ -83,7 +82,9 @@
   flex-direction: column;
   gap: 40px;
   align-items: center;
-  padding-bottom: 80px;
+  padding-top: 0;
+
+  // padding-bottom: 80px;
 }
 
 @media (width <= 768px) {
@@ -103,21 +104,20 @@
   }
 
   .header {
-    padding: 3rem 1.5rem 32px;
+    padding: 60px 1.5rem 32px;
 
-    .subtitle {
-      font-size: 15px;
-    }
+    // .subtitle {
+    //   font-size: 16px;
+    // }
 
     .title {
-      font-size: 32px;
-      line-height: 46px;
+      font-size: 24px;
     }
   }
 
   .cards {
     gap: 32px;
-    padding: 0 20px 60px;
+    padding: 0 0 60px;
   }
 }
 
@@ -141,15 +141,14 @@
   }
 
   .header {
-    padding: 2rem 1rem 24px;
+    padding: 60px 1rem 24px;
 
     .subtitle {
       font-size: 14px;
     }
 
     .title {
-      font-size: 26px;
-      line-height: 36px;
+      font-size: 24px;
     }
   }
 
