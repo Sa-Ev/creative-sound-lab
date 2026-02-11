@@ -2,10 +2,6 @@
 @use "src/styles/variables" as *;
 @use "sass:color" as color;
 
-/* =====================
-   BASE (desktop ≥ 1033)
-   ===================== */
-
 .card {
   display: flex;
   width: min(1125px, 78.125vw);
@@ -77,15 +73,6 @@
     color: #111212;
   }
 
-  // .subtitle {
-  //   font-family: Inter, sans-serif;
-  //   font-weight: 500;
-  //   font-size: 18px;
-  //   line-height: 27px;
-  //   color: #444;
-  //   margin: 0 0 8px;
-  // }
-
   .description {
     font-family: Inter, sans-serif;
     font-weight: 400;
@@ -111,8 +98,6 @@
     letter-spacing: 0;
     color: #1c4ca7;
     text-decoration: underline solid 1px;
-
-    // text-decoration-thickness: 1px;
     text-underline-offset: 0.1em;
     text-decoration-skip-ink: auto;
     background: none;
@@ -138,6 +123,7 @@
   font-size: 18px;
   line-height: 1.5;
   letter-spacing: 0;
+  margin-top: 16px 24px 24px;
   bottom: 24px;
   right: 24px;
   width: 139px;
@@ -151,6 +137,9 @@
   cursor: pointer;
   transition: background-color 0.2s;
   z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   &:hover {
     background-color: #f3f3f3;
@@ -159,59 +148,21 @@
 
 @media (width <= 1440px) {
   .card {
-    // height: 451px;
     width: 85%;
   }
 
   .imageWrapper {
     flex: 0 0 47.7%;
     height: auto;
-
-    // img {
-    //   border-radius: 16px 0 0 16px;
-    //   width: 100%;
-    //   height: 100%;
-    //   object-fit: cover;
-    // }
   }
 
   .content {
-    // display: flex;
-    // flex-direction: column;
-    // flex: 0 0 52.3%;
     flex: 0 0 52.3%;
     height: auto;
-
-    // &::before {
-    //   border-radius: 0 16px 16px 0;
-    // }
-  }
-
-  // .text {
-
-  //   h3 {
-  //      font-size: clamp(18px, 1.85vw, 32px);
-  //      }
-  // }
-
-  // .subtitle {
-  //   font-size: 18px;
-  // }
-
-  // .links .linkItem {
-  //   font-size: 18px;
-  // }
-
-  .button {
-    position: relative;
-    bottom: unset;
-    right: unset;
-    margin-top: auto;
-    align-self: flex-end;
   }
 }
 
-@media (width >= 769px) and (width <= 1032px) {
+@media (width > 768px) and (width <= 1032px) {
   .card {
     height: auto;
     align-items: stretch;
@@ -220,14 +171,11 @@
   .imageWrapper {
     flex: 0 0 48%;
     height: auto;
-    aspect-ratio: 6 / 5; // подбери при желании
-  }
+    aspect-ratio: 6 / 5;
 
-  .imageWrapper img {
-    // width: 100%;
-    // height: 100%;
-    // object-fit: cover;
-    object-position: center top;
+    .imageWrapper img {
+      object-position: center top;
+    }
   }
 
   .content {
@@ -253,12 +201,18 @@
     .linkItem {
       font-size: clamp(14px, 1.8vw, 16px);
 
-      // padding-left: 1em;
-
       &::before {
         left: 4px;
       }
     }
+  }
+
+  .button {
+    position: relative;
+    bottom: unset;
+    right: unset;
+    margin-top: 16px;
+    align-self: flex-end;
   }
 }
 
@@ -270,8 +224,6 @@
 
   .content {
     padding: 16px;
-
-    // height: auto;
   }
 
   .text {
@@ -297,6 +249,14 @@
       font-size: 12px;
     }
   }
+
+  .button {
+    position: relative;
+    bottom: unset;
+    right: unset;
+    margin-top: 16px;
+    align-self: flex-end;
+  }
 }
 
 @media (width <= 576px) {
@@ -315,9 +275,6 @@
     border-radius: 16px 16px 0 0 !important;
 
     img {
-      // width: 100%;
-      // height: 100%;
-      // object-fit: cover;
       border-radius: inherit !important;
     }
   }
@@ -326,9 +283,6 @@
     width: 100%;
     aspect-ratio: 450 / 281;
     border-radius: 0 0 16px 16px;
-
-    // display: flex;
-    // flex-direction: column;
   }
 
   .subtitle {
@@ -343,21 +297,5 @@
     .linkItem {
       font-size: 14px;
     }
-  }
-
-  .button {
-    // position: relative;
-    // bottom: unset;
-    // right: unset;
-    // margin-top: auto;
-    // align-self: flex-end;
-    // font-size: clamp(14px, 1.8vw, 16px);
-    // width: clamp(110px, 14vw, 139px);
-    // height: 36px;
-    // padding: 6px 12px;
-    font-size: 14px;
-    width: 120px;
-    height: 36px;
-    padding: 6px 12px;
   }
 }
