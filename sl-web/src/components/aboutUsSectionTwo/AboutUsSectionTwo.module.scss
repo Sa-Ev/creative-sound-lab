@@ -86,8 +86,9 @@
     margin: $about-cart-margin-factor-tablet;
 
     .Section2TitleTexth1 {
-      font-size: $font-ss-factor-tablet;
+      font-size: $font-sm-factor-tablet;
       margin-bottom: $about-between-text-margin-factor-l-tablet;
+      font-weight: $font-weight-medium;
     }
 
     .Section2Text {
@@ -128,8 +129,9 @@
     order: 2;
 
     .Section2TitleTexth1 {
-      font-size: $font-ss-factor-mobile;
+      font-size: $font-sm-factor-mobile;
       margin-bottom: $about-between-text-margin-factor-l-mobile;
+      font-weight: $font-weight-medium;
     }
 
     .Section2Text {

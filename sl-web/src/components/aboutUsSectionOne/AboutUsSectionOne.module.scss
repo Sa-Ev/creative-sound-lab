@@ -38,37 +38,50 @@
   position: relative;
   display: flex;
   flex-direction: column;
-
-  .Section1BackgroundImage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    opacity: 0.05;
-  }
 }
 
-.Section1TitleText {
-  .Section1TitleTexth1 {
-    font-size: $font-s-factor;
-    margin-bottom: $about-between-text-margin-factor-l-desktop;
-    font-weight: $font-weight-medium;
-  }
+.Section1BackgroundImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.05;
+}
 
-  .Section1TitleTexth2 {
-    font-size: $absolut-font-size-factor-m;
-    font-weight: $font-weight-medium;
-    margin-bottom: $about-between-text-margin-factor-m;
-  }
+.Section1TitleTexth1 {
+  font-size: $font-s-factor;
+  margin-bottom: $about-between-text-margin-factor-l-desktop;
+  font-weight: $font-weight-medium;
+}
 
-  .Section1TitleTexth3 {
-    font-size: $font-ss-factor;
-    font-weight: $font-weight-regular;
-    line-height: 27px;
-    margin-bottom: $about-between-text-margin-factor-l-desktop;
-  }
+.Section1TitleTexth2 {
+  font-size: $font-m-factor;
+  font-weight: $font-weight-medium;
+  margin-bottom: $about-between-text-margin-factor-m;
+}
+
+.Section1TitleTexth3 {
+  font-size: $font-ss-factor;
+  font-weight: $font-weight-regular;
+  line-height: 18px;
+  margin-bottom: $about-between-text-margin-factor-l-desktop;
+}
+
+.divider {
+  margin-left: 16px;
+  margin-right: 6px;
+}
+
+.dividerFirst {
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+.Section1Text {
+  display: flex;
+  flex-direction: row;
 }
 
 .Section1Paragraph {
@@ -129,6 +142,7 @@
 
   .Section1ParagraphBold {
     font-size: $font-ss-factor-tablet;
+    font-weight: $font-weight-regular;
   }
 }
 

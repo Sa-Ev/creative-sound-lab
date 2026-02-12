@@ -13,12 +13,11 @@
   scroll-snap-align: center;
   flex-shrink: 0;
   box-sizing: border-box;
-  padding: 20px;
-  overflow: hidden;
   transition: height 0.3s ease;
 
   &.cardExpanded {
     height: auto;
+    align-self: flex-start;
     min-height: $card-height-desktop-factor;
   }
 }
@@ -40,14 +39,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  justify-content: flex-start;
 }
 
 .authorInfo {
-  margin-bottom: 10px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-height: $card-info-minsize-desktop-factor;
 }
 
 .authorName {
@@ -63,12 +63,14 @@
 
   font-size: $font-ss-factor;
   color: #666;
+  justify-content: flex-start;
 }
 
 .ratingWrapper {
-  margin-bottom: 15px;
+  margin-bottom: $card-raiting-margin-bottom-factor-desktop;
   flex-shrink: 0;
-  height: 24px;
+  height: $card-raiting-height-factor-desktop;
+  justify-content: flex-start;
 }
 
 .commentText {
@@ -85,7 +87,6 @@
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
-  text-overflow: ellipsis;
 
   &.commentExpanded {
     display: block;
@@ -93,6 +94,7 @@
     -webkit-line-clamp: unset;
     line-clamp: unset;
     text-overflow: clip;
+    align-items: flex-start;
   }
 }
 
@@ -104,75 +106,18 @@
   border-color: transparent;
 }
 
-/* ------------------ Media Queries ------------------ */
-
-@include respond(llg) {
+@include respond(lg) {
   .card {
     margin: $card-margin-tablet-factor;
-    height: $card-height-tablet-factor;
+    height: auto;
+    min-height: $card-height-tablet-factor;
     width: $card-width-tablet-factor;
+    display: flex;
+    flex-direction: column;
 
     &.cardExpanded {
-      min-height: $card-height-tablet-factor;
+      height: auto;
     }
-  }
-
-  .authorInfo {
-    height: auto;
-    font-size: $font-ss-factor-tablet;
-
-    .commentText {
-      font-size: $font-ss-factor-tablet;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-    }
-
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-  }
-
-  .ratingWrapper {
-    margin-top: auto;
-  }
-}
-
-@include respond(sm) {
-  .card {
-    margin: $card-margin-mobile-factor;
-    height: $card-height-mobile-factor;
-    width: $card-width-mobile-factor;
-
-    &.cardExpanded {
-      min-height: $card-height-mobile-factor;
-    }
-  }
-
-  .authorInfo {
-    height: auto;
-
-    .commentText {
-      font-size: $font-ss-factor-mobile;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-    }
-
-    font-size: $font-ss-factor-mobile;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-  }
-
-  .ratingWrapper {
-    margin-top: auto;
-  }
-}
-
-/* ------------------ Media Queries (LLG) ------------------ */
-
-@include respond(llg) {
-  .card {
-    margin: $card-margin-tablet-factor;
-    height: $card-height-tablet-factor;
-    width: $card-width-tablet-factor;
   }
 
   .authorName {
@@ -184,31 +129,48 @@
   }
 
   .authorInfo {
-    height: auto;
-
-    $margin-bottom: $card-margin-tablet-factor;
-
+    min-height: $card-info-minsize-tablet-factor;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     font-size: $font-ss-factor-tablet;
-  }
-
-  .commentText {
-    height: 90px;
-    font-size: $font-ss-factor-tablet;
-    margin-top: 5px;
   }
 
   .ratingWrapper {
-    padding-top: 5px;
-    margin-top: auto;
+    height: $card-raiting-height-factor-tablet;
+    margin-bottom: $card-raiting-margin-bottom-factor-tablet;
+    flex-shrink: 0;
+  }
+
+  .commentContainer {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .commentText {
+    font-size: $font-ss-factor-tablet;
+  }
+
+  .readMoreBtn,
+  .readLessBtn {
+    font-size: $font-s-factor-tablet;
   }
 }
 
-/* ------------------ Media Queries (SM) ------------------ */
 @include respond(sm) {
   .card {
     margin: $card-margin-mobile-factor;
-    height: $card-height-mobile-factor;
+    height: auto;
+    min-height: $card-height-mobile-factor;
     width: $card-width-mobile-factor;
+  }
+
+  .authorInfo {
+    min-height: $card-info-minsize-mobile-factor;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
   }
 
   .authorName {
@@ -219,20 +181,25 @@
     font-size: $font-ss-factor-mobile;
   }
 
-  .authorInfo {
-    height: auto;
+  .ratingWrapper {
+    height: 20px;
+    margin-bottom: $card-raiting-margin-bottom-factor-mobile;
+    flex-shrink: 0;
+  }
 
-    $margin-bottom: $card-margin-mobile-factor;
-
-    font-size: $font-ss-factor-mobile;
+  .commentContainer {
+    flex-grow: 1;
   }
 
   .commentText {
-    height: 90px;
     font-size: $font-ss-factor-mobile;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    margin-bottom: 5px;
   }
 
-  .ratingWrapper {
-    margin-top: auto;
+  .readMoreBtn,
+  .readLessBtn {
+    font-size: $font-s-factor-mobile;
   }
 }
