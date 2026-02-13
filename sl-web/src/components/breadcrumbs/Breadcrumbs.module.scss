@@ -1,0 +1,86 @@
+// @use "src/styles/main" as *;
+
+// .breadcrumbs {
+//   display: flex;
+//   justify-content: start;
+//   align-items: center;
+//   gap: $space-2;
+//   margin-top: $space-8;
+
+//   @include respond(sm) {
+//     .breadcrumbHome {
+//       display: none;
+//     }
+//     .breadcrumbSeparator {
+//       display: none;
+//     }
+//     .breadcrumbCurrent {
+//       display: none;
+//     }
+//     .breadcrumbText {
+//       display: none;
+//     }
+//   }
+// }
+
+// .breadcrumbBack {
+//   background: none;
+//   border: none;
+//   position: relative;
+
+//   @include respond(sm) {
+//     .breadcrumbText {
+//       display: none;
+//     }
+
+//     &::before {
+//       content: "";
+//       position: absolute;
+//       left: 0;
+//       top: 50%;
+//       transform: translateY(-50%);
+//       width: 20px;
+//       height: 20px;
+//       background-color: $color-text-grey;
+//       mask: url("src/assets/svg/leftImage.svg") no-repeat center;
+//       mask-size: contain;
+
+//       @include transition(all, $transition-fast);
+//     }
+
+//     &:hover::before {
+//       background-color: $color-brand-accent;
+//       transform: translateY(-50%) translateX(-2px);
+//     }
+//   }
+// }
+
+// .breadcrumbLink {
+//   background: none;
+//   border: none;
+//   font-family: Inter, sans-serif;
+//   color: $color-text-grey;
+//   line-height: $line-height-base;
+//   cursor: pointer;
+//   padding: 0;
+//   font-size: inherit;
+
+//   @include transition(color);
+
+//   &:hover {
+//     color: $color-brand-accent;
+//     text-decoration: underline;
+//   }
+// }
+
+// .breadcrumbSeparator {
+//   color: rgba($color-modal-secondary, 0.7);
+//   user-select: none;
+//   width: $space-6;
+// }
+
+// .breadcrumbCurrent {
+//   color: $color-background-booking;
+//   font-weight: $font-weight-normal;
+//   line-height: $space-5;
+// }

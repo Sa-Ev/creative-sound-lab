@@ -1,0 +1,27 @@
+{
+  "breadcrumb": {
+    "home": "Startseite",
+    "services": "Leistungen",
+    "tonstudio": "Tonstudio"
+  },
+  "buttonText": "Anfrage",
+  "card1": {
+    "titleLine1": "Aufnahme von Gesang und Instrumenten /",
+    "titleLine2": "Podcast-Aufnahmen",
+    "description1": "Wir bieten professionelle Aufnahmen von Gesang und Instrumenten mit modernster Studiotechnik.",
+    "description2": "Dank hochwertiger Geräte und erfahrener Tontechniker erhalten Sie stets klaren, brillanten Sound und höchste Produktionsqualität.",
+    "description3": "Professionelle Aufnahme und Bearbeitung von Podcasts – mit klarem Sound, technischer Betreuung und optimaler Qualität für Spotify, Apple Podcasts & Co."
+  },
+
+  "card2": {
+    "title": "Arrangements & Musikproduktion",
+    "description1": "Wir entwickeln einzigartige Arrangements, die keine KI erschaffen kann – mit modernster Technik und über 30 Jahren Erfahrung in der internationalen Hit-Produktion.",
+    "description2": "So entsteht ein Sound, der individuell, professionell und unverwechselbar ist."
+  },
+
+  "card3": {
+    "title": "Mix & Mastering",
+    "description1": "Dank hochwertigem analogem Spitzen-Equipment verleihen wir unseren Mixen einen warmen, ausgewogenen Sound.",
+    "description2": "Durch professionelles Mastering klingen Ihre Songs perfekt auf jedem Medium – ob Radio, Streaming oder TV."
+  }
+}

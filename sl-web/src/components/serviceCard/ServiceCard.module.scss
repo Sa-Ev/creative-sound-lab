@@ -1,41 +1,327 @@
-@use "src/styles/mixins" as mixin;
+@use "src/styles/mixins" as *;
+@use "src/styles/variables" as *;
+@use "sass:color" as color;
 
 .card {
-  @include mixin.flex-center;
+  display: flex;
+  width: min(1125px, 78.125vw);
+  height: 451px;
+  background-color: #fff;
+  box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0;
+}
 
-  flex-direction: column;
-  background-color: #f9f9f9;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 20px;
-  transition: transform 0.2s ease-in-out;
+.imageWrapper {
+  flex: 0 0 537px;
+  height: 451px;
 
-  &:hover {
-    transform: translateY(-4px);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px 0 0 16px;
   }
 }
 
-.title {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: #333;
+.reverse {
+  flex-direction: row-reverse;
+
+  .imageWrapper img {
+    border-radius: 0 16px 16px 0;
+  }
 }
 
-.description {
-  font-size: 1rem;
-  color: #555;
-  margin-bottom: 12px;
-  text-align: center;
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  flex: 1;
+  height: 451px;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("src/assets/images/AboutUs_BackgroundText.avif");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.03;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    z-index: -1;
+  }
 }
 
-.link {
-  text-decoration: none;
-  color: #4a90e2;
-  font-weight: bold;
+.text {
+  display: flex;
+  flex-direction: column;
+
+  h3 {
+    white-space: pre-line;
+    font-family: Montserrat, sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    margin: 0;
+    padding-bottom: 16px;
+    color: #111212;
+  }
+
+  .description {
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: #494949;
+    padding-bottom: 32px;
+    margin: 0;
+  }
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .linkItem {
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: #1c4ca7;
+    text-decoration: underline solid 1px;
+    text-underline-offset: 0.1em;
+    text-decoration-skip-ink: auto;
+    background: none;
+    transition: color 0.2s ease;
+    position: relative;
+    padding-left: 1.2em;
+
+    &::before {
+      content: "•";
+      position: absolute;
+      left: 7px;
+      color: color.adjust(#1c4ca7, $lightness: -10%);
+    }
+
+    &:hover {
+      color: color.adjust(#1c4ca7, $lightness: -10%);
+    }
+  }
+}
+
+.button {
+  position: absolute;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin-top: 16px 24px 24px;
+  bottom: 24px;
+  right: 24px;
+  width: 139px;
+  height: 40px;
+  border: 1px solid #111212;
+  border-radius: 8px;
+  padding: 8px 16px;
+  background-color: transparent;
+  color: #111212;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   &:hover {
-    text-decoration: underline;
+    background-color: #f3f3f3;
+  }
+}
+
+@media (width <= 1440px) {
+  .card {
+    width: 85%;
+  }
+
+  .imageWrapper {
+    flex: 0 0 47.7%;
+    height: auto;
+  }
+
+  .content {
+    flex: 0 0 52.3%;
+    height: auto;
+  }
+}
+
+@media (width > 768px) and (width <= 1032px) {
+  .card {
+    height: auto;
+    align-items: stretch;
+  }
+
+  .imageWrapper {
+    flex: 0 0 48%;
+    height: auto;
+    aspect-ratio: 6 / 5;
+
+    .imageWrapper img {
+      object-position: center top;
+    }
+  }
+
+  .content {
+    height: auto;
+    padding: clamp(16px, 2.2vw, 24px);
+  }
+
+  .text {
+    h3 {
+      font-size: clamp(20px, 2.6vw, 28px);
+      padding-bottom: clamp(8px, 1.5vw, 16px);
+    }
+
+    .description {
+      font-size: clamp(14px, 1.8vw, 16px);
+      padding-bottom: clamp(16px, 2vw, 24px);
+    }
+  }
+
+  .links {
+    gap: clamp(8px, 1.5vw, 16px);
+
+    .linkItem {
+      font-size: clamp(14px, 1.8vw, 16px);
+
+      &::before {
+        left: 4px;
+      }
+    }
+  }
+
+  .button {
+    position: relative;
+    bottom: unset;
+    right: unset;
+    margin-top: 16px;
+    align-self: flex-end;
+  }
+}
+
+@media (width <= 768px) {
+  .card {
+    height: 281px;
+    width: 90%;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .text {
+    h3 {
+      font-size: 18px;
+      font-family: Inter, sans-serif;
+      line-height: 1.5;
+      letter-spacing: 0;
+      padding-bottom: 8px;
+      color: #111212;
+    }
+
+    .description {
+      font-size: 12px;
+      padding-bottom: 16px;
+    }
+  }
+
+  .links {
+    gap: 8px;
+
+    .linkItem {
+      font-size: 12px;
+    }
+  }
+
+  .button {
+    position: relative;
+    bottom: unset;
+    right: unset;
+    margin-top: 16px;
+    margin-bottom: 0;
+    align-self: flex-end;
+  }
+}
+
+@media (width >= 576px) and (width <= 670px) {
+  .text {
+    h3 {
+      font-size: clamp(16px, 0.5vw, 28px);
+      padding-bottom: clamp(5px, 0.2vw, 16px);
+    }
+
+    .description {
+      padding-bottom: clamp(5px, 0.5vw, 16px);
+    }
+  }
+
+  .links {
+    gap: clamp(6px, 0.3vw, 16px);
+  }
+
+  .button {
+    width: clamp(60px, 20vw, 139px);
+    height: clamp(23px, calc(20vw * 0.2878), 40px);
+    font-size: clamp(12px, calc(20vw * 0.129), 18px);
+    margin-top: 12px;
+  }
+}
+
+@media (width <= 576px) {
+  .card {
+    flex-direction: column;
+    height: auto;
+    width: 78%;
+    border-radius: 16px;
+    margin: 24px auto;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0 !important;
+
+    img {
+      border-radius: inherit !important;
+    }
+  }
+
+  .content {
+    width: 100%;
+    aspect-ratio: 450 / 281;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .links {
+    .linkItem {
+      font-size: 14px;
+    }
   }
 }
 

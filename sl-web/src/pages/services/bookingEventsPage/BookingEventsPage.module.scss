@@ -1,0 +1,139 @@
+@use "src/styles/mixins" as mixin;
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; // центрируем карточки
+  gap: 48px;
+
+  // padding-bottom: 80px;
+  // padding: 0 152px;
+  // не работает
+  padding: 0 152px 80px;
+}
+
+.text {
+  white-space: pre-line;
+}
+
+/* ---------- BREADCRUMBS ---------- */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 40px;
+  margin-left: 254px;
+
+  // margin-top: 152px;
+  // margin-left: 40px;
+}
+
+.breadcrumbLink {
+  background: none;
+  border: none;
+  font-family: Inter, sans-serif;
+  color: #696969;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+
+  &:hover {
+    // color: #1C4CA7;
+    text-decoration: underline;
+  }
+}
+
+.breadcrumbSeparator {
+  /* Safari, iOS */
+
+  /* Firefox */
+
+  /* Edge (legacy) */
+  user-select: none; /* Modern browsers */
+  width: 24px;
+}
+
+.breadcrumbCurrent {
+  color: #111212;
+  font-weight: 500;
+}
+
+.breadcrumbBack {
+  position: relative;
+}
+
+.mobileBackRow {
+  display: none;
+}
+
+@media (width <= 768px) and (width >= 576px) {
+  .container {
+    align-items: stretch; /* карточки на всю ширину */
+    padding: 0 40px; /* ⬅️➡️ как в макете */
+    gap: 40px; /* ✅ расстояние между карточками */
+    padding-bottom: 60px; /* ✅ от последней карточки до футера */
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 34px;
+    margin-bottom: 32px;
+    margin-left: 0; /* ❗ убираем десктопный сдвиг */
+    align-self: flex-start;
+  }
+}
+
+/* ============================= */
+
+/* ========= MOBILE (≤578) ===== */
+
+/* ============================= */
+@media (width <= 578px) {
+  .container {
+    padding: 0 63px;
+    padding-bottom: 60px;
+  }
+
+  .breadcrumbs {
+    display: none; /* breadcrumbs скрыты */
+  }
+
+  .mobileBackRow {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Tonstudio по центру */
+    gap: 8px; /* расстояние между стрелкой и текстом */
+    width: 100%; /* ширина контейнера */
+    max-width: 576px;
+    height: 21px; /* как в Figma */
+    margin: 32px auto; /* top и bottom spacing */
+    padding: 0;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .mobileBackButton {
+    width: 24px; /* поле стрелки */
+    height: 21px;
+    background-color: #fff;
+    border: none;
+    cursor: pointer; /* фактический размер стрелки */
+    mask: var(--back-icon) no-repeat center;
+    mask-size: 12px 8px;
+    flex-shrink: 0;
+  }
+
+  .mobileTitle {
+    width: 426px; /* поле для текста */
+    height: 21px;
+    text-align: center; /* по центру */
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111212;
+  }
+}

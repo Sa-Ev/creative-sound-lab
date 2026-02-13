@@ -1,0 +1,43 @@
+{
+  "breadcrumb": {
+    "home": "Home",
+    "services": "Services",
+    "releasedistribution": "Release & Distribution Service"
+  },
+  "buttonText": "Request",
+  "card1": {
+    "title": "Music Videos and Image Videos",
+    "text1": "You have produced a song – but don’t know how to release it? We’ve got you covered!",
+    "text2": "We guide you step by step to get your music onto all major platforms: Spotify, Apple Music, YouTube Music, Amazon Music, Deezer and many more.",
+    "list": [
+      "Support with upload & metadata",
+      "Worldwide release & availability",
+      "Advice on cover, credits & release strategy"
+    ],
+    "closing": "With us, you release your music professionally and effortlessly."
+  },
+
+  "card2": {
+    "title": "Content for Social Networks",
+    "text1": "Professional content is essential to gain reach and visibility on social media platforms.",
+    "text2": "We create tailored content for Instagram, TikTok, YouTube and more – perfectly aligned with your release.",
+    "list": [
+      "Short videos & reels",
+      "Platform-optimized content",
+      "Designed for reach & engagement"
+    ],
+    "closing": "Present your music in a modern and impactful way."
+  },
+
+  "card3": {
+    "title": "Post-production: Editing, Color Grading, Effects",
+    "text1": "Post-production gives your video the final polish – visually, technically and emotionally.",
+    "text2": "Our specialists handle editing, color grading and effects to ensure a professional result.",
+    "list": [
+      "Video editing & refinement",
+      "Color grading & visual style",
+      "Visual effects & optimization"
+    ],
+    "closing": "For premium results across all platforms."
+  }
+}
