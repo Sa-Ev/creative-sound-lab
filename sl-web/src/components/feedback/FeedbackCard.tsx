@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {useTranslation} from "react-i18next"; // Импортируем хук
+import {useTranslation} from "react-i18next";
 import {StarRating} from "src/components/feedback/StarRating";
 import {FeedbackItem} from "src/components/feedback/Types";
 import styles from "src/components/feedback/FeedbackCard.module.scss";

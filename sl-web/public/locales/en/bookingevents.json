@@ -1,0 +1,35 @@
+{
+  "breadcrumb": {
+    "home": "Home",
+    "services": "Services",
+    "bookingevents": "Booking & Events"
+  },
+  "buttonText": "Request",
+  "card1": {
+    "title": "Artist Booking for Events and Concerts",
+    "text1": "We connect you with the right artists for any event – whether it's a concert, corporate event or private celebration.",
+    "whyTitle": "Why us?",
+    "whyText": "We know the scene, have extensive experience and find the act that perfectly matches your audience."
+  },
+
+  "card2": {
+    "title": "Planning and Organization of Show Programs",
+    "text1": "From the initial idea to final execution: we create complete show concepts that inspire.",
+    "whyTitle": "Why us?",
+    "whyText": "Creativity, experience and smooth execution ensure a powerful result."
+  },
+
+  "card3": {
+    "title": "Artist Management",
+    "text1": "We support artists in all areas – career planning, promotion and performance organization.",
+    "whyTitle": "Why us?",
+    "whyText": "Personal guidance and strategic thinking for long-term success."
+  },
+
+  "card4": {
+    "title": "Project and Event Production",
+    "text1": "We handle the entire organization: technology, stage, lighting, scheduling and coordination.",
+    "whyTitle": "Why us?",
+    "whyText": "Everything from a single source – professional, reliable and stress-free for you."
+  }
+}

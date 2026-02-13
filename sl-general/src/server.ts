@@ -19,7 +19,8 @@ app.get('/', (_req: Request, res: Response) => {
 });
 
 app.use('/api/auth', authRouter);
-app.use('/artists', artistRouter);
+app.use('/api/artists', artistRouter);
+
 app.use('/api', emailRouter);
 app.use('/api/upload', uploadRouter);
 
