@@ -221,7 +221,7 @@ export function ArtistPage() {
     "youtube",
     "instagram",
     "vk",
-    "ok",
+    "tiktok",
   ];
 
   const socialLinks = artist?.links

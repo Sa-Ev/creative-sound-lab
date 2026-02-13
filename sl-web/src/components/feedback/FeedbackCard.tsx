@@ -1,16 +1,19 @@
-import React from "react";
+import React, {useState} from "react";
+import {useTranslation} from "react-i18next";
 import {StarRating} from "src/components/feedback/StarRating";
 import {FeedbackItem} from "src/components/feedback/Types";
 import styles from "src/components/feedback/FeedbackCard.module.scss";
 
 interface FeedbackCardProps {
-    feedback: FeedbackItem;
+  feedback: FeedbackItem;
 }
 
 export function FeedbackCard({feedback}: FeedbackCardProps) {
-  return (
+  const {t} = useTranslation("home");
+  const [isExpanded, setIsExpanded] = useState(false);
 
-    <div className={styles.card}>
+  return (
+    <div className={`${styles.card} ${isExpanded ? styles.cardExpanded : ""}`}>
       <div className={styles.header}>
         <div className={styles.photoWrapper}>
           <img
@@ -29,14 +32,34 @@ export function FeedbackCard({feedback}: FeedbackCardProps) {
           {feedback.authorTitle}
         </p>
       </div>
+
       <div className={styles.ratingWrapper}>
         <StarRating rating={feedback.rating} />
       </div>
-      <p className={styles.commentText}>
-        "
-        {feedback.text}
-        "
-      </p>
+
+      <div className={styles.commentContainer}>
+        <p className={`${styles.commentText} ${isExpanded ? styles.commentExpanded : ""}`}>
+          "
+          {feedback.text}
+          "
+        </p>
+        {!isExpanded && (
+          <button
+            className={styles.readMoreBtn}
+            onClick={() => setIsExpanded(true)}
+          >
+            {t("read_more")}
+          </button>
+        )}
+        {isExpanded && (
+          <button
+            className={styles.readLessBtn}
+            onClick={() => setIsExpanded(false)}
+          >
+            {t("read_less")}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

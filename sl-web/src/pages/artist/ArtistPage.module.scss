@@ -27,12 +27,18 @@
   justify-content: space-between;
   margin: $space-1 $space-8 $space-8 $space-11;
 
-  @include respond(sm) {
+  @include respond(xs) {
     margin-bottom: $space-11;
+    margin-left: $space-3;
   }
 
-  @media (min-width: ($container-sm + 1px)) and (max-width: ($container-md)) {
-    margin-bottom: $space-12;
+  @include respond(sm) {
+    // margin-bottom: $space-11;
+    margin-left: $space-6;
+  }
+
+  @media (min-width: ($container-sm + 1px)) and (max-width: ($container-sxl)) {
+    margin-left: $space-8;
   }
 }
 
@@ -84,10 +90,10 @@
       left: 0;
       top: 50%;
       transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      background-color: $color-text-grey;
-      mask: url("src/assets/svg/leftImage.svg") no-repeat center;
+      width: 32px;
+      height: 32px;
+      background-color: $color-background-main;
+      mask: url("src/assets/svg/arrowLeft.svg") no-repeat center;
       mask-size: contain;
 
       @include transition(all, $transition-fast);
@@ -140,6 +146,10 @@
   flex-shrink: 0;
 
   @include respond(sm) {
+    justify-content: left;
+  }
+
+  @include respond(xs) {
     flex-direction: column;
   }
 }

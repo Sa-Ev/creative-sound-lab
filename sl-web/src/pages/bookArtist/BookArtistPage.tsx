@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
+import {axiosArtistsInstance} from "src/api/axiosInstance";
 import heroFoto from "src/assets/images/sl_artist.avif";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/bookArtist/BookArtistPage.module.scss";
@@ -21,16 +22,9 @@ export function BookArtistPage() {
   useEffect(() => {
     async function fetchArtists() {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL;
-        if (!apiUrl) {
-          throw new Error(t("errors.apiUrlNotConfigured"));
-        }
-        const response = await fetch(`${apiUrl}/artists`);
-        if (!response.ok) {
-          throw new Error(t("errors.loadingArtists"));
-        }
-        const data = await response.json();
-        setArtists(data);
+        const response = await axiosArtistsInstance.get<Artist[]>("/artists");
+        setArtists(response.data);
+
       } catch (err) {
         setError((err as Error).message);
       } finally {

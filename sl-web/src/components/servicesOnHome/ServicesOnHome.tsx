@@ -1,11 +1,12 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import Bookingevents from "src/assets/images/Bookingevents.avif";
-import Digitalweb from "src/assets/images/Digitalweb.avif";
+import Digitalweb from "src/assets/images/digitalweb.avif";
 import Releasedistribution from "src/assets/images/Releasedistribution.avif";
 import Songwritting from "src/assets/images/Songwritting.avif";
 import Tonnstudio from "src/assets/images/Tonnstudio.avif";
 import Videoproduction from "src/assets/images/Videoproduction.avif";
+import {ExplodeInWrapper} from "src/components/explodeInWrapper/ExplodeInWrapper";
 import styles from "src/components/servicesOnHome/ServicesOnHome.module.scss";
 
 const services = [
@@ -48,23 +49,25 @@ export function ServicesOnHome() {
     <div className={styles.servicesContainer}>
       <div className={styles.grid}>
         {services.map((service) => (
-          <a
-            key={service.key}
-            href={service.link}
-            className={styles.cardLink}
-          >
-            <div className={styles.imageWrapper}>
+          <ExplodeInWrapper key={service.key}>
+            <a
 
-              <img
-                src={service.imageSrc}
-                alt={translate(`${service.key}`)}
-                className={styles.image}
-              />
-              <div className={styles.caption}>
-                {translate(`${service.key}`)}
+              href={service.link}
+              className={styles.cardLink}
+            >
+              <div className={styles.imageWrapper}>
+
+                <img
+                  src={service.imageSrc}
+                  alt={translate(`${service.key}`)}
+                  className={styles.image}
+                />
+                <div className={styles.caption}>
+                  {translate(`${service.key}`)}
+                </div>
               </div>
-            </div>
-          </a>
+            </a>
+          </ExplodeInWrapper>
         ))}
       </div>
     </div>

@@ -33,7 +33,7 @@ export function ContactForm() {
       const timer = setTimeout(() => {
         setSuccessMessage(null);
         // eslint-disable-next-line no-magic-numbers
-      }, 2000);
+      }, 5000);
 
       return () => clearTimeout(timer);
     }
@@ -44,7 +44,7 @@ export function ContactForm() {
       const timer = setTimeout(() => {
         setSubmitError(null);
         // eslint-disable-next-line no-magic-numbers
-      }, 5000);
+      }, 8000);
 
       return () => clearTimeout(timer);
     }
@@ -328,3 +328,4 @@ export function ContactForm() {
     </>
   );
 }
+

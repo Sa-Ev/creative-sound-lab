@@ -5,7 +5,7 @@ import {axiosInstance} from "src/api/axiosInstance";
 import {useAlert, usePrompt} from "src/components/modals/modalAPI";
 import {dispatchLogoutEvent} from "src/services/authService";
 import {logger} from "src/utils/logger";
-import styles from "src/components/AdminButton/AdminButton.module.scss";
+import styles from "src/components/adminButton/AdminButton.module.scss";
 
 interface AdminButtonProps {
   onLogout: () => void;
