@@ -77,9 +77,9 @@ export function HomePage() {
         </section>
 
         <section className={styles.ServicesContainer}>
-          <ExplodeInWrapper>
-            <ServicesOnHome />
-          </ExplodeInWrapper>
+
+          <ServicesOnHome />
+
         </section>
 
         <section className={styles.visuallyHidden}>
@@ -94,28 +94,21 @@ export function HomePage() {
         </section>
 
         <section className={styles.UnderTitle}>
-
           <h2 className={styles.UnderTitlep1}>
             {underTitle3}
           </h2>
-          <a
-            href="/services"
-            className={styles.UnderTitleLink}
-          >
-            <p className={styles.UnderTitlep2}>
-              {underTitle4}
-            </p>
-          </a>
+          <p className={styles.UnderTitlep2}>
+            {underTitle4}
+          </p>
         </section>
 
         <section className={styles.FeedbackContainer}>
           {" "}
 
-          {/* <RevealWrapper direction="left"> */}
           <ExplodeInWrapper>
+
             <Feedback />
           </ExplodeInWrapper>
-          {/* </RevealWrapper> */}
         </section>
 
         <section className={styles.PartnerContainer}>
@@ -128,13 +121,3 @@ export function HomePage() {
     </>
   );
 }
-
-/// import {Hero} from "src/pages/homepage/hero/Hero";
-
-// export function HomePage() {
-//   return (
-//     <div>
-//       <Hero />
-//     </div>
-//   );
-// }

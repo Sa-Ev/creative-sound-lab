@@ -5,11 +5,11 @@ import {FeedbackItem} from "src/components/feedback/Types";
 import styles from "src/components/feedback/FeedbackCard.module.scss";
 
 interface FeedbackCardProps {
-    feedback: FeedbackItem;
+  feedback: FeedbackItem;
 }
 
 export function FeedbackCard({feedback}: FeedbackCardProps) {
-  const {t} = useTranslation();
+  const {t} = useTranslation("home");
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (

@@ -3,7 +3,7 @@ import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
 import {FaLinkedinIn} from "react-icons/fa";
 import {MdEmail, MdPhone} from "react-icons/md";
-import {SiFacebook, SiInstagram, SiYoutube} from "@icons-pack/react-simple-icons";
+import {SiFacebook, SiInstagram, SiWhatsapp, SiYoutube} from "@icons-pack/react-simple-icons";
 import leftContactFoto from "src/assets/images/left_contact.avif";
 import rightContactFoto from "src/assets/images/right_contact.avif";
 import heroFoto from "src/assets/images/sl_contacts.avif";
@@ -125,6 +125,15 @@ export function ContactsPage () {
 
                     <div className={styles.socialIcons}>
                       <a
+                        href="https://wa.me/4915125938806"
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        aria-label="WhatsApp"
+                        className={styles.socialIcon}
+                      >
+                        <SiWhatsapp />
+                      </a>
+                      <a
                         href="https://www.instagram.com/tlsgstudio"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -175,3 +184,4 @@ export function ContactsPage () {
     </>
   );
 };
+

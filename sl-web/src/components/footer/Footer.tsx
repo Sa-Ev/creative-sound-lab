@@ -107,7 +107,7 @@ export function Footer() {
               {/* Social Links */}
               <div className={styles.socials}>
                 <a
-                  href="https://wa.me/"
+                  href="https://wa.me/4915125938806"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                   aria-label="WhatsApp"

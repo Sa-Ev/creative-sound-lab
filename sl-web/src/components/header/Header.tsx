@@ -1,7 +1,6 @@
 import {useCallback, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {NavLink, useLocation} from "react-router-dom";
-/// mport logo from "src/assets/logos/SL_logo.png";
 import {buildPath} from "src/routes/routes";
 import styles from "src/components/header/Header.module.scss";
 
@@ -96,8 +95,6 @@ export function Header() {
             alt="TLSG Studio Logo"
             className={styles.logo}
             loading="lazy"
-            // Src={logo}
-            // alt="TLSG Studio Logo"
           />
         </NavLink>
 
@@ -267,4 +264,3 @@ export function Header() {
     </header>
   );
 }
-
