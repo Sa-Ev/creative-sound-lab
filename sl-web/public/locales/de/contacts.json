@@ -1,0 +1,19 @@
+{
+  "seoTitle": "TLSG – Kontakt | Musik-, Video- & Webproduktion",
+  "seoDescription": "Kontaktieren Sie TLSG für professionelle Musik-, Video- und Webproduktions-Dienstleistungen. Füllen Sie unser Kontaktformular aus oder erreichen Sie uns direkt per E-Mail oder Telefon.",
+  "hero": {
+    "alt": "Kontakt Hero"
+  },
+  "contacts": {
+    "title": "Kontakt"
+  },
+  "info": {
+    "title": "Kontaktinformationen",
+    "description": "Wir freuen uns, von Ihnen zu hören! Schreiben Sie uns einfach – wir helfen gerne weiter und melden uns bald bei Ihnen.",
+    "phoneLabel": "Telefonnummer",
+    "mailLabel": "E-Mail-Adresse"
+  },
+  "socials": {
+    "text": "Folgen Sie uns in unseren sozialen Netzwerken:"
+  }
+}

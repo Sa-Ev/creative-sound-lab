@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {NavLink, useLocation} from "react-router-dom";
-import logo from "src/assets/logos/SL_logo.png";
+/// mport logo from "src/assets/logos/SL_logo.png";
 import {buildPath} from "src/routes/routes";
 import styles from "src/components/header/Header.module.scss";
 
@@ -92,8 +92,12 @@ export function Header() {
           aria-label={translate("home")}
         >
           <img
-            src={logo}
+            src="/SL_logo.png"
             alt="TLSG Studio Logo"
+            className={styles.logo}
+            loading="lazy"
+            // Src={logo}
+            // alt="TLSG Studio Logo"
           />
         </NavLink>
 

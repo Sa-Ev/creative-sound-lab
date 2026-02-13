@@ -1,0 +1,20 @@
+{
+  "seoTitle": "TLSG – Contact Us | Music, Video & Web Production",
+  "seoDescription": "Get in touch with TLSG for professional music, video, and web production services. Fill out our contact form or reach us directly via email or phone.",
+  "title": "About Us",
+  "hero": {
+    "alt": "Contact Hero"
+  },
+  "contacts": {
+    "title": "Contact"
+  },
+  "info": {
+    "title": "Contact Information",
+    "description": "We are happy to hear from you! Just write to us — we will be glad to help and get back to you shortly.",
+    "phoneLabel": "Phone Number",
+    "mailLabel": "Email Address"
+  },
+  "socials": {
+    "text": "Follow us on our social networks:"
+  }
+}

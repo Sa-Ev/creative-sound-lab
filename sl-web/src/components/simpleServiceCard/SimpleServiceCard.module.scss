@@ -1,0 +1,179 @@
+.card {
+  display: flex;
+  align-items: stretch;
+  width: min(1136px, 100%);
+  background-color: #fff;
+  box-shadow: 0 2px 16px rgb(47 47 47 / 15%);
+  border-radius: 16px;
+
+  // overflow: hidden;
+}
+
+/* reverse layout */
+.reverse {
+  flex-direction: row-reverse;
+}
+
+/* ================= IMAGE ================= */
+
+.imageWrapper {
+  flex: 1; /* равномерное сжатие */
+  // min-width: 0;
+  overflow: hidden;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.reverse .imageWrapper {
+  border-radius: 0 16px 16px 0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  // display: block;
+}
+
+/* ================= CONTENT ================= */
+
+.content {
+  flex: 1;
+
+  // min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  position: relative;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  z-index: 1;
+}
+
+.reverse .content {
+  border-radius: 16px 0 0 16px;
+}
+
+/* ================= CONTENT BACKGROUND ================= */
+
+.content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("src/assets/images/AboutUs_BackgroundText.avif");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.03;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+/* ================= TITLE ================= */
+
+.title {
+  width: 100%;
+  font-family: Montserrat, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* ================= TEXT ================= */
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+  width: 100%;
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+p,
+ul {
+  width: 100%;
+  font: inherit;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+/* ================= BUTTON ================= */
+
+.button {
+  margin-top: auto;
+  align-self: flex-end;
+  width: 139px;
+  height: 40px;
+  border: 1px solid #111212;
+  border-radius: 8px;
+  padding: 8px 16px;
+  background-color: #f3f3f3;
+  color: #111212;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #111212;
+    color: #f3f3f3;
+  }
+}
+
+/* ================= MEDIA > 768px ================= */
+
+@media (width <= 768px) {
+  .card {
+    width: min(688px, 100%);
+
+    // overflow: hidden;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 12px; /* переопределяем только font-size контейнера */
+  }
+}
+
+/* ================= MOBILE ≤ 576 ================= */
+
+@media (width <= 576px) {
+  .card {
+    min-height: unset !important;
+  }
+
+  .card,
+  .reverse {
+    flex-direction: column;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 200px;
+    border-radius: 16px 16px 0 0 !important;
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .content {
+    padding: 20px;
+    border-radius: 0 0 16px 16px;
+  }
+}

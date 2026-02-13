@@ -97,6 +97,10 @@
     @media (width <= 1180px) {
       @content;
     }
+  } @else if $breakpoint == sxl {
+    @media (width <= 1224px) {
+      @content;
+    }
   } @else if $breakpoint == xxl {
     @media (width <= 1440px) {
       @content;

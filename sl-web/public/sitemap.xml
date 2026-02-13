@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="https://www.w3.org/1999/xhtml">
+  <!-- Немецкие страницы -->
+  <url><loc>https://tlsglabel.com/</loc><priority>1.0</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/" /></url>
+  <url><loc>https://tlsglabel.com/leistungen</loc><priority>0.9</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/services" /></url>
+  <url><loc>https://tlsglabel.com/kunstler</loc><priority>0.8</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/artists" /></url>
+  <url><loc>https://tlsglabel.com/uber-uns</loc><priority>0.8</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/about-us" /></url>
+  <url><loc>https://tlsglabel.com/kontakt</loc><priority>0.8</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/contact" /></url>
+  <url><loc>https://tlsglabel.com/privats</loc><priority>0.5</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/privacy" /></url>
+  <url><loc>https://tlsglabel.com/polis</loc><priority>0.5</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/policy" /></url>
+  <url><loc>https://tlsglabel.com/legal-notices</loc><priority>0.5</priority><xhtml:link rel="alternate" hreflang="en" href="https://tlsglabel.com/en/legal-notices" /></url>
+
+  <!-- Английские страницы -->
+  <url><loc>https://tlsglabel.com/en/</loc><priority>1.0</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/" /></url>
+  <url><loc>https://tlsglabel.com/en/services</loc><priority>0.9</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/leistungen" /></url>
+  <url><loc>https://tlsglabel.com/en/artists</loc><priority>0.8</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/kunstler" /></url>
+  <url><loc>https://tlsglabel.com/en/about-us</loc><priority>0.8</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/uber-uns" /></url>
+  <url><loc>https://tlsglabel.com/en/contact</loc><priority>0.8</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/kontakt" /></url>
+  <url><loc>https://tlsglabel.com/en/privacy</loc><priority>0.5</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/privats" /></url>
+  <url><loc>https://tlsglabel.com/en/policy</loc><priority>0.5</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/polis" /></url>
+  <url><loc>https://tlsglabel.com/en/legal-notices</loc><priority>0.5</priority><xhtml:link rel="alternate" hreflang="de" href="https://tlsglabel.com/legal-notices" /></url>
+</urlset>

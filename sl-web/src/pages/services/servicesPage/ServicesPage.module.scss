@@ -1,0 +1,186 @@
+@use "src/styles/mixins" as mixin;
+
+.container {
+  @include mixin.flex-center;
+
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  background-color: #fff;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+// @use "src/styles/mixins" as *;
+// @use "src/styles/variables" as *;
+// @use "sass:color" as color;
+
+// .servicesPage {
+//   background-color: #fefefe;
+//   color: $color-text-primary;
+//   padding-bottom: 80px;
+// }
+
+// /* Hero section */
+// .hero {
+//   position: relative;
+//   width: 100%;
+//   height: 600px;
+//   margin-top: 0;
+
+//   .heroImage {
+//     width: 100%;
+//     height: 100%;
+//     object-fit: cover;
+//     display: block;
+//   }
+
+//   .heroText {
+//     position: absolute;
+//     top: 50%;
+//     left: 50%;
+//     transform: translate(-50%, -50%);
+//     text-align: center;
+//     color: #fff;
+//     text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
+
+//     h1 {
+//       font-family: Montserrat, sans-serif;
+//       font-size: 60px;
+//       line-height: 1.5;
+//       font-weight: 700;
+//       letter-spacing: 0.02em;
+//       margin: 0;
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//     }
+//   }
+// }
+
+// /* Header section */
+// .header {
+//   padding: 80px 0 32px;
+//   font-family: Montserrat, sans-serif;
+
+//   // margin: 0;
+//   text-align: center;
+//   background-color: #fefefe;
+
+//   .subtitle {
+//     font-family: Inter, sans-serif;
+//     font-weight: 600;
+//     font-size: 16px;
+//     line-height: 1.5;
+//     letter-spacing: 0;
+//     color: #696969;
+//   }
+
+//   .title {
+//     font-family: Montserrat, sans-serif;
+//     font-weight: 500;
+//     font-size: 40px;
+//     line-height: 1.5;
+//     padding-top: 8px;
+
+//     // margin-top: 8px;
+//     letter-spacing: 0.02em;
+//     color: #111212;
+//   }
+// }
+
+// /* Service cards section */
+// .cards {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 40px;
+//   align-items: center;
+//   padding-top: 0;
+
+//   // padding-bottom: 80px;
+// }
+
+// @media (width <= 768px) {
+//   .hero {
+//     height: 295px;
+
+//     .heroText {
+//       top: 160px;
+//       left: 50%;
+//       transform: translateX(-50%);
+
+//       h1 {
+//         font-size: 50px;
+//         transform: translateX(0);
+//       }
+//     }
+//   }
+
+//   .header {
+//     padding: 60px 1.5rem 32px;
+
+//     // .subtitle {
+//     //   font-size: 16px;
+//     // }
+
+//     .title {
+//       font-size: 24px;
+//     }
+//   }
+
+//   .cards {
+//     gap: 32px;
+//     padding: 0 0 60px;
+//   }
+// }
+
+// @media (width <= 576px) {
+//   .hero {
+//     height: 280px;
+
+//     .heroImage {
+//       height: 280px;
+//     }
+
+//     .heroText {
+//       top: 50%;
+//       left: 50%;
+//       transform: translate(-50%, -50%);
+
+//       h1 {
+//         font-size: 40px;
+//       }
+//     }
+//   }
+
+//   .header {
+//     padding: 60px 1rem 24px;
+
+//     .subtitle {
+//       font-size: 14px;
+//     }
+
+//     .title {
+//       font-size: 24px;
+//     }
+//   }
+
+//   .cards {
+//     width: 100%;
+//     gap: 24px;
+//     padding: 0 12px 40px;
+//   }
+// }

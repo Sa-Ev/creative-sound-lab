@@ -21,7 +21,7 @@ import {BookingEventsPage} from "src/pages/services/bookingEvents/BookingEventsP
 import {DigitalWebPage} from "src/pages/services/digitalWeb/DigitalWebPage";
 import {PromotionPage} from "src/pages/services/promotion/PromotionPage";
 import {ReleaseDistributionPage} from "src/pages/services/releaseDistribution/ReleaseDistributionPage";
-import {ServicesPage} from "src/pages/services/ServicesPage";
+import {ServicesPage} from "src/pages/services/servicesPage/ServicesPage";
 import {SongWritingPage} from "src/pages/services/songWriting/SongWritingPage";
 import {TonStudioPage} from "src/pages/services/tonStudio/TonStudioPage";
 import {VideoProductionPage} from "src/pages/services/videoProduсtion/VideoProduсtionPage";
