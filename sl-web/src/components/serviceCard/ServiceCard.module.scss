@@ -255,7 +255,32 @@
     bottom: unset;
     right: unset;
     margin-top: 16px;
+    margin-bottom: 0;
     align-self: flex-end;
+  }
+}
+
+@media (width >= 576px) and (width <= 670px) {
+  .text {
+    h3 {
+      font-size: clamp(16px, 0.5vw, 28px);
+      padding-bottom: clamp(5px, 0.2vw, 16px);
+    }
+
+    .description {
+      padding-bottom: clamp(5px, 0.5vw, 16px);
+    }
+  }
+
+  .links {
+    gap: clamp(6px, 0.3vw, 16px);
+  }
+
+  .button {
+    width: clamp(60px, 20vw, 139px);
+    height: clamp(23px, calc(20vw * 0.2878), 40px);
+    font-size: clamp(12px, calc(20vw * 0.129), 18px);
+    margin-top: 12px;
   }
 }
 
