@@ -386,9 +386,9 @@ $card-photo-padding: 10;
 $card-author-title-margin-top: 5;
 $card-raiting-margin-bottom: 16;
 $card-raiting-height: 16;
-$card-info-minsize-desktop: 70;
-$card-info-minsize-tablet: 100;
-$card-info-minsize-mobile: 100;
+$card-info-minsize-desktop: 80;
+$card-info-minsize-tablet: 140;
+$card-info-minsize-mobile: 130;
 
 // -------------------partners------------------//
 $partner-margin-top-desktop: 60;
@@ -420,6 +420,12 @@ $absolut-font-size-ml: 40;
 
 @function vw($px-value, $layout-width) {
   @return math.div($px-value, $layout-width) * 100vw;
+}
+
+@function vw-font($px-value, $layout-width, $min, $max) {
+  $val: math.div($px-value, $layout-width) * 100vw;
+
+  @return clamp(#{$min}, #{$val}, #{$max});
 }
 
 // =====================================================================
@@ -495,9 +501,11 @@ $card-width-desktop-factor: vw($card-width-desktop, $desktop-width);
 $card-header-margin-factor: vw($card-header-margin, $desktop-width);
 $card-author-title-height-factor: vw($card-author-title-height, $desktop-width);
 $card-raiting-height-factor-desktop: vw($card-raiting-height, $desktop-width);
-$card-info-minsize-desktop-factor: vw(
+$card-info-minsize-desktop-factor: vw-font(
   $card-info-minsize-desktop,
-  $desktop-width
+  $desktop-width,
+  70px,
+  100px
 );
 $partner-margin-top-desktop-factor: vw(
   $partner-margin-top-desktop,
@@ -560,13 +568,13 @@ $about-between-text-margin-factor-m: vw(
   $about-between-text-margin-m,
   $desktop-width
 );
-$font-ss-factor: vw($absolut-font-size-ss, $desktop-width);
-$font-sm-factor: vw($absolut-font-size-sm, $desktop-width);
-$font-ms-factor: vw($absolut-font-size-ms, $desktop-width);
-$font-m-factor: vw($absolut-font-size-m, $desktop-width);
-$font-xl-factor: vw($absolut-font-size-xl, $desktop-width);
-$font-l-factor: vw($absolut-font-size-l, $desktop-width);
-$font-ml-factor: vw($absolut-font-size-ml, $desktop-width);
+$font-ss-factor: vw-font($absolut-font-size-ss, $desktop-width, 12px, 50px);
+$font-sm-factor: vw-font($absolut-font-size-sm, $desktop-width, 14px, 50px);
+$font-ms-factor: vw-font($absolut-font-size-ms, $desktop-width, 16px, 50px);
+$font-m-factor: vw-font($absolut-font-size-m, $desktop-width, 18px, 50px);
+$font-xl-factor: vw-font($absolut-font-size-xl, $desktop-width, 24px, 50px);
+$font-l-factor: vw-font($absolut-font-size-l, $desktop-width, 20px, 50px);
+$font-ml-factor: vw-font($absolut-font-size-ml, $desktop-width, 24px, 50px);
 $gallery-margin-top-factor-desktop: vw(
   $gallery-margin-top-desktop,
   $desktop-width
@@ -694,14 +702,39 @@ $about-between-text-margin-factor-m-tablet: vw(
   $about-between-text-margin-m,
   $tablet-width
 );
-$font-sm-factor-tablet: vw($absolut-font-size-sm, $tablet-width);
-$font-ss-factor-tablet: vw($absolut-font-size-ss, $tablet-width);
-$font-l-factor-tablet: vw($absolut-font-size-l, $tablet-width);
-$font-m-factor-tablet: vw($absolut-font-size-m, $tablet-width);
-$font-ms-factor-tablet: vw($absolut-font-size-ms, $tablet-width);
-$font-s-factor-tablet: vw($absolut-font-size-s, $tablet-width);
-$font-ml-factor-tablet: vw($absolut-font-size-ml, $tablet-width);
-$font-msl-factor-tablet: vw($absolut-font-size-msl, $tablet-width);
+$font-sm-factor-tablet: vw-font(
+  $absolut-font-size-sm,
+  $tablet-width,
+  14px,
+  18px
+);
+$font-ss-factor-tablet: vw-font(
+  $absolut-font-size-ss,
+  $tablet-width,
+  12px,
+  16px
+);
+$font-l-factor-tablet: vw-font($absolut-font-size-l, $tablet-width, 20px, 28px);
+$font-m-factor-tablet: vw-font($absolut-font-size-m, $tablet-width, 18px, 24px);
+$font-ms-factor-tablet: vw-font(
+  $absolut-font-size-ms,
+  $tablet-width,
+  16px,
+  20px
+);
+$font-s-factor-tablet: vw-font($absolut-font-size-s, $tablet-width, 14px, 18px);
+$font-ml-factor-tablet: vw-font(
+  $absolut-font-size-ml,
+  $tablet-width,
+  24px,
+  32px
+);
+$font-msl-factor-tablet: vw-font(
+  $absolut-font-size-msl,
+  $tablet-width,
+  20px,
+  28px
+);
 $undertitel-margin-top-tablet-factor: vw(
   $undertitel-margin-top-tablet,
   $tablet-width
@@ -825,7 +858,12 @@ $card-raiting-margin-bottom-factor-mobile: vw(
   $card-raiting-margin-bottom,
   $mobile-width
 );
-$card-info-minsize-mobile-factor: vw($card-info-minsize-mobile, $mobile-width);
+$card-info-minsize-mobile-factor: vw-font(
+  $card-info-minsize-mobile,
+  $mobile-width,
+  80px,
+  130px
+);
 $partner-logo-image-size-mobile-factor: vw(
   $partner-logo-image-size-mobile,
   $mobile-width
@@ -838,12 +876,32 @@ $partner-logo-title-height-mobile-factor: vw(
   $partner-logo-title-height-mobile,
   $mobile-width
 );
-$font-ss-factor-mobile: vw($absolut-font-size-ss, $mobile-width);
-$font-sm-factor-mobile: vw($absolut-font-size-sm, $mobile-width);
-$font-s-factor-mobile: vw($absolut-font-size-s, $mobile-width);
-$font-ml-factor-mobile: vw($absolut-font-size-ml, $mobile-width);
-$font-ms-factor-mobile: vw($absolut-font-size-ms, $mobile-width);
-$font-m-factor-mobile: vw($absolut-font-size-m, $mobile-width);
+$font-ss-factor-mobile: vw-font(
+  $absolut-font-size-ss,
+  $mobile-width,
+  8px,
+  16px
+);
+$font-sm-factor-mobile: vw-font(
+  $absolut-font-size-sm,
+  $mobile-width,
+  10px,
+  18px
+);
+$font-s-factor-mobile: vw-font($absolut-font-size-s, $mobile-width, 12px, 18px);
+$font-ml-factor-mobile: vw-font(
+  $absolut-font-size-ml,
+  $mobile-width,
+  18px,
+  32px
+);
+$font-ms-factor-mobile: vw-font(
+  $absolut-font-size-ms,
+  $mobile-width,
+  12px,
+  20px
+);
+$font-m-factor-mobile: vw-font($absolut-font-size-m, $mobile-width, 14px, 24px);
 $about-between-text-margin-factor-l-mobile: vw(
   $about-between-text-margin-l,
   $mobile-width
