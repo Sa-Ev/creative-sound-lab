@@ -100,7 +100,7 @@ export function DigitalWebPage() {
           />
         </button>
         <span className={styles.mobileTitle}>
-          {tService("breadcrumbs.releasedistribution")}
+          {tService("breadcrumbs.digitalweb")}
         </span>
       </div>
       {/* ---------- BREADCRUMBS ---------- */}
@@ -134,7 +134,7 @@ export function DigitalWebPage() {
           />
         </span>
         <span className={styles.breadcrumbCurrent}>
-          {tService("breadcrumbs.releasedistribution")}
+          {tService("breadcrumbs.digitalweb")}
         </span>
       </nav>
 
