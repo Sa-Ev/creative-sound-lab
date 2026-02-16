@@ -1,13 +1,12 @@
 {
-  "breadcrumb": {
+  "breadcrumbs": {
     "home": "Startseite",
     "services": "Leistungen",
-    "tonstudio": "Tonstudio"
+    "tonstudio": "TonStudio"
   },
   "buttonText": "Anfrage",
   "card1": {
-    "titleLine1": "Aufnahme von Gesang und Instrumenten /",
-    "titleLine2": "Podcast-Aufnahmen",
+    "title": "Aufnahme von Gesang und Instrumenten / Podcast-Aufnahmen",
     "description1": "Wir bieten professionelle Aufnahmen von Gesang und Instrumenten mit modernster Studiotechnik.",
     "description2": "Dank hochwertiger Geräte und erfahrener Tontechniker erhalten Sie stets klaren, brillanten Sound und höchste Produktionsqualität.",
     "description3": "Professionelle Aufnahme und Bearbeitung von Podcasts – mit klarem Sound, technischer Betreuung und optimaler Qualität für Spotify, Apple Podcasts & Co."

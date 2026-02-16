@@ -1,35 +1,34 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router-dom";
 import musikvideosImg from "src/assets/images/musikvideos.avif";
 import postproduktionImg from "src/assets/images/postproduktion.avif";
 import socialMediaImg from "src/assets/images/socialMedia.avif";
+import ArrowLeft from "src/assets/svg/arrowLeft.svg";
+import Separator from "src/assets/svg/Separator.svg";
 import {SimpleServiceCard} from "src/components/simpleServiceCard/SimpleServiceCard";
-import {
-  FIFTH_SERVICE_CARD_HEIGHT,
-  FIRST_SERVICE_CARD_HEIGHT,
-} from "src/constantServices/serviceCardHeights";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/services/videoProductionPage/VideoProductionPage.module.scss";
 
 export function VideoProductionPage() {
-  const {t: translate} = useTranslation("videoproduction");
-
+  const {t: tService} = useTranslation("videoproduction");
+  const navigate = useNavigate();
   const cards = [
     {
       key: "card1",
       image: musikvideosImg,
       imageLeft: true,
-      height: FIFTH_SERVICE_CARD_HEIGHT,
+      /// height: FIFTH_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card1.description1")}
+            {tService("card1.description1")}
           </p>
           <p>
-            {translate("card1.description2")}
+            {tService("card1.description2")}
           </p>
           <ul>
-            {(translate("card1.list", {returnObjects: true}) as string[]).map((item, i) => (
+            {(tService("card1.list", {returnObjects: true}) as string[]).map((item, i) => (
               <li key={i}>
                 {item}
               </li>
@@ -37,7 +36,7 @@ export function VideoProductionPage() {
           </ul>
           <p>
             <strong>
-              {translate("card1.closing")}
+              {tService("card1.closing")}
             </strong>
           </p>
         </>
@@ -47,14 +46,13 @@ export function VideoProductionPage() {
       key: "card2",
       image: socialMediaImg,
       imageLeft: false,
-      height: FIRST_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card2.description1")}
+            {tService("card2.description1")}
           </p>
           <p>
-            {translate("card2.description2")}
+            {tService("card2.description2")}
           </p>
         </>
       ),
@@ -63,14 +61,13 @@ export function VideoProductionPage() {
       key: "card3",
       image: postproduktionImg,
       imageLeft: true,
-      height: FIRST_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card3.description1")}
+            {tService("card3.description1")}
           </p>
           <p>
-            {translate("card3.description2")}
+            {tService("card3.description2")}
           </p>
         </>
       ),
@@ -79,37 +76,85 @@ export function VideoProductionPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.breadcrumb}>
-        {translate("breadcrumb.videoproduction")}
+      {/* ---------- MOBILE BACK ROW ---------- */}
+      <div className={styles.mobileBackRow}>
+        <button
+          className={styles.mobileBackButton}
+          onClick={() => navigate(PATHS.services)}
+          aria-label="Back"
+        >
+          <img
+            src={ArrowLeft}
+            alt=""
+            className={styles.mobileBackIcon}
+          />
+        </button>
+        <span className={styles.mobileTitle}>
+          {tService("breadcrumbs.videoproduction")}
+        </span>
       </div>
+      {/* ---------- BREADCRUMBS ---------- */}
+      <nav className={styles.breadcrumbs}>
+        <button
+          onClick={() => navigate("/")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbHome}`}
+        >
+          {tService("breadcrumbs.home")}
+        </button>
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+        <button
+          onClick={() => navigate("/services")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbBack}`}
+        >
+          <span className={styles.breadcrumbText}>
+            {tService("breadcrumbs.services")}
+          </span>
+        </button>
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+        <span className={styles.breadcrumbCurrent}>
+          {tService("breadcrumbs.videoproduction")}
+        </span>
+      </nav>
 
-      {cards.map(({key, image, imageLeft, height, description}) => (
+      {cards.map(({key, image, imageLeft, description}) => (
         <SimpleServiceCard
           key={key}
           title={
             key === "card3"
               ? (
                 <>
-                  {translate("card3.titleLine1")}
+                  {tService("card3.titleLine1")}
                   <br />
-                  {translate("card3.titleLine2")}
+                  {tService("card3.titleLine2")}
                 </>
               )
               : (
-                translate(`${key}.title`)
+                tService(`${key}.title`)
               )
           }
           alt={
             key === "card3"
-              ? `${translate("card3.titleLine1")} ${translate("card3.titleLine2")}`
-              : translate(`${key}.title`)
+              ? `${tService("card3.titleLine1")} ${tService("card3.titleLine2")}`
+              : tService(`${key}.title`)
           }
-          height={height}
+          /// height,height={height}
           description={description}
           image={image}
           imageLeft={imageLeft}
           buttonUrl={PATHS.contacts}
-          buttonText={translate("buttonText")}
+          buttonText={tService("buttonText")}
         />
       ))}
     </div>

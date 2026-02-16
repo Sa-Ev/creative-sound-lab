@@ -1,36 +1,33 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router-dom";
 import videosImg from "src/assets/images/AboutUs_Galerie_4.avif";
 import contentImg from "src/assets/images/content.avif";
 import postEditImg from "src/assets/images/postEdit.avif";
+import ArrowLeft from "src/assets/svg/ArrowLeft.svg";
+import Separator from "src/assets/svg/Separator.svg";
 import {SimpleServiceCard} from "src/components/simpleServiceCard/SimpleServiceCard";
-import {
-  SECOND_SERVICE_CARD_HEIGHT,
-  SIXTH_SERVICE_CARD_HEIGHT,
-} from "src/constantServices/serviceCardHeights";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/services/releaseDistributionPage/ReleaseDistributionPage.module.scss";
 
 export function ReleaseDistributionPage() {
-  const {t: translate} = useTranslation("releaseDistribution");
-
-  // Описываем все карточки в массиве
+  const {t: tService} = useTranslation("releaseDistribution");
+  const navigate = useNavigate();
   const cards = [
     {
       key: "card1",
       image: videosImg,
       imageLeft: true,
-      height: SECOND_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card1.text1")}
+            {tService("card1.text1")}
           </p>
           <p>
-            {translate("card1.text2")}
+            {tService("card1.text2")}
           </p>
           <ul>
-            {(translate("card1.list", {returnObjects: true}) as string[]).map((item, i) => (
+            {(tService("card1.list", {returnObjects: true}) as string[]).map((item, i) => (
               <li key={i}>
                 {item}
               </li>
@@ -38,7 +35,7 @@ export function ReleaseDistributionPage() {
           </ul>
           <p>
             <strong>
-              {translate("card1.closing")}
+              {tService("card1.closing")}
             </strong>
           </p>
         </>
@@ -48,17 +45,16 @@ export function ReleaseDistributionPage() {
       key: "card2",
       image: contentImg,
       imageLeft: false,
-      height: SECOND_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card2.text1")}
+            {tService("card2.text1")}
           </p>
           <p>
-            {translate("card2.text2")}
+            {tService("card2.text2")}
           </p>
           <ul>
-            {(translate("card2.list", {returnObjects: true}) as string[]).map((item, i) => (
+            {(tService("card2.list", {returnObjects: true}) as string[]).map((item, i) => (
               <li key={i}>
                 {item}
               </li>
@@ -66,7 +62,7 @@ export function ReleaseDistributionPage() {
           </ul>
           <p>
             <strong>
-              {translate("card2.closing")}
+              {tService("card2.closing")}
             </strong>
           </p>
         </>
@@ -76,17 +72,16 @@ export function ReleaseDistributionPage() {
       key: "card3",
       image: postEditImg,
       imageLeft: true,
-      height: SIXTH_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card3.text1")}
+            {tService("card3.text1")}
           </p>
           <p>
-            {translate("card3.text2")}
+            {tService("card3.text2")}
           </p>
           <ul>
-            {(translate("card3.list", {returnObjects: true}) as string[]).map((item, i) => (
+            {(tService("card3.list", {returnObjects: true}) as string[]).map((item, i) => (
               <li key={i}>
                 {item}
               </li>
@@ -94,7 +89,7 @@ export function ReleaseDistributionPage() {
           </ul>
           <p>
             <strong>
-              {translate("card3.closing")}
+              {tService("card3.closing")}
             </strong>
           </p>
         </>
@@ -104,21 +99,68 @@ export function ReleaseDistributionPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.breadcrumb}>
-        {translate("breadcrumb.releasedistribution")}
+      {/* ---------- MOBILE BACK ROW ---------- */}
+      <div className={styles.mobileBackRow}>
+        <button
+          className={styles.mobileBackButton}
+          onClick={() => navigate(PATHS.services)}
+          aria-label="Back"
+        >
+          <img
+            src={ArrowLeft}
+            alt=""
+            className={styles.mobileBackIcon}
+          />
+        </button>
+        <span className={styles.mobileTitle}>
+          {tService("breadcrumbs.releasedistribution")}
+        </span>
       </div>
+      {/* ---------- BREADCRUMBS ---------- */}
+      <nav className={styles.breadcrumbs}>
+        <button
+          onClick={() => navigate("/")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbHome}`}
+        >
+          {tService("breadcrumbs.home")}
+        </button>
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+        <button
+          onClick={() => navigate("/services")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbBack}`}
+        >
+          <span className={styles.breadcrumbText}>
+            {tService("breadcrumbs.services")}
+          </span>
+        </button>
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+        <span className={styles.breadcrumbCurrent}>
+          {tService("breadcrumbs.releasedistribution")}
+        </span>
+      </nav>
 
-      {cards.map(({key, image, imageLeft, height, description}) => (
+      {cards.map(({key, image, imageLeft, description}) => (
         <SimpleServiceCard
           key={key}
-          title={translate(`${key}.title`)}
-          alt={translate(`${key}.title`)}
-          height={height}
+          title={tService(`${key}.title`)}
+          alt={tService(`${key}.title`)}
           description={description}
           image={image}
           imageLeft={imageLeft}
-          buttonUrl={PATHS.contacts} // Кнопка автоматически для всех карточек
-          buttonText={translate("buttonText")}
+          buttonUrl={PATHS.contacts}
+          buttonText={tService("buttonText")}
         />
       ))}
     </div>

@@ -77,6 +77,10 @@
     @media (width <= 576px) {
       @content;
     }
+  } @else if $breakpoint == smx {
+    @media (width <= 650px) {
+      @content;
+    }
   } @else if $breakpoint == md {
     @media (width <= 768px) {
       @content;

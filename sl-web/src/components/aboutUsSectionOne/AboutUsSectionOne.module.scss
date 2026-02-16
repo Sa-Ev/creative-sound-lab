@@ -146,12 +146,12 @@
   }
 }
 
-/* ------------------ Media Queries (SM) ------------------ */
+/* ------------------ Media Queries (SMx) ------------------ */
 
 @include respond(sm) {
   .Section1 {
     flex-direction: column;
-    height: 504px;
+    height: fit-content;
     min-height: 100%;
     margin: 0 $about-offset-factor-left-right-mobile
       $about-margin-cart-between-mobile-factor;
@@ -171,27 +171,28 @@
 
     .Section1TitleText {
       .Section1TitleTexth1 {
-        font-size: $font-ss-factor-mobile;
+        font-size: 12px;
       }
 
       .Section1TitleTexth2 {
-        font-size: $font-sm-factor-mobile;
+        margin: 16px 0 8px;
+        font-size: 18px;
         height: auto;
       }
 
       .Section1TitleTexth3 {
-        font-size: $font-ss-factor-mobile;
+        font-size: 12px;
         line-height: 22px;
       }
     }
 
     .Section1Paragraph {
-      font-size: $font-s-factor-mobile;
+      font-size: 14px;
       font-weight: $font-weight-regular;
     }
 
     .Section1ParagraphBold {
-      font-size: $font-s-factor-mobile;
+      font-size: 14px;
       font-weight: $font-weight-regular;
     }
   }
