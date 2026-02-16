@@ -1,45 +1,44 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router-dom";
 import designImg from "src/assets/images/design.avif";
 import mediaSupportImg from "src/assets/images/mediaSupport.avif";
 import websitesImg from "src/assets/images/websites.avif";
+import ArrowLeft from "src/assets/svg/arrowLeft.svg";
+import Separator from "src/assets/svg/Separator.svg";
 import {SimpleServiceCard} from "src/components/simpleServiceCard/SimpleServiceCard";
-import {
-  FIRST_SERVICE_CARD_HEIGHT,
-  THIRD_SERVICE_CARD_HEIGHT,
-} from "src/constantServices/serviceCardHeights";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/services/digitalWebPage/DigitalWebPage.module.scss";
 
 export function DigitalWebPage() {
-  const {t: translate} = useTranslation("digitalweb");
-
+  const {t: tService} = useTranslation("digitalweb");
+  const navigate = useNavigate();
   const cards = [
     {
       key: "card1",
       image: websitesImg,
       imageLeft: true,
-      height: FIRST_SERVICE_CARD_HEIGHT,
+
       description: (
         <>
           <p>
-            {translate("card1.text1")}
+            {tService("card1.text1")}
           </p>
 
           <p>
-            {translate("card1.text2_before")}
+            {tService("card1.text2_before")}
             <strong>
-              {translate("card1.text2_bold1")}
+              {tService("card1.text2_bold1")}
             </strong>
-            {translate("card1.text2_middle")}
+            {tService("card1.text2_middle")}
             <strong>
-              {translate("card1.text2_bold2")}
+              {tService("card1.text2_bold2")}
             </strong>
-            {translate("card1.text2_after")}
+            {tService("card1.text2_after")}
           </p>
 
           <p>
-            {translate("card1.text3")}
+            {tService("card1.text3")}
           </p>
         </>
       ),
@@ -48,14 +47,13 @@ export function DigitalWebPage() {
       key: "card2",
       image: designImg,
       imageLeft: false,
-      height: FIRST_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card2.text1")}
+            {tService("card2.text1")}
           </p>
           <p>
-            {translate("card2.text2")}
+            {tService("card2.text2")}
           </p>
         </>
       ),
@@ -64,22 +62,21 @@ export function DigitalWebPage() {
       key: "card3",
       image: mediaSupportImg,
       imageLeft: true,
-      height: THIRD_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
-            {translate("card3.text1")}
+            {tService("card3.text1")}
           </p>
           <p>
-            {translate("card3.text2")}
+            {tService("card3.text2")}
           </p>
 
           <ul>
             <li>
-              {translate("card3.list.0")}
+              {tService("card3.list.0")}
             </li>
             <li>
-              {translate("card3.list.1")}
+              {tService("card3.list.1")}
             </li>
           </ul>
         </>
@@ -89,38 +86,68 @@ export function DigitalWebPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.breadcrumb}>
-        {translate("breadcrumb.home")}
-        {" "}
-        {" "}
-        {" "}
-        &gt;
-        {" "}
-        {" "}
-        {" "}
-        {translate("breadcrumb.services")}
-        {" "}
-        {" "}
-        {" "}
-        &gt;
-        {" "}
-        {" "}
-        {" "}
-        {translate("breadcrumb.digitalweb")}
-        {" "}
+      {/* ---------- MOBILE BACK ROW ---------- */}
+      <div className={styles.mobileBackRow}>
+        <button
+          className={styles.mobileBackButton}
+          onClick={() => navigate(PATHS.services)}
+          aria-label="Back"
+        >
+          <img
+            src={ArrowLeft}
+            alt=""
+            className={styles.mobileBackIcon}
+          />
+        </button>
+        <span className={styles.mobileTitle}>
+          {tService("breadcrumbs.releasedistribution")}
+        </span>
       </div>
+      {/* ---------- BREADCRUMBS ---------- */}
+      <nav className={styles.breadcrumbs}>
+        <button
+          onClick={() => navigate("/")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbHome}`}
+        >
+          {tService("breadcrumbs.home")}
+        </button>
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+        <button
+          onClick={() => navigate("/services")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbBack}`}
+        >
+          <span className={styles.breadcrumbText}>
+            {tService("breadcrumbs.services")}
+          </span>
+        </button>
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+        <span className={styles.breadcrumbCurrent}>
+          {tService("breadcrumbs.releasedistribution")}
+        </span>
+      </nav>
 
-      {cards.map(({key, image, imageLeft, height, description}) => (
+      {cards.map(({key, image, imageLeft, description}) => (
         <SimpleServiceCard
           key={key}
-          title={translate(`${key}.title`)}
-          alt={translate(`${key}.title`)}
-          height={height}
+          title={tService(`${key}.title`)}
+          alt={tService(`${key}.title`)}
           description={description}
           image={image}
           imageLeft={imageLeft}
           buttonUrl={PATHS.contacts}
-          buttonText={translate("buttonText")}
+          buttonText={tService("buttonText")}
         />
       ))}
     </div>

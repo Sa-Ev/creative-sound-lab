@@ -1,8 +1,8 @@
 {
-  "breadcrumb": {
+  "breadcrumbs": {
     "home": "Startseite",
     "services": "Leistungen",
-    "videoproduction": "Videoproduction"
+    "videoproduction": "Videoproduktion"
   },
   "buttonText": "Anfrage",
   "card1": {

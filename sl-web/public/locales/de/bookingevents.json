@@ -1,8 +1,8 @@
 {
-  "breadcrumb": {
+  "breadcrumbs": {
     "home": "Startseite",
     "services": "Leistungen",
-    "bookingevents": "Booking & Events"
+    "bookingevents": "Buchung & Veranstaltungen"
   },
   "buttonText": "Anfrage",
   "card1": {

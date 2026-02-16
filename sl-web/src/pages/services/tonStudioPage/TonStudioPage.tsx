@@ -7,14 +7,12 @@ import podcastImg from "src/assets/images/podcast.avif";
 import ArrowLeft from "src/assets/svg/arrowLeft.svg";
 import Separator from "src/assets/svg/Separator.svg";
 import {SimpleServiceCard} from "src/components/simpleServiceCard/SimpleServiceCard";
-import {FIRST_SERVICE_CARD_HEIGHT} from "src/constantServices/serviceCardHeights";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/services/tonStudioPage/TonStudioPage.module.scss";
 
 export function TonStudioPage() {
-  const {t: translate} = useTranslation("tonstudio");
+  const {t: tService} = useTranslation("tonstudio");
   const navigate = useNavigate();
-
   const cards = [
     {
       key: "card1",
@@ -23,13 +21,13 @@ export function TonStudioPage() {
       description: (
         <>
           <p>
-            {translate("card1.description1")}
+            {tService("card1.description1")}
           </p>
           <p>
-            {translate("card1.description2")}
+            {tService("card1.description2")}
           </p>
           <p>
-            {translate("card1.description3")}
+            {tService("card1.description3")}
           </p>
         </>
       ),
@@ -41,10 +39,10 @@ export function TonStudioPage() {
       description: (
         <>
           <p>
-            {translate("card2.description1")}
+            {tService("card2.description1")}
           </p>
           <p>
-            {translate("card2.description2")}
+            {tService("card2.description2")}
           </p>
         </>
       ),
@@ -56,10 +54,10 @@ export function TonStudioPage() {
       description: (
         <>
           <p>
-            {translate("card3.description1")}
+            {tService("card3.description1")}
           </p>
           <p>
-            {translate("card3.description2")}
+            {tService("card3.description2")}
           </p>
         </>
       ),
@@ -67,10 +65,7 @@ export function TonStudioPage() {
   ];
 
   return (
-    <div
-      className={styles.container}
-      style={{"--back-icon": `url(${ArrowLeft})`} as React.CSSProperties}
-    >
+    <div className={styles.container}>
       {/* ---------- MOBILE BACK ROW ---------- */}
       <div className={styles.mobileBackRow}>
         <button
@@ -84,21 +79,18 @@ export function TonStudioPage() {
             className={styles.mobileBackIcon}
           />
         </button>
-
         <span className={styles.mobileTitle}>
-          {translate("breadcrumbs.tonstudio", {defaultValue: "Tonstudio"})}
+          {tService("breadcrumbs.tonstudio")}
         </span>
       </div>
       {/* ---------- BREADCRUMBS ---------- */}
       <nav className={styles.breadcrumbs}>
-
         <button
-          onClick={() => navigate(PATHS.home)}
+          onClick={() => navigate("/")}
           className={`${styles.breadcrumbLink} ${styles.breadcrumbHome}`}
         >
-          {translate("breadcrumbs.home", {defaultValue: "Startseite"})}
+          {tService("breadcrumbs.home")}
         </button>
-
         <span className={styles.breadcrumbSeparator}>
           <img
             src={Separator}
@@ -106,16 +98,14 @@ export function TonStudioPage() {
             className={styles.icon_separator}
           />
         </span>
-
         <button
-          onClick={() => navigate(PATHS.services)}
+          onClick={() => navigate("/services")}
           className={`${styles.breadcrumbLink} ${styles.breadcrumbBack}`}
         >
           <span className={styles.breadcrumbText}>
-            {translate("breadcrumbs.services", {defaultValue: "Leistungen"})}
+            {tService("breadcrumbs.services")}
           </span>
         </button>
-
         <span className={styles.breadcrumbSeparator}>
           <img
             src={Separator}
@@ -123,9 +113,8 @@ export function TonStudioPage() {
             className={styles.icon_separator}
           />
         </span>
-
         <span className={styles.breadcrumbCurrent}>
-          {translate("breadcrumbs.tonstudio", {defaultValue: "Tonstudio"})}
+          {tService("breadcrumbs.tonstudio")}
         </span>
       </nav>
 
@@ -137,24 +126,23 @@ export function TonStudioPage() {
             key === "card1"
               ? (
                 <>
-                  {translate("card1.titleLine1")}
-                  <br />
-                  {translate("card1.titleLine2")}
+                  {tService("card1.title")}
+                  {/* {tService("card1.titleLine2")} */}
                 </>
               )
-              : translate(`${key}.title`)
+              : tService(`${key}.title`)
           }
           alt={
             key === "card1"
-              ? `${translate("card1.titleLine1")} ${translate("card1.titleLine2")}`
-              : translate(`${key}.title`)
+              ? `${tService("card1.titleLine1")} ${tService("card1.titleLine2")}`
+              : tService(`${key}.title`)
           }
-          height={FIRST_SERVICE_CARD_HEIGHT}
+          /// height={FIRST_SERVICE_CARD_HEIGHT}
           description={description}
           image={image}
           imageLeft={imageLeft}
           buttonUrl={PATHS.contacts}
-          buttonText={translate("buttonText")}
+          buttonText={tService("buttonText")}
         />
       ))}
     </div>

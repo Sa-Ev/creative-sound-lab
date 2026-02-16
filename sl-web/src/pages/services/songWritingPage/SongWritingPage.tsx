@@ -1,21 +1,25 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router-dom";
 import personalSongsImg from "src/assets/images/personalSongs.avif";
 import professionalSongImg from "src/assets/images/professionalSong.avif";
+import ArrowLeft from "src/assets/svg/arrowLeft.svg";
+import Separator from "src/assets/svg/Separator.svg";
 import {SimpleServiceCard} from "src/components/simpleServiceCard/SimpleServiceCard";
-import {FOURTH_SERVICE_CARD_HEIGHT, SEVENTH_SERVICE_CARD_HEIGHT} from "src/constantServices/serviceCardHeights";
+/// import {FOURTH_SERVICE_CARD_HEIGHT, SEVENTH_SERVICE_CARD_HEIGHT} from "src/constantServices/serviceCardHeights";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/services/songWritingPage/SongWritingPage.module.scss";
 
 export function SongWritingPage() {
   const {t: translate} = useTranslation("songwriting");
+  const navigate = useNavigate();
 
   const cards = [
     {
       key: "card1",
       image: personalSongsImg,
       imageLeft: true,
-      height: FOURTH_SERVICE_CARD_HEIGHT,
+      /// height: FOURTH_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
@@ -53,7 +57,7 @@ export function SongWritingPage() {
       key: "card2",
       image: professionalSongImg,
       imageLeft: false,
-      height: SEVENTH_SERVICE_CARD_HEIGHT,
+      /// height: SEVENTH_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
@@ -108,22 +112,69 @@ export function SongWritingPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.breadcrumb}>
-        {translate("breadcrumb.home")}
-        {" "}
-        &gt;
-        {translate("breadcrumb.services")}
-        {" "}
-        &gt;
-        {translate("breadcrumb.songwriting")}
-      </div>
+      <div className={styles.mobileBackRow}>
+        <button
+          className={styles.mobileBackButton}
+          onClick={() => navigate(PATHS.services)}
+          aria-label="Back"
+        >
+          <img
+            src={ArrowLeft}
+            alt=""
+            className={styles.mobileBackIcon}
+          />
+        </button>
 
-      {cards.map(({key, image, imageLeft, height, description}) => (
+        <span className={styles.mobileTitle}>
+          {translate("breadcrumbs.songwriting")}
+        </span>
+      </div>
+      {/* ---------- BREADCRUMBS ---------- */}
+      <nav className={styles.breadcrumbs}>
+
+        <button
+          onClick={() => navigate("PATHS.home")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbHome}`}
+        >
+          {translate("breadcrumbs.home")}
+        </button>
+
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+
+        <button
+          onClick={() => navigate("/services")}
+          className={`${styles.breadcrumbLink} ${styles.breadcrumbBack}`}
+        >
+          <span className={styles.breadcrumbText}>
+            {translate("breadcrumbs.services", {defaultValue: "Leistungen"})}
+          </span>
+        </button>
+
+        <span className={styles.breadcrumbSeparator}>
+          <img
+            src={Separator}
+            alt=""
+            className={styles.icon_separator}
+          />
+        </span>
+
+        <span className={styles.breadcrumbCurrent}>
+          {translate("breadcrumbs.songwriting")}
+        </span>
+      </nav>
+
+      {cards.map(({key, image, imageLeft, description}) => (
         <SimpleServiceCard
           key={key}
           title={translate(`${key}.title`)}
           alt={translate(`${key}.title`)}
-          height={height} // Высота из констант
+          /// height={height} // Высота из констант
           description={description}
           image={image}
           imageLeft={imageLeft}

@@ -102,7 +102,7 @@
 @include respond(sm) {
   .Section2 {
     flex-direction: column;
-    height: $vh-factor-mobile;
+    height: fit-content;
     margin-right: $about-offset-factor-left-right-mobile;
     margin-left: $about-offset-factor-left-right-mobile;
     box-sizing: border-box;
@@ -135,7 +135,7 @@
     }
 
     .Section2Text {
-      font-size: $font-s-factor-mobile;
+      font-size: 14px;
     }
   }
 }
