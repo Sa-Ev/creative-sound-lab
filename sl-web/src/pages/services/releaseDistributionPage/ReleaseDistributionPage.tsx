@@ -4,7 +4,7 @@ import {useNavigate} from "react-router-dom";
 import videosImg from "src/assets/images/AboutUs_Galerie_4.avif";
 import contentImg from "src/assets/images/content.avif";
 import postEditImg from "src/assets/images/postEdit.avif";
-import ArrowLeft from "src/assets/svg/ArrowLeft.svg";
+import ArrowLeft from "src/assets/svg/arrowLeft.svg";
 import Separator from "src/assets/svg/Separator.svg";
 import {SimpleServiceCard} from "src/components/simpleServiceCard/SimpleServiceCard";
 import {PATHS} from "src/routes/routes";
