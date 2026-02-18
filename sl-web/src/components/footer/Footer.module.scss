@@ -1,6 +1,8 @@
 @use "src/styles/main" as *;
 
 .footer {
+  position: relative;
+  z-index: 10;
   background: $color-background-main;
   color: $color-text-primary;
   font-family:
