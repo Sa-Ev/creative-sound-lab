@@ -1,0 +1,37 @@
+{
+  "breadcrumbs": {
+    "home": "Home",
+    "services": "Services",
+    "digitalweb": "Digital & Web"
+  },
+  "buttonText": "Request",
+  "card1": {
+    "title": "Websites for Artists, Companies and Brands",
+
+    "text1": "We create tailor-made websites that are modern, functional and user-friendly.",
+
+    "text2_before": "Our team ensures ",
+    "text2_bold1": "search engine optimization (SEO)",
+    "text2_middle": " and supports you with ",
+    "text2_bold2": "online marketing",
+    "text2_after": ", so your website not only looks great but is also easy to find.",
+
+    "text3": "With creative ideas and professional support, we successfully position your brand in the digital market."
+  },
+
+  "card2": {
+    "title": "Design & Branding",
+    "text1": "Strong design is more than just visuals – it tells a story.",
+    "text2": "We create unique logos, visual concepts and brand identities that build recognition and evoke emotions."
+  },
+
+  "card3": {
+    "title": "Social Media Content & Management",
+    "text1": "Not sure how to manage social media professionally – or simply don’t have the time?",
+    "text2": "Our young and professional creative team takes care of it for you.",
+    "list": [
+      "Creation & planning of social media content",
+      "Regular posting & community management"
+    ]
+  }
+}

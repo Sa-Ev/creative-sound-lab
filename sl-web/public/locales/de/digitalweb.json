@@ -1,0 +1,37 @@
+{
+  "breadcrumbs": {
+    "home": "Startseite",
+    "services": "Leistungen",
+    "digitalweb": "Digital & Web"
+  },
+  "buttonText": "Anfrage",
+  "card1": {
+    "title": "Webseiten für Künstler, Unternehmen und Marken",
+
+    "text1": "Wir entwickeln maßgeschneiderte Webseiten, die modern, funktional und benutzerfreundlich sind.",
+
+    "text2_before": "Unser Team sorgt für ",
+    "text2_bold1": "Suchmaschinenoptimierung (SEO)",
+    "text2_middle": " und begleitet Sie bei ",
+    "text2_bold2": "der Online-Vermarktung",
+    "text2_after": ", damit Ihre Seite nicht nur gut aussieht, sondern auch gefunden wird.",
+
+    "text3": "Mit kreativen Ideen und professioneller Betreuung bringen wir Ihre Marke erfolgreich auf den digitalen Markt."
+  },
+
+  "card2": {
+    "title": "Design & Branding",
+    "text1": "Ein starkes Design ist mehr als nur Optik – es erzählt eine Geschichte.",
+    "text2": "Wir entwickeln einzigartige Logos, visuelle Konzepte und Markenidentitäten, die Wiedererkennung schaffen und Emotionen wecken."
+  },
+
+  "card3": {
+    "title": "Social-Media-Content & Betreuung",
+    "text1": "Sie wissen nicht, wie man Social Media professionell führt – oder Ihnen fehlt einfach die Zeit?",
+    "text2": "Unsere junge, professionelle Kreativcrew übernimmt das für Sie.",
+    "list": [
+      "Erstellung & Planung von Social-Media-Content",
+      "Regelmäßiges Posten & Community-Management"
+    ]
+  }
+}

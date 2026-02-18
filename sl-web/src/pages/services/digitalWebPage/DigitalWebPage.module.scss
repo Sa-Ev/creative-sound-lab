@@ -1,0 +1,123 @@
+@use "src/styles/mixins" as mixin;
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; // центрируем карточки
+  gap: 40px;
+  padding: 0 40px 80px;
+}
+
+.text {
+  white-space: pre-line;
+}
+
+/* ---------- BREADCRUMBS ---------- */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 40px;
+  margin-left: 0;
+}
+
+.breadcrumbLink {
+  background: none;
+  border: none;
+  font-family: Inter, sans-serif;
+  color: #696969;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+
+  &:hover {
+    // color: #1C4CA7;
+    text-decoration: underline;
+  }
+}
+
+.breadcrumbSeparator {
+  /* Safari, iOS */
+
+  /* Firefox */
+
+  /* Edge (legacy) */
+  user-select: none; /* Modern browsers */
+  width: 24px;
+}
+
+.breadcrumbCurrent {
+  color: #111212;
+  font-weight: 500;
+}
+
+.breadcrumbBack {
+  position: relative;
+}
+
+.mobileBackRow {
+  display: none;
+}
+
+@media (width <= 1000px) and (width >= 576px) {
+  .container {
+    align-items: stretch;
+    gap: 32px; /* ✅ расстояние между карточками */
+    padding: 0 20px 80px;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+
+/* ============================= */
+
+/* ========= MOBILE (≤578) ===== */
+
+/* ============================= */
+@media (width < 576px) {
+  .container {
+    padding: 0 63px 60px;
+  }
+
+  .breadcrumbs {
+    display: none;
+  }
+
+  .mobileBackRow {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 576px;
+    height: 21px;
+    margin: 32px auto 0;
+    padding: 0;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .mobileBackButton {
+    width: 24px; /* поле стрелки */
+    height: 21px;
+    background-color: #fff;
+    border: none;
+    cursor: pointer; /* фактический размер стрелки */
+    mask: var(--back-icon) no-repeat center;
+    mask-size: 12px 8px;
+    flex-shrink: 0;
+  }
+
+  .mobileTitle {
+    font-weight: 500;
+    color: #111212;
+    margin: auto;
+  }
+}

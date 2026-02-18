@@ -6,10 +6,10 @@
 }
 
 .UnderTitle {
-  margin: $undertitel-margin-top-desktop-factor auto
-    $undertitel-margin-bottom-desktop-factor auto;
+  margin-top: $undertitel-margin-top-desktop-factor;
+  margin-bottom: $undertitel-margin-bottom-desktop-factor;
   text-align: center;
-  width: 100%;
+  width: auto;
   font-weight: $font-weight-medium;
 }
 
@@ -23,6 +23,7 @@
 }
 
 .UnderTitleLink {
+  display: inline-block;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;

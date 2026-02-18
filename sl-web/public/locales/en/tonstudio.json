@@ -1,0 +1,26 @@
+{
+  "breadcrumbs": {
+    "home": "Home",
+    "services": "Services",
+    "tonstudio": "Recording Studio"
+  },
+  "buttonText": "Request",
+  "card1": {
+    "title": "Vocal & Instrument Recording / Podcast Production",
+    "description1": "We offer professional vocal and instrument recordings using state-of-the-art studio technology.",
+    "description2": "Thanks to high-end equipment and experienced sound engineers, you always get clear, brilliant sound and top production quality.",
+    "description3": "Professional podcast recording and editing – with clean sound, technical support and optimal quality for Spotify, Apple Podcasts & more."
+  },
+
+  "card2": {
+    "title": "Arrangements & Music Production",
+    "description1": "We create unique arrangements that no AI can replace – using modern technology and over 30 years of experience in international hit production.",
+    "description2": "The result is a sound that is individual, professional and unmistakable."
+  },
+
+  "card3": {
+    "title": "Mix & Mastering",
+    "description1": "Using high-end analog equipment, we give our mixes a warm and balanced sound.",
+    "description2": "Professional mastering ensures your songs sound perfect on every platform – radio, streaming or TV."
+  }
+}

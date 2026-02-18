@@ -1,0 +1,40 @@
+{
+  "hero": {
+    "alt": "Kontakt Hero"
+  },
+  "contacts": {
+    "title": "Kontakt"
+  },
+  "form": {
+    "title": "Bei Fragen schreiben Sie uns.",
+    "subtitle": "Schreiben Sie uns – wir helfen gern!",
+    "subtitleNote": "Sie erhalten eine Bestätigung an Ihre E-Mail-Adresse.",
+    "firstname": "Vorname",
+    "lastname": "Name",
+    "email": "E-Mail",
+    "subject": "Thema",
+    "subjectPlaceholder": "Bitte wählen Sie ein Thema aus",
+    "message": "Nachricht",
+    "messageHint": "Ihre Nachricht in ca. 100 Wörtern...",
+    "submit": "Senden",
+    "sending": "Wird gesendet...",
+    "consent": "Ja, ich habe die Datenschutzerklärung gelesen und bin damit einverstanden, dass meine Angaben zur Kontaktaufnahme und für Rückfragen elektronisch gespeichert und verarbeitet werden. Eine Nutzung erfolgt ausschließlich zweckgebunden zur Bearbeitung meiner Anfrage. Mit dem Absenden des Formulars erkläre ich mich mit der Verarbeitung meiner Daten einverstanden.",
+    "subjects": [
+      "Tonstudio",
+      "Videoproduktion",
+      "Digital & Web",
+      "Songwriting & besondere Lieder",
+      "Buchung & Events",
+      "Release & Distribution Service",
+      "Ein anderes Thema"
+    ],
+    "success": "Ihre Nachricht wurde erfolgreich gesendet!"
+  },
+  "errors": {
+    "fillAll": "Bitte füllen Sie alle Felder aus.",
+    "acceptConsent": "Bitte akzeptieren Sie die Datenschutzerklärung.",
+    "confirmCaptcha": "Bitte bestätigen Sie das CAPTCHA.",
+    "network": "Es gibt ein Problem mit der Netzwerkverbindung. Bitte versuchen Sie es später erneut.",
+    "server": "Es ist ein Serverfehler aufgetreten. Bitte versuchen Sie es später erneut."
+  }
+}

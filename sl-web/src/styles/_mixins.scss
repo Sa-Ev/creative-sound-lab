@@ -77,6 +77,10 @@
     @media (width <= 576px) {
       @content;
     }
+  } @else if $breakpoint == smx {
+    @media (width <= 650px) {
+      @content;
+    }
   } @else if $breakpoint == md {
     @media (width <= 768px) {
       @content;
@@ -95,6 +99,10 @@
     }
   } @else if $breakpoint == l {
     @media (width <= 1180px) {
+      @content;
+    }
+  } @else if $breakpoint == sxl {
+    @media (width <= 1224px) {
       @content;
     }
   } @else if $breakpoint == xxl {

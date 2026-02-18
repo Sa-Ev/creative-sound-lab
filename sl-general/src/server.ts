@@ -3,6 +3,7 @@ import {env} from 'src/config/env';
 import {HTTP_STATUS} from 'src/constants/httpStatus';
 import {artistRouter} from 'src/routes/artistRouter';
 import {authRouter} from 'src/routes/authRouter';
+import {emailRouter} from 'src/routes/emailRouter';
 import {uploadRouter} from 'src/routes/uploadRouter';
 import {AuditEvent, logError, logSuccess} from 'src/utils/auditLogger';
 import express, {Express, NextFunction, Request, Response} from 'express';
@@ -18,7 +19,9 @@ app.get('/', (_req: Request, res: Response) => {
 });
 
 app.use('/api/auth', authRouter);
-app.use('/artists', artistRouter);
+app.use('/api/artists', artistRouter);
+
+app.use('/api', emailRouter);
 app.use('/api/upload', uploadRouter);
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

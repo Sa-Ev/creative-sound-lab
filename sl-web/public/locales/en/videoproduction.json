@@ -1,0 +1,33 @@
+{
+  "breadcrumbs": {
+    "home": "Home",
+    "services": "Services",
+    "videoproduction": "Video Production"
+  },
+  "buttonText": "Request",
+  "card1": {
+    "title": "Music Videos & Image Films",
+    "description1": "A powerful video makes the difference. We create unique music videos, commercial and image films – creative, professional and modern.",
+    "description2": "The idea is based either on your concept or we develop a unique style together that fits you perfectly.",
+    "list": [
+      "Creative concept & storyboard",
+      "Filming with a professional team",
+      "Editing, color grading & post-production",
+      "Suitable for TV, social media & events"
+    ],
+    "closing": "Your video — your style — your story."
+  },
+
+  "card2": {
+    "title": "Content for Social Media",
+    "description1": "Our specialists handle editing, color correction and visual effects using professional software.",
+    "description2": "This ensures every video receives the perfect look and maximum impact."
+  },
+
+  "card3": {
+    "titleLine1": "Post-production:",
+    "titleLine2": "Editing, Color Grading, Effects",
+    "description1": "Our specialists handle editing, color correction and visual effects using professional software.",
+    "description2": "This ensures every video receives the perfect look and maximum impact."
+  }
+}

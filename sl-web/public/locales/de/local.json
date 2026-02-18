@@ -1,0 +1,43 @@
+{
+  "title": "Impressum",
+  "sections": [
+    {
+      "id": "tmg",
+      "title": "Angaben gemäß § 5 TMG",
+      "content": [
+        "Sergiy Grachov<br/>TLSG-STUDIO<br/>Heidestraße 20<br/>48167 Münster"
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Kontakt",
+      "content": [
+        "Telefon: +49 151 25938806",
+        "E-Mail: <a href='mailto:tlsgstudio@gmail.com'>tlsgstudio@gmail.com</a>"
+      ]
+    },
+    {
+      "id": "responsible",
+      "title": "Redaktionell verantwortlich",
+      "content": ["Sergiy Grachov<br/>Heidestraße 20<br/>48167 Münster"]
+    },
+    {
+      "id": "eu-dispute",
+      "title": "EU-Streitschlichtung",
+      "content": [
+        "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:",
+        "<a href='https://ec.europa.eu/consumers/odr/' target='_blank' rel='noreferrer'>https://ec.europa.eu/consumers/odr/</a>",
+        "Unsere E-Mail-Adresse finden Sie oben im Impressum."
+      ]
+    },
+    {
+      "id": "consumer-dispute",
+      "title": "Verbraucherstreitbeilegung / Universalschlichtungsstelle",
+      "content": [
+        "Wir nehmen an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil.",
+        "Zuständig ist die Universalschlichtungsstelle des Zentrums für Schlichtung e.V., Straßburger Straße 8, 77694 Kehl am Rhein.",
+        "<a href='https://www.verbraucher-schlichter.de' target='_blank' rel='noreferrer'>https://www.verbraucher-schlichter.de</a>"
+      ]
+    }
+  ]
+}

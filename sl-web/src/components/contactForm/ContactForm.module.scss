@@ -1,0 +1,192 @@
+@use "src/styles/main" as *;
+
+.container {
+  width: $max-width;
+  max-width: $container-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  text-align: center;
+  overflow: hidden;
+}
+
+.title {
+  font-weight: $font-weight-medium;
+  font-style: semibold;
+  font-size: $font-size-md;
+  line-height: $line-height-base;
+  text-align: center;
+}
+
+.subtitle {
+  font-family: $font-family-base;
+  font-weight: $font-weight-regular;
+  font-style: regular;
+  font-size: $font-size-ss;
+  line-height: $line-height-base;
+  text-align: center;
+  color: $color-text-artistpage;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: $space-1-5;
+
+  .formGroupLabel {
+    font-family: $font-family-base;
+    font-weight: $font-weight-medium;
+    font-style: semi bold;
+    font-size: $font-size-ssx;
+    line-height: $line-height-base;
+    vertical-align: middle;
+    color: $color-background-extra-dark;
+  }
+
+  .formGroupInput {
+    border-width: $border-width-sm;
+    border-style: solid;
+    border-color: var(--disabled, rgb(196 196 196 / 100%));
+    width: 100%;
+    height: 50px;
+    justify-content: space-between;
+    opacity: 1;
+    border-radius: $radius-md;
+    padding: $space-1 $space-2;
+
+    &:hover {
+      background: var(--grau-3, rgb(245 245 245 / 100%));
+    }
+  }
+
+  .formGroupTextarea {
+    padding: $space-2-5;
+    border-radius: $radius-md;
+    border: 1px solid #ccc;
+    font-size: $font-size-ss;
+    width: $max-width;
+  }
+
+  textarea {
+    resize: none;
+  }
+}
+
+.messageInfo {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-family-base;
+  font-weight: $font-weight-regular;
+  font-style: regular;
+  font-size: 10px;
+  line-height: $line-height-base;
+  vertical-align: middle;
+  color: $color-text-secondary;
+
+  span:last-child {
+    font-family: $font-family-base;
+    font-weight: $font-weight-regular;
+    font-style: regular;
+    font-size: $font-size-ssx;
+    line-height: $line-height-base;
+    vertical-align: middle;
+  }
+}
+
+.checkboxBlock {
+  display: flex;
+  gap: $space-2-5;
+  align-items: flex-start;
+  text-align: left;
+
+  .checkboxBlockInput {
+    margin-top: $space-1;
+  }
+
+  label {
+    color: $color-text-artistpage;
+    font-family: $font-family-base;
+    font-weight: $font-weight-regular;
+    font-style: regular;
+    font-size: 10px;
+    line-height: $line-height-base;
+    vertical-align: middle;
+  }
+}
+
+.submitBtn {
+  opacity: 1;
+  gap: $space-1;
+  border-radius: 8px;
+  padding: $space-2 $space-4;
+  font-family: $font-family-base;
+  font-weight: $font-weight-normal;
+  font-style: medium;
+  font-size: $font-size-sl;
+  line-height: $line-height-base;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  background: $color-background-booking;
+  color: $color-text-primary;
+  border: none;
+  transition: 0.2s;
+
+  &:disabled {
+    background: $color-button-platinum;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &:not(:disabled):hover {
+    opacity: 0.85;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: $color-overlay-dark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-header;
+}
+
+.modalContent {
+  background: $color-white-figma;
+  padding: $space-5;
+  border-radius: $radius-lg;
+  box-shadow: 0 5px 15px $color-overlay-40;
+}
+
+.error {
+  color: #ff3b3b;
+  font-size: 14px;
+}
+
+.success {
+  color: $color-brand-accent-figma;
+  font-size: 14px;
+}
+
+.error,
+.success {
+  animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

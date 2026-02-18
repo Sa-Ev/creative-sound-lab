@@ -7,15 +7,15 @@ import axios, {
 import {HTTP_STATUS} from "src/constants/httpStatus";
 import {logger} from "src/utils/logger";
 
-// Create axios instance with base configuration
+// Create axios instance  with base configuration
 const axiosInstance = axios.create({
   baseURL: `${import.meta.env.VITE_API_URL}/api`,
   timeout: 30000,
   headers: {"Content-Type": "application/json"},
 });
-// Create separate axios instance for artists API (without /api in baseURL)
+// Create separate axios instance for artists API (with /api in baseURL)
 const axiosArtistsInstance = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}`,
+  baseURL: `${import.meta.env.VITE_API_URL}/api`,
   timeout: 30000,
   headers: {"Content-Type": "application/json"},
 });

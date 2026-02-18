@@ -3,7 +3,7 @@
 import React from "react";
 import {AppRoute} from "src/components/constant/constant";
 import {Link} from "src/components/link/link";
-import styles from "src/components/MessageHero/MessageHero.module.scss";
+import styles from "src/components/messageHero/MessageHero.module.scss";
 
 interface CtaButtonProps {
     to: AppRoute;

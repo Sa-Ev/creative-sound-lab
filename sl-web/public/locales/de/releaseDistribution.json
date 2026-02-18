@@ -1,0 +1,43 @@
+{
+  "breadcrumbs": {
+    "home": "Startseite",
+    "services": "Leistungen",
+    "releasedistribution": "Release & Distribution Service"
+  },
+  "buttonText": "Anfrage",
+  "card1": {
+    "title": "Musikvideos und Imagevideos",
+    "text1": "Du hast einen Song produziert – aber weißt nicht, wie du ihn veröffentlichen sollst? Wir helfen dir dabei!",
+    "text2": "Wir zeigen dir Schritt für Schritt, wie deine Musik auf alle wichtigen Plattformen kommt: Spotify, Apple Music, YouTube Music, Amazon Music, Deezer und viele mehr.",
+    "list": [
+      "Unterstützung beim Upload & Metadaten",
+      "Weltweite Veröffentlichung & Verfügbarkeit",
+      "Beratung zu Cover, Credits & Release-Strategie"
+    ],
+    "closing": "Mit uns veröffentlichst du deine Musik professionell und unkompliziert."
+  },
+
+  "card2": {
+    "title": "Inhalte für soziale Netzwerke",
+    "text1": "Professioneller Content ist entscheidend, um Reichweite und Aufmerksamkeit in sozialen Netzwerken zu erzielen.",
+    "text2": "Wir erstellen maßgeschneiderte Inhalte für Instagram, TikTok, YouTube & Co., die perfekt zu deinem Release passen.",
+    "list": [
+      "Short Videos & Reels",
+      "Plattformgerechter Content",
+      "Optimiert für Reichweite & Engagement"
+    ],
+    "closing": "So präsentierst du deine Musik modern und wirkungsvoll."
+  },
+
+  "card3": {
+    "title": "Postproduktion: Schnitt, Farbkorrektur, Effekte",
+    "text1": "In der Postproduktion erhält dein Video den letzten Schliff – visuell, technisch und emotional.",
+    "text2": "Unsere Spezialisten kümmern sich um Schnitt, Farbkorrektur und Effekte, damit dein Projekt professionell überzeugt.",
+    "list": [
+      "Videoschnitt & Feinschliff",
+      "Color Grading & Look-Entwicklung",
+      "Visuelle Effekte & Optimierung"
+    ],
+    "closing": "Für ein hochwertiges Ergebnis auf allen Plattformen."
+  }
+}

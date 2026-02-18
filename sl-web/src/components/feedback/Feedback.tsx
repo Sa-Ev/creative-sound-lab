@@ -116,12 +116,12 @@ export function Feedback() {
         <button
           className={styles.scrollButton}
           onClick={handlePrev}
-          aria-label="Показать предыдущий отзыв"
+          aria-label="Show previous feedback"
           type="button"
         >
           <img
             src={ArrowLeftIcon}
-            alt="Стрелка влево"
+            alt="Row left"
             className={styles.arrowIcon}
           />
         </button>
@@ -134,7 +134,7 @@ export function Feedback() {
             aria-valuenow={currentIndicatorIndex}
             aria-valuemin={INITIAL_INDEX}
             aria-valuemax={totalFeedbacks - MINIMUM_DISPLAY_COUNT}
-            aria-label="Навигация по отзывам"
+            aria-label="Navigate through feedbacks"
           >
             <div
               className={styles.runner}
@@ -149,12 +149,12 @@ export function Feedback() {
         <button
           className={styles.scrollButton}
           onClick={handleNext}
-          aria-label="Показать следующий отзыв"
+          aria-label="Show next feedback"
           type="button"
         >
           <img
             src={ArrowRightIcon}
-            alt="Стрелка вправо"
+            alt="Row right"
             className={styles.arrowIcon}
           />
         </button>

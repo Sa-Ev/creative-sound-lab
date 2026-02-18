@@ -1,0 +1,98 @@
+services:
+  # PostgreSQL
+  sl-postgres-general:
+    build:
+      context: .
+      dockerfile: ./postgres/postgres-general.Dockerfile
+    container_name: sl-postgres-general
+    restart: unless-stopped
+    volumes:
+      - sl-postgres-general:/var/lib/postgresql/data
+    env_file:
+      - ./sl-general/.env
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d soundlab_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    expose:
+      - "5432"
+
+  # Backend
+  sl-general:
+    build:
+      context: .
+      dockerfile: ./sl-general/Dockerfile
+    container_name: sl-general
+    restart: unless-stopped
+    env_file:
+      - ./sl-general/.env
+    networks:
+      - app-network
+    depends_on:
+      sl-postgres-general:
+        condition: service_healthy
+    expose:
+      - "3000"
+
+  # Frontend
+  sl-web:
+    build:
+      context: .
+      dockerfile: ./sl-web/Dockerfile
+    container_name: sl-web
+    restart: unless-stopped
+    networks:
+      - app-network
+    expose:
+      - "80"
+
+  # Grafana
+  sl-grafana:
+    build:
+      context: .
+      dockerfile: ./grafana/Dockerfile
+    container_name: sl-grafana
+    restart: unless-stopped
+    env_file:
+      - ./grafana/.env
+    networks:
+      - app-network
+    expose:
+      - "3000"
+
+  # Nginx — шлюз для фронта и API
+  nginx-gateway:
+    image: nginx:1.24.0-alpine
+    container_name: nginx-gateway
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./gateway/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    networks:
+      - app-network
+    depends_on:
+      - sl-web
+      - sl-general
+
+  # Certbot для автоматического обновления SSL
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+volumes:
+  sl-postgres-general:
+
+networks:
+  app-network:
+    driver: bridge

@@ -3,11 +3,11 @@
  * Works with Cloudinary URLs (not files directly)
  *
  * Routes:
- * GET    /artists     - get all artists
- * GET    /artists/:id - get artist by ID
- * POST   /artists     - create artist (expects JSON with photoUrl)
- * PUT    /artists/:id - update artist
- * DELETE /artists/:id - delete artist (also deletes images from Cloudinary)
+ * GET    /api/artists     - get all artists
+ * GET    /api/artists/:id - get artist by ID
+ * POST   /api/artists     - create artist (expects JSON with photoUrl)
+ * PUT    /api/artists/:id - update artist
+ * DELETE /api/artists/:id - delete artist (also deletes images from Cloudinary)
  */
 
 import * as artistController from 'src/controllers/artistController';

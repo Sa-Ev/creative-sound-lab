@@ -1,0 +1,33 @@
+{
+  "breadcrumbs": {
+    "home": "Startseite",
+    "services": "Leistungen",
+    "videoproduction": "Videoproduktion"
+  },
+  "buttonText": "Anfrage",
+  "card1": {
+    "title": "Musikvideos & Imagefilme",
+    "description1": "Ein starkes Video macht den Unterschied. Wir entwickeln für dich individuelle Musikvideos, Werbe- und Imagefilme – kreativ, professionell und modern.",
+    "description2": "Die Idee entsteht entweder aus deinem Konzept oder wir entwickeln gemeinsam einen eigenen Stil, der perfekt zu dir passt.",
+    "list": [
+      "Kreative Konzeption & Storyboard",
+      "Dreharbeiten mit professionellem Team",
+      "Schnitt, Color Grading & Postproduktion",
+      "Geeignet für TV, Social Media & Events"
+    ],
+    "closing": "Dein Video — dein Stil — deine Story."
+  },
+
+  "card2": {
+    "title": "Content für Social Media",
+    "description1": "Unsere Spezialisten übernehmen Schnitt, Farbkorrektur und visuelle Effekte mit professioneller Software.",
+    "description2": "Dadurch erhält jedes Video den perfekten Look und maximale Wirkung."
+  },
+
+  "card3": {
+    "titleLine1": "Postproduktion:",
+    "titleLine2": "Schnitt, Farbkorrektur, Effekte",
+    "description1": "Unsere Spezialisten übernehmen Schnitt, Farbkorrektur und visuelle Effekte mit professioneller Software.",
+    "description2": "Dadurch erhält jedes Video den perfekten Look und maximale Wirkung."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "breadcrumbs": {
+    "home": "Startseite",
+    "services": "Leistungen",
+    "bookingevents": "Buchung & Veranstaltungen"
+  },
+  "buttonText": "Anfrage",
+  "card1": {
+    "title": "Künstlervermittlung für Veranstaltungen und Konzerte",
+    "text1": "Wir vermitteln passende Künstler für jedes Event – ob Konzert, Firmenfeier oder private Veranstaltung.",
+    "whyTitle": "Warum wir?",
+    "whyText": "Wir kennen die Szene, haben Erfahrung und finden den Act, der perfekt zu Ihrem Publikum passt."
+  },
+
+  "card2": {
+    "title": "Planung und Organisation von Showprogrammen",
+    "text1": "Von der Idee bis zur Umsetzung: Wir entwickeln komplette Showkonzepte, die begeistern.",
+    "whyTitle": "Warum wir?",
+    "whyText": "Kreativität, Erfahrung und ein reibungsloser Ablauf garantieren ein starkes Ergebnis."
+  },
+
+  "card3": {
+    "title": "Künstlermanagement",
+    "text1": "Wir begleiten Künstler in allen Bereichen – Karriereplanung, Promotion, Auftrittsorganisation.",
+    "whyTitle": "Warum wir?",
+    "whyText": "Persönliche Betreuung und strategisches Denken für nachhaltigen Erfolg."
+  },
+
+  "card4": {
+    "title": "Projekt- und Eventproduktion",
+    "text1": "Wir übernehmen die komplette Organisation: Technik, Bühne, Licht, Ablauf und Koordination.",
+    "whyTitle": "Warum wir?",
+    "whyText": "Alles aus einer Hand – professionell, zuverlässig und stressfrei für Sie."
+  }
+}
