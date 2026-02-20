@@ -1,15 +1,17 @@
 import React, {useEffect, useRef, useState} from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router-dom";
 import Select, {SingleValue} from "react-select";
 import {sendContactForm} from "src/components/contactForm/sendContactForm";
+import {buildPath} from "src/routes/routes";
 import styles from "src/components/contactForm/ContactForm.module.scss";
 
 type Option = { value: string; label: string };
 
 export function ContactForm() {
   const {t} = useTranslation("contactsForm");
-
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     firstname: "",
     lastname: "",
@@ -120,8 +122,6 @@ export function ContactForm() {
         recaptchaToken: captchaToken,
       });
 
-      setSuccessMessage(t("form.success"));
-
       setFormData({
         firstname: "",
         lastname: "",
@@ -133,6 +133,7 @@ export function ContactForm() {
       setCaptchaToken(null);
       setCaptchaTime(null);
       recaptchaRef.current?.reset();
+      navigate(buildPath("thankyou"));
     } catch (err: unknown) {
       setSuccessMessage(null);
 

@@ -131,9 +131,8 @@ export function SongWritingPage() {
       </div>
       {/* ---------- BREADCRUMBS ---------- */}
       <nav className={styles.breadcrumbs}>
-
         <button
-          onClick={() => navigate("PATHS.home")}
+          onClick={() => navigate("/")}
           className={`${styles.breadcrumbLink} ${styles.breadcrumbHome}`}
         >
           {translate("breadcrumbs.home")}
