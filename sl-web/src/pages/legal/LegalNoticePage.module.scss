@@ -3,6 +3,7 @@
 @use "src/styles/mixins" as *;
 
 .container {
+  overflow: hidden;
   padding-top: $space-6;
   padding-bottom: $space-6;
   color: $color-text-primary;

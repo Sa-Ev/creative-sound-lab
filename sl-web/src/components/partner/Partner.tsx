@@ -1,14 +1,13 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import ITlogo from "src/assets/images/ITlogo.jpg";
-import ITtext from "src/assets/images/ITtext.png";
+/// import ITlogo from "src/assets/images/ITlogo.jpg";
+// import ITtext from "src/assets/images/ITtext.png";
 import MakarovText from "src/assets/images/MAKAROV.svg";
 import MakarovLogo from "src/assets/images/MakarovLogo.svg";
 import styles from "src/components/partner/Partner.module.scss";
 
 export function Partner() {
   const {t: translate} = useTranslation("partner");
-
   const pageUnderTitle1 = translate("undertitle1");
   const pageUnderTitle2 = translate("undertitle2");
 
@@ -46,7 +45,7 @@ export function Partner() {
           href="/home"
           aria-label={translate("ITSupportLinkDescription")}
         >
-          <div className={styles.PartnerImageContainer}>
+          {/* <div className={styles.PartnerImageContainer}>
             <img
               className={styles.PartnerImage}
               src={ITlogo}
@@ -57,7 +56,7 @@ export function Partner() {
               src={ITtext}
               alt={translate("ITSupportTextAlt")}
             />
-          </div>
+          </div> */}
         </a>
       </div>
     </section>

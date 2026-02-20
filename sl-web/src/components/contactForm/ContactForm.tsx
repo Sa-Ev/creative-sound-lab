@@ -122,8 +122,6 @@ export function ContactForm() {
         recaptchaToken: captchaToken,
       });
 
-      /// setSuccessMessage(t("form.success"));
-
       setFormData({
         firstname: "",
         lastname: "",
