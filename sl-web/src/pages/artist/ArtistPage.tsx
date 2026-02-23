@@ -113,7 +113,7 @@ export function ArtistPage() {
   };
 
   const handleBookArtist = () => {
-    navigate(`/artists/${id}`);
+    navigate("/contacts");
   };
 
   const handleEdit = () => {
