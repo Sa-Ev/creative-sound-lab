@@ -8,19 +8,20 @@
 
 .hero {
   width: $max-width;
-  height: $hero-height-desktop;
+
+  // height: $hero-height-desktop;
   position: relative;
   overflow: hidden;
   margin-bottom: $space-12;
 
-  @media (width <= $tablet-width) {
-    height: $hero-height-tablet;
-    margin-bottom: $space-11;
-  }
+  // @media (width <= $tablet-width) {
+  //   height: $hero-height-tablet;
+  //   margin-bottom: $space-11;
+  // }
 
-  @media (width <= $mobile-width) {
-    height: $hero-height-mobile;
-  }
+  // @media (width <= $mobile-width) {
+  //   height: $hero-height-mobile;
+  // }
 
   &::before {
     content: "";
