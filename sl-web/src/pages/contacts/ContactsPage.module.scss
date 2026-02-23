@@ -8,19 +8,20 @@
 
 .hero {
   width: $max-width;
-  height: $hero-height-desktop;
+
+  // height: $hero-height-desktop;
   position: relative;
   overflow: hidden;
   margin-bottom: $space-12;
 
-  @media (width <= $tablet-width) {
-    height: $hero-height-tablet;
-    margin-bottom: $space-11;
-  }
+  // @media (width <= $tablet-width) {
+  //   height: $hero-height-tablet;
+  //   margin-bottom: $space-11;
+  // }
 
-  @media (width <= $mobile-width) {
-    height: $hero-height-mobile;
-  }
+  // @media (width <= $mobile-width) {
+  //   height: $hero-height-mobile;
+  // }
 
   &::before {
     content: "";
@@ -52,7 +53,9 @@
   color: $color-text-primary;
   font-weight: $font-weight-bold;
   font-style: bold;
-  font-size: $font-size-xxl;
+
+  // font-size: $font-size-xxl;
+  font-size: clamp($font-size-lg, 4.3vw, $font-size-xxl);
   line-height: $line-height-base;
   letter-spacing: $letter-spacing-md;
   text-align: center;
