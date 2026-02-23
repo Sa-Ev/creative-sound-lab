@@ -14,13 +14,16 @@
   overflow: hidden;
   margin-bottom: $space-12;
 
+  @include respond(sm) {
+    margin-bottom: $space-11;
+  }
+
   // @media (width <= $tablet-width) {
-  //   height: $hero-height-tablet;
-  //   margin-bottom: $space-11;
+  // height: $hero-height-tablet;
   // }
 
   // @media (width <= $mobile-width) {
-  //   height: $hero-height-mobile;
+  //   margin-bottom: $space-11;
   // }
 
   &::before {
