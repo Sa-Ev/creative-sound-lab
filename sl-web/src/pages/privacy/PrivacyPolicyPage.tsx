@@ -13,11 +13,10 @@ export function PrivacyPolicyPage() {
   const {t: translate} = useTranslation("privacy");
   const data = translate("sections", {returnObjects: true}) as PrivacySection[];
 
-  // 🔹 Подключаем Cookie Declaration
+  // ----------------------------
+  // Подключаем Cookie Declaration только один раз
   useEffect(() => {
-    const existingScript = document.getElementById("CookieDeclaration");
-
-    if (!existingScript) {
+    if (!document.getElementById("CookieDeclaration")) {
       const script = document.createElement("script");
       script.id = "CookieDeclaration";
       script.src =
@@ -25,9 +24,13 @@ export function PrivacyPolicyPage() {
       script.type = "text/javascript";
       script.async = true;
 
-      document.body.appendChild(script);
+      const container = document.getElementById("cookie-declaration");
+      if (container) {
+        container.appendChild(script);
+      }
     }
   }, []);
+  // ----------------------------
 
   const renderContent = (text: string, index: number) => (
     <p
@@ -67,8 +70,8 @@ export function PrivacyPolicyPage() {
           </div>
         ))}
 
-      {/* 🔹 Здесь будет выводиться Cookie Declaration */}
-      <div id="CookieDeclaration" />
+      {/* Cookie Declaration вставляется сюда */}
+      <div id="cookie-declaration" />
     </div>
   );
 }

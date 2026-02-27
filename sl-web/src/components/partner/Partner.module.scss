@@ -52,7 +52,7 @@
 }
 
 .PartnerLogosContainer {
-  margin-bottom: $partner-logo-gap-desktop-factor;
+  margin-bottom: $partner-margin-top-desktop-factor;
 }
 
 .PartnerImageContainer {
@@ -65,13 +65,13 @@
 }
 
 .PartnerImage {
-  height: $partner-logo-image-size-desktop-factor;
-  width: $partner-logo-image-size-desktop-factor;
+  height: 90px;
+  width: 90px;
 }
 
 .PartnerImage2 {
-  height: $partner-logo-title-height-desktop-factor;
-  width: $partner-logo-title-width-desktop-factor;
+  height: 90px;
+  width: 160px;
 }
 
 // --------------------media queries (llg 800-576) -------------------//
@@ -84,16 +84,6 @@
   .UnderTitlep2 {
     font-size: $font-m-factor-tablet;
   }
-
-  .PartnerImage {
-    height: $partner-logo-image-size-tablet-factor;
-    width: $partner-logo-image-size-tablet-factor;
-  }
-
-  .PartnerImage2 {
-    height: $partner-logo-title-height-tablet-factor;
-    width: $partner-logo-title-width-tablet-factor;
-  }
 }
 
 // -------------------media queries (mobile under 576) -------------------//
@@ -105,15 +95,5 @@
 
   .UnderTitlep2 {
     font-size: $font-m-factor-mobile;
-  }
-
-  .PartnerImage {
-    height: $partner-logo-image-size-mobile-factor;
-    width: $partner-logo-image-size-mobile-factor;
-  }
-
-  .PartnerImage2 {
-    height: $partner-logo-title-height-mobile-factor;
-    width: $partner-logo-title-width-mobile-factor;
   }
 }

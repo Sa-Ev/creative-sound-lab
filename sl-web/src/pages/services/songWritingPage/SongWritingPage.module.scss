@@ -64,7 +64,7 @@
 @media (width <= 1000px) and (width >= 576px) {
   .container {
     align-items: stretch;
-    gap: 32px; /* ✅ расстояние между карточками */
+    gap: 32px;
     padding: 0 20px 80px;
   }
 
