@@ -1,9 +1,9 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-/// import ITlogo from "src/assets/images/ITlogo.jpg";
-// import ITtext from "src/assets/images/ITtext.png";
-import MakarovText from "src/assets/images/MAKAROV.svg";
-import MakarovLogo from "src/assets/images/MakarovLogo.svg";
+import LabrityBigBlack from "src/assets/icons/Big_logo_Black.svg";
+import LabrityMeadleTransparent from "src/assets/icons/M_logo_transparent.svg";
+import MakarovText from "src/assets/icons/MAKAROV_big.svg";
+import MakarovLogo from "src/assets/icons/MakarovLogo.svg";
 import styles from "src/components/partner/Partner.module.scss";
 
 export function Partner() {
@@ -45,18 +45,18 @@ export function Partner() {
           href="/home"
           aria-label={translate("ITSupportLinkDescription")}
         >
-          {/* <div className={styles.PartnerImageContainer}>
+          <div className={styles.PartnerImageContainer}>
             <img
               className={styles.PartnerImage}
-              src={ITlogo}
-              alt={translate("ITSupportLogoAlt")}
+              src={LabrityMeadleTransparent}
+              alt={translate("Labrity")}
             />
             <img
               className={styles.PartnerImage2}
-              src={ITtext}
-              alt={translate("ITSupportTextAlt")}
+              src={LabrityBigBlack}
+              alt={translate("Lbraity")}
             />
-          </div> */}
+          </div>
         </a>
       </div>
     </section>
