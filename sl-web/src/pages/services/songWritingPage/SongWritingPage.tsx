@@ -6,7 +6,6 @@ import professionalSongImg from "src/assets/images/professionalSong.avif";
 import ArrowLeft from "src/assets/svg/arrowLeft.svg";
 import Separator from "src/assets/svg/Separator.svg";
 import {SimpleServiceCard} from "src/components/simpleServiceCard/SimpleServiceCard";
-/// import {FOURTH_SERVICE_CARD_HEIGHT, SEVENTH_SERVICE_CARD_HEIGHT} from "src/constantServices/serviceCardHeights";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/services/songWritingPage/SongWritingPage.module.scss";
 

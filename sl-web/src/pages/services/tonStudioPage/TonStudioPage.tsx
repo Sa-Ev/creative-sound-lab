@@ -137,7 +137,7 @@ export function TonStudioPage() {
               ? `${tService("card1.titleLine1")} ${tService("card1.titleLine2")}`
               : tService(`${key}.title`)
           }
-          /// height={FIRST_SERVICE_CARD_HEIGHT}
+
           description={description}
           image={image}
           imageLeft={imageLeft}

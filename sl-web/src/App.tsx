@@ -17,10 +17,10 @@ import {HomePage} from "src/pages/homepage/Homepage";
 import {LegalNoticePage} from "src/pages/legal/LegalNoticePage";
 import {NotFoundPage} from "src/pages/notfound/NotFoundPage";
 import {PrivacyPolicyPage} from "src/pages/privacy/PrivacyPolicyPage";
-import {ReviewsPage} from "src/pages/reviews/ReviewsPage";
+/// import {ReviewsPage} from "src/pages/reviews/ReviewsPage";
 import {BookingEventsPage} from "src/pages/services/bookingEventsPage/BookingEventsPage";
 import {DigitalWebPage} from "src/pages/services/digitalWebPage/DigitalWebPage";
-import {PromotionPage} from "src/pages/services/promotion/PromotionPage";
+/// import {PromotionPage} from "src/pages/services/promotion/PromotionPage";
 import {ReleaseDistributionPage} from "src/pages/services/releaseDistributionPage/ReleaseDistributionPage";
 import {ServicesPage} from "src/pages/services/servicesPage/ServicesPage";
 import {SongWritingPage} from "src/pages/services/songWritingPage/SongWritingPage";
@@ -102,10 +102,10 @@ export function App() {
               path={PATHS.servicesReleaseDistribution}
               element={<ReleaseDistributionPage />}
             />
-            <Route
+            {/* <Route
               path={PATHS.servicesPromotion}
               element={<PromotionPage />}
-            />
+            /> */}
             <Route
               path={PATHS.artists}
               element={<BookArtistPage />}
@@ -118,10 +118,10 @@ export function App() {
               path={PATHS.contacts}
               element={<ContactsPage />}
             />
-            <Route
+            {/* <Route
               path={PATHS.reviews}
               element={<ReviewsPage />}
-            />
+            /> */}
             <Route
               path={PATHS.legalNotice}
               element={<LegalNoticePage />}
