@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import heroImg from "src/assets/images/SG-hero.avif";
+import heroImg from "src/assets/images/png/homeHero.jpg";
 import styles from "src/components/herohomepage/Hero.module.scss";
 
 export function Hero() {
