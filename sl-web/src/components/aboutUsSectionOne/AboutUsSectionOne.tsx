@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import section1Image from "src/assets/images/AboutUs_2.avif";
+import section1Image from "src/assets/images/AboutUs_2_m.png";
 import {BackgroundTextOverlay} from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay";
 import styles from "src/components/aboutUsSectionOne/AboutUsSectionOne.module.scss";
 

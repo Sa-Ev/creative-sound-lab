@@ -1,7 +1,9 @@
 import React from "react";
 import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
-import titleImage from "src/assets/images/AboutUs_1.avif";
+import titleImageAvif from "src/assets/images/AboutUs_1.avif";
+import titleImageJpg from "src/assets/images/AboutUs_1.jpg";
+import titleImageWebp from "src/assets/images/AboutUs_1.webp";
 import {AboutUsGallery} from "src/components/aboutUsGallery/AboutUsGallery";
 import {AboutUsSectionOne} from "src/components/aboutUsSectionOne/AboutUsSectionOne";
 import {AboutUsSectionTwo} from "src/components/aboutUsSectionTwo/AboutUsSectionTwo";
@@ -30,11 +32,29 @@ export function AboutPage() {
       <div className={styles.aboutPageContainer}>
         <div className={styles.titleSection}>
           <div className={styles.titleImageContainer}>
-            <img
+
+            <picture className={styles.titleImagePicture}>
+              <source
+                srcSet={titleImageAvif}
+                type="image/avif"
+              />
+              <source
+                srcSet={titleImageWebp}
+                type="image/webp"
+              />
+              <img
+                src={titleImageJpg}
+                alt={imageAlt}
+                loading="lazy"
+                className={styles.titleImage}
+              />
+            </picture>
+
+            {/* <img
               src={titleImage}
               alt={imageAlt}
               className={styles.titleImage}
-            />
+            /> */}
           </div>
           <div className={styles.titleText}>
             <h1 className={styles.titleTexth1}>

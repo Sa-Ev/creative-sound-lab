@@ -22,25 +22,34 @@ export function Partner() {
         </p>
       </div>
       <div className={styles.PartnerLogosContainer}>
-        <a
-          href="https://makarovstudios.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={translate("partner.linkDescription")}
-        >
-          <div className={styles.PartnerImageContainer}>
+
+        <div className={styles.PartnerImageContainer}>
+          <a
+            href="https://www.instagram.com/mawzon_producer?igsh=MWgzem1yaDMzbjltNA%3D%3D&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={translate("partner.linkDescription")}
+          >
             <img
               className={styles.PartnerImage}
               src={MakarovLogo}
               alt={translate("makarovLogoAlt")}
             />
+          </a>
+          <a
+            href="https://makarovstudios.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={translate("partner.linkDescription")}
+          >
             <img
               className={styles.PartnerImage2}
               src={MakarovText}
               alt={translate("makarovTextAlt")}
             />
-          </div>
-        </a>
+          </a>
+        </div>
+
         <a
           href="/home"
           aria-label={translate("ITSupportLinkDescription")}

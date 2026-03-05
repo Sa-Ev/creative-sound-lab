@@ -1,9 +1,9 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import grid1Image from "src/assets/images/AboutUs_Galerie_1.avif";
-import grid2Image from "src/assets/images/AboutUs_Galerie_2.avif";
-import grid3Image from "src/assets/images/AboutUs_Galerie_3.avif";
-import grid4Image from "src/assets/images/AboutUs_Galerie_4.avif";
+import grid1Image from "src/assets/images/AboutUs_Galerie_1.png";
+import grid2Image from "src/assets/images/AboutUs_Galerie_2.png";
+import grid3Image from "src/assets/images/AboutUs_Galerie_3.png";
+import grid4Image from "src/assets/images/AboutUs_Galerie_4.png";
 import styles from "src/components/aboutUsGallery/AboutUsGallery.module.scss";
 import pageStyles from "src/pages/about/AboutPage.module.scss";
 
