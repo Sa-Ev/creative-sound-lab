@@ -50,11 +50,6 @@ export function AboutPage() {
               />
             </picture>
 
-            {/* <img
-              src={titleImage}
-              alt={imageAlt}
-              className={styles.titleImage}
-            /> */}
           </div>
           <div className={styles.titleText}>
             <h1 className={styles.titleTexth1}>
