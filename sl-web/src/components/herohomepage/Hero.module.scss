@@ -7,11 +7,19 @@
   height: auto;
   overflow: hidden;
 
-  .image {
-    width: $max-width;
-    height: auto;
+  .titleImagePicture {
     display: block;
+    width: 100%;
     object-fit: cover;
+    height: 100%;
+    overflow: hidden;
+
+    .titleImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
+    }
   }
 
   &::after {
