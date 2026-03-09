@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import LabrityBigBlack from "src/assets/icons/Big_logo_Black.svg";
+import LabrityBigBlack from "src/assets/icons/big_logo_Black.svg";
 /// import LabrityMeadleTransparent from "src/assets/icons/M_logo_transparent.svg";
 import MakarovText from "src/assets/icons/MAKAROV_big.svg";
 import MakarovLogo from "src/assets/icons/MakarovLogo.svg";
