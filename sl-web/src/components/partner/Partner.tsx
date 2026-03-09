@@ -1,7 +1,7 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import LabrityBigBlack from "src/assets/icons/Big_logo_Black.svg";
-import LabrityMeadleTransparent from "src/assets/icons/M_logo_transparent.svg";
+/// import LabrityMeadleTransparent from "src/assets/icons/M_logo_transparent.svg";
 import MakarovText from "src/assets/icons/MAKAROV_big.svg";
 import MakarovLogo from "src/assets/icons/MakarovLogo.svg";
 import styles from "src/components/partner/Partner.module.scss";
@@ -55,11 +55,6 @@ export function Partner() {
           aria-label={translate("ITSupportLinkDescription")}
         >
           <div className={styles.PartnerImageContainer}>
-            <img
-              className={styles.PartnerImage}
-              src={LabrityMeadleTransparent}
-              alt={translate("Labrity")}
-            />
             <img
               className={styles.PartnerImage2}
               src={LabrityBigBlack}

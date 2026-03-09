@@ -6,11 +6,19 @@
   height: auto;
   overflow: hidden;
 
-  .image {
-    width: 100%;
-    height: auto;
+  .HomeImagePicture {
     display: block;
+    width: 100%;
     object-fit: cover;
+    height: 100%;
+    overflow: hidden;
+
+    .titleImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
+    }
   }
 
   &::after {

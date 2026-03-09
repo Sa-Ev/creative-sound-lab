@@ -32,7 +32,6 @@ export function AboutPage() {
       <div className={styles.aboutPageContainer}>
         <div className={styles.titleSection}>
           <div className={styles.titleImageContainer}>
-
             <picture className={styles.titleImagePicture}>
               <source
                 srcSet={titleImageAvif}
@@ -49,7 +48,6 @@ export function AboutPage() {
                 className={styles.titleImage}
               />
             </picture>
-
           </div>
           <div className={styles.titleText}>
             <h1 className={styles.titleTexth1}>
