@@ -9,17 +9,17 @@ import styles from "src/components/partner/Partner.module.scss";
 export function Partner() {
   const {t: translate} = useTranslation("partner");
   const pageUnderTitle1 = translate("undertitle1");
-  const pageUnderTitle2 = translate("undertitle2");
+  /// const pageUnderTitle2 = translate("undertitle2");
 
   return (
     <section className={styles.PartnerContainer}>
       <div className={styles.UnderTitle}>
-        <p className={styles.UnderTitlep1}>
+        <p className={styles.UnderTitlep2}>
           {pageUnderTitle1}
         </p>
-        <p className={styles.UnderTitlep2}>
+        {/* <p className={styles.UnderTitlep2}>
           {pageUnderTitle2}
-        </p>
+        </p> */}
       </div>
       <div className={styles.PartnerLogosContainer}>
 
@@ -31,7 +31,7 @@ export function Partner() {
             aria-label={translate("partner.linkDescription")}
           >
             <img
-              className={styles.PartnerImage}
+              className={styles.PartnerImage2}
               src={MakarovLogo}
               alt={translate("makarovLogoAlt")}
             />
@@ -48,20 +48,20 @@ export function Partner() {
               alt={translate("makarovTextAlt")}
             />
           </a>
-        </div>
+          <a
+            href="/home"
+            aria-label={translate("ITSupportLinkDescription")}
+          >
 
-        <a
-          href="/home"
-          aria-label={translate("ITSupportLinkDescription")}
-        >
-          <div className={styles.PartnerImageContainer}>
             <img
               className={styles.PartnerImage2}
               src={LabrityBigBlack}
               alt={translate("Lbraity")}
             />
-          </div>
-        </a>
+
+          </a>
+        </div>
+
       </div>
     </section>
   );

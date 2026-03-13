@@ -66,6 +66,7 @@
   }
 
   .grid {
+    gap: 20px;
     grid-template-columns: repeat(2, $home-services-cart-width-tablet-factor);
     grid-template-rows: repeat(3, $home-services-cart-height-tablet-factor);
   }
@@ -92,6 +93,7 @@
   }
 
   .grid {
+    gap: 15px;
     grid-template-columns: repeat(1, $home-services-cart-width-mobile-factor);
     grid-template-rows: repeat(6, $home-services-cart-height-mobile-factor);
   }

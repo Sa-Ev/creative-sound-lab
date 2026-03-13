@@ -30,8 +30,8 @@
 }
 
 .UnderTitlep2 {
-  font-family: Montserrat, sans-serif;
-  font-weight: $font-weight-normal;
+  font-family: Inter, sans-serif;
+  font-weight: $font-weight-bold;
   margin: 0;
   font-size: $font-ml-factor;
   color: $color-text-secondary;
@@ -52,6 +52,13 @@
   overflow: hidden !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+.dividerHome {
+  width: 90%;
+  height: 1px;
+  background: #e8e8e8;
+  margin: 20px auto 32px;
 }
 
 /* ------------------ Media Queries (LLG) ------------------ */
@@ -84,6 +91,8 @@
   }
 
   .UnderTitlep2 {
-    font-size: $font-m-factor-mobile;
+    font-size: clamp(14px, 6.1667vw, 32px);
+
+    // font-size: $font-m-factor-mobile;
   }
 }

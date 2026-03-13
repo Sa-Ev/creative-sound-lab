@@ -661,6 +661,7 @@ $card-photo-wrapper-size-tablet-factor: vw(
   $card-photo-wrapper-size-tablet,
   $tablet-width
 );
+$card-photo-wrapper-size-desktop-factor: vw($card-width-desktop, $tablet-width);
 $card-photo-margin-bottom-factor-tablet: vw(
   $card-photo-margin-bottom-tablet,
   $tablet-width

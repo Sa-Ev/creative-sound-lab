@@ -14,6 +14,7 @@
 .feedbackGrid {
   display: flex;
   width: 100%;
+  justify-content: center;
 }
 
 .sliderControls {
@@ -95,6 +96,7 @@
 
     *.feedbackGrid {
       gap: $home-feedback-between-card-tablet-factor;
+      justify-content: center;
     }
   }
 
@@ -115,14 +117,20 @@
 
 @include respond(sm) {
   .feedbackSection {
+    padding-left: 10px;
     overflow: hidden;
-    margin: 0 $home-feedback-margin-left-right-mobile-factor
-      $home-feedback-margin-bottom-mobile-factor;
+    margin: 0 6.9722vw 4.1667vw;
+
+    // margin: 0 $home-feedback-margin-left-right-mobile-factor
+    // $home-feedback-margin-bottom-mobile-factor;
   }
 
   .feedbackGrid {
-    gap: $home-feedback-between-card-mobile-factor;
+    gap: 5vw;
+
+    // gap: $home-feedback-between-card-mobile-factor;
     display: flex;
+    justify-content: end;
     flex-wrap: nowrap;
   }
 
@@ -141,5 +149,19 @@
       display: block;
       margin: auto;
     }
+  }
+}
+
+@include respond(xs) {
+  .feedbackGrid {
+    gap: 25vw;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .photoWrapper {
+    width: 110px;
+    height: 110px;
   }
 }

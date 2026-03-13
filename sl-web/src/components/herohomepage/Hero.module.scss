@@ -26,35 +26,212 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 20%) 20%,
-      rgb(0 0 0 / 70%) 70%,
-      rgb(0 0 0 / 95%) 95%
-    );
     z-index: 1;
   }
 }
+
+// ── Text section ──────────────────────────────────────────
+
+.textSection {
+  background: #fff;
+  padding: 72px 48px 80px;
+
+  // max-width: 900px;
+  margin: 0 auto;
+}
+
+// Short horizontal rule above the title
+// .rule {
+//   width: 40px;
+//   height: 1px;
+//   background: #111;
+//   margin-bottom: 40px;
+// }
 
 .title {
   padding: $hero-title-padding-top-desktop-factor
     $hero-title-padding-left-right-desktop-factor 0;
   text-align: center;
-  font-size: $font-l-factor;
-  font-weight: $font-weight-medium;
+  font-size: clamp(20px, 3.722vw, 56px);
+  font-weight: $font-weight-bold;
   color: $color-background-surface;
+
+  // font-family: 'Playfair Display', serif;
+  // font-size: clamp(32px, 4.5vw, 60px);
+  // font-weight: 700;
+  // color: #111;
+  // line-height: 1.1;
+  // letter-spacing: -0.3px;
+  // margin-bottom: 36px;
+  // text-align: left;
+
+  // The last word "Wirklichkeit." / "reality." — italic + muted
+  em {
+    font-style: italic;
+    color: #555;
+  }
 }
 
+// Thin divider between title and body text
+.dividerHome {
+  width: 90%;
+  height: 1px;
+  background: #e8e8e8;
+  margin: 20px auto 32px;
+}
+
+.bodyRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin: 40px auto;
+}
+
+@media (width > 2000px) {
+  .bodyRow {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.undertitle {
+  font-family: Inter, sans-serif;
+  font-size: clamp(14px, 2.2vw, 28px);
+  font-weight: 800;
+  color: #555;
+  line-height: 1.85;
+  text-align: left;
+  margin: 0;
+
+  strong {
+    color: #111;
+    font-weight: 400;
+  }
+}
+
+// ── Responsive ────────────────────────────────────────────
+
 @media (width <= 1000px) {
-  .title {
-    font-size: $font-msl-factor-tablet;
+  .textSection {
+    padding: 56px 36px 64px;
+  }
+}
+
+@media (width <= 700px) {
+  .textSection {
+    padding: 48px 24px 56px;
+  }
+
+  .bodyRow {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
 @media (width <= 576px) {
   .title {
-    padding: $hero-title-padding-top-bottom-mobile-factor
-      $hero-title-padding-left-right-mobile-factor;
-    font-size: $font-m-factor-mobile;
+    font-size: clamp(28px, 6vw, 44px);
+    margin-bottom: 28px;
+  }
+
+  .rule {
+    margin-bottom: 28px;
   }
 }
+
+// @use "src/styles/main" as *;
+// @use "src/styles/mixins" as mixin;
+
+// .hero {
+//   position: relative;
+//   width: 100%;
+//   height: auto;
+//   overflow: hidden;
+
+//   .titleImagePicture {
+//     display: block;
+//     width: 100%;
+//     object-fit: cover;
+//     height: 100%;
+//     overflow: hidden;
+
+//     .titleImage {
+//       width: 100%;
+//       height: 100%;
+//       object-fit: cover;
+//       object-position: 50% 10%;
+//     }
+//   }
+
+//   &::after {
+//     content: "";
+//     position: absolute;
+//     inset: 0;
+//     // background: linear-gradient(
+//     //   to bottom,
+//     //   rgb(0 0 0 / 20%) 20%,
+//     //   rgb(0 0 0 / 70%) 70%,
+//     //   rgb(0 0 0 / 95%) 95%
+//     // );
+//     z-index: 1;
+//   }
+// }
+
+// .title {
+//     // padding: $hero-title-padding-top-desktop-factor
+//     //   $hero-title-padding-left-right-desktop-factor 0;
+//     font-family: 'Inter';
+//     margin-top: 118px;
+//     margin-bottom: 64px;
+//   text-align: center;
+//   font-size: clamp(20px, 5vw, 72px);
+//   font-weight: $font-weight-medium;
+//   color: $color-background-surface;
+// }
+
+// .undertitle {
+//   // padding: $hero-title-padding-top-desktop-factor
+//   //   $hero-title-padding-left-right-desktop-factor 0;
+//   margin: 0px 12px;
+//   text-align: center;
+//   font-size: clamp(20px, 3vw, 72px);
+//   // font-size: $font-m-factor;
+//   font-weight: $font-weight-medium;
+//   color: $color-background-surface;
+// }
+
+// @media (width <= 1000px) {
+//   .title {
+//     margin-top: 86px;
+//   }
+//   // .title {
+//   //   font-size: $font-msl-factor-tablet;
+//   // }
+//   // .undertitle {
+//   //   font-size: $font-m-factor-tablet;
+//   // }
+//   }
+
+// // @media (width <= 1000px) {
+// //   .title {
+// //     font-size: $font-msl-factor-tablet;
+// //   }
+// //   .undertitle {
+// //     font-size: $font-m-factor-tablet;
+// //   }
+// //   }
+
+// @media (width <= 576px) {
+//   .title {
+//     margin-top: 40px;
+//     margin-bottom: 24px;
+//      font-size: clamp(20px, 4.5vw, 72px);
+//     // padding: $hero-title-padding-top-bottom-mobile-factor
+//     //   $hero-title-padding-left-right-mobile-factor;
+//     // font-size: $font-m-factor-mobile;
+//   }
+//   .undertitle {
+//     font-size: clamp(20px, 3vw, 72px);
+//   }
+// }

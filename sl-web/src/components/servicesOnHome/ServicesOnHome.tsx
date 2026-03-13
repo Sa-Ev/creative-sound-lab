@@ -2,10 +2,10 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import Bookingevents from "src/assets/images/png/BuchungEvents_s.png";
 import Digitalweb from "src/assets/images/png/DigitalWeb_s.png";
-import Releasedistribution from "src/assets/images/png/DistributionService_s.png";
-import Videoproduction from "src/assets/images/png/PhotoVideo_s.png";
+import Videoproduction from "src/assets/images/png/PhotoVideo_s.jpeg";
 import Songwritting from "src/assets/images/png/Songwritting_s.png";
 import Tonnstudio from "src/assets/images/png/Tonstudio_s.png";
+import Releasedistribution from "src/assets/images/Releasedistribution.avif";
 import {ExplodeInWrapper} from "src/components/explodeInWrapper/ExplodeInWrapper";
 import styles from "src/components/servicesOnHome/ServicesOnHome.module.scss";
 

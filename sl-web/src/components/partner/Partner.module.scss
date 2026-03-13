@@ -2,6 +2,7 @@
 @use "src/styles/main" as *;
 
 .PartnerContainer {
+  padding-top: 24px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -43,15 +44,16 @@
 }
 
 .UnderTitlep2 {
-  margin: 0;
+  margin-top: 30px;
+  font-family: Inter, sans-serif;
+  font-weight: $font-weight-bold;
   font-size: $font-ml-factor;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  position: relative;
+  color: $color-text-secondary;
 }
 
 .PartnerLogosContainer {
+  padding-left: 36px;
+  display: flex;
   margin-bottom: $partner-margin-top-desktop-factor;
 }
 
@@ -64,14 +66,10 @@
   z-index: 1;
 }
 
-.PartnerImage {
-  height: 90px;
-  width: 90px;
-}
-
 .PartnerImage2 {
-  height: 90px;
-  width: 160px;
+  height: 43px;
+
+  // width: 160px;
 }
 
 // --------------------media queries (llg 800-576) -------------------//
@@ -79,6 +77,12 @@
 @include respond(llg) {
   .UnderTitlep1 {
     font-size: $font-s-factor-tablet;
+  }
+
+  .PartnerImage2 {
+    height: 48px;
+
+    // width: 160px;
   }
 
   .UnderTitlep2 {
@@ -91,6 +95,12 @@
 @include respond(sm) {
   .UnderTitlep1 {
     font-size: $font-s-factor-mobile;
+  }
+
+  .PartnerImage2 {
+    height: 32px;
+
+    // width: 160px;
   }
 
   .UnderTitlep2 {

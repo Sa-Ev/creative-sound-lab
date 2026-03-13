@@ -3,7 +3,10 @@
   "seoDescription": "Discover the high-quality music, video, and web production services offered by TLSG. We turn your creative ideas into reality.",
 
   "hero": {
-    "title": "TLSG - where your musical dreams become reality.",
+    "title1": "TLSG - where your",
+    "title2": "musical dreams become reality.",
+    "text1": "You're a musician and want to break into the music industry?",
+    "text2": "With our 20 years of experience in the music business and your talent, we'll take you to the next level.",
     "imageAlt": "Recording Studio"
   },
 
@@ -31,5 +34,5 @@
   "undertitle1": "what we do",
   "undertitle2": "Services",
   "undertitle3": "Customer Reviews",
-  "undertitle4": "What our customers say about us"
+  "undertitle4": "Customer Reviews"
 }

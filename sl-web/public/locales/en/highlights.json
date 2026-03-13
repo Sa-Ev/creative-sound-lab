@@ -1,0 +1,22 @@
+{
+  "eyebrow": "Achievements & References",
+  "title": "Our Highlights",
+  "items": {
+    "eurovision": {
+      "title": "Eurovision Song Contest",
+      "text": "Jury member and involvement in international music productions."
+    },
+    "chartHits": {
+      "title": "Chart Hits",
+      "text": "Production of songs that successfully charted in various music charts."
+    },
+    "streams": {
+      "title": "Billions of Streams",
+      "text": "Songs with billions of streams on international streaming platforms."
+    },
+    "netflix": {
+      "title": "Netflix Collaboration",
+      "text": "Music production and creative collaboration with international media projects."
+    }
+  }
+}

@@ -11,7 +11,7 @@ void i18n
     fallbackLng: "de",
     supportedLngs: ["de", "en"],
     ns: [
-      "common", "nav", "home", "services",
+      "common", "nav", "home", "services", "home", "highlights",
       "bookingevents",
       "digitalweb",
       "releaseDistribution",

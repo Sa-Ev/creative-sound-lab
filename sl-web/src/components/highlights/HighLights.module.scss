@@ -1,0 +1,219 @@
+@use "src/styles/main" as *;
+
+// ── Section ───────────────────────────────────────────────
+
+.highlights {
+  background: #070712;
+  padding: 88px 48px 96px;
+  overflow: hidden;
+  position: relative;
+
+  // subtle music-note texture overlay (same vibe as the card backgrounds)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      rgb(212 160 20 / 6%) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+}
+
+// ── Header ────────────────────────────────────────────────
+
+.header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  span {
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: #d4a014;
+    opacity: 0.6;
+  }
+
+  p {
+    font-family: Inter, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d4a014;
+    font-weight: 300;
+  }
+}
+
+.sectionTitle {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(28px, 6.5vw, 72px);
+  font-weight: 700;
+  color: #f5f0e8;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+@media (width <= 576px) {
+  .sectionTitle {
+    font-size: clamp(28px, 9.5vw, 72px);
+  }
+}
+
+// ── Grid ──────────────────────────────────────────────────
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+// ── Card ──────────────────────────────────────────────────
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  position: relative;
+
+  // vertical divider between cards (except last)
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -16px;
+    top: 50px;
+    height: 120px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(212 160 20 / 20%),
+      transparent
+    );
+  }
+}
+
+// ── Icon circle with neon glow ────────────────────────────
+
+.iconWrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 28px;
+  flex-shrink: 0;
+
+  // outer neon glow ring
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow:
+      0 0 0 2px rgb(212 160 20 / 90%),
+      0 0 16px 4px rgb(212 160 20 / 60%),
+      0 0 40px 12px rgb(212 160 20 / 25%),
+      0 0 70px 20px rgb(212 160 20 / 10%);
+    transition: box-shadow 0.3s ease;
+  }
+
+  // inner dark glow
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgb(212 160 20 / 12%) 0%,
+      transparent 70%
+    );
+  }
+}
+
+.cardImage {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  position: relative;
+  z-index: 1;
+
+  // slight darkening so the gold glow reads well
+  filter: brightness(0.85) saturate(0.9);
+  transition: filter 0.3s ease;
+}
+
+.card:hover .iconWrap::before {
+  box-shadow:
+    0 0 0 2px rgb(212 160 20 / 100%),
+    0 0 20px 6px rgb(212 160 20 / 75%),
+    0 0 50px 16px rgb(212 160 20 / 35%),
+    0 0 90px 28px rgb(212 160 20 / 15%);
+}
+
+.card:hover .cardImage {
+  filter: brightness(0.95) saturate(1);
+}
+
+// ── Card text ─────────────────────────────────────────────
+
+.cardTitle {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f5f0e8;
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.cardText {
+  font-family: Inter, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: rgb(200 185 155 / 70%);
+  max-width: 200px;
+}
+
+// ── Responsive ────────────────────────────────────────────
+
+@media (width <= 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 32px;
+  }
+
+  .card:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (width <= 576px) {
+  .highlights {
+    padding: 64px 24px 72px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .header {
+    margin-bottom: 48px;
+  }
+}

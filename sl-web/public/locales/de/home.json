@@ -3,7 +3,10 @@
   "seoDescription": "Entdecke die hochwertigen Musik-, Video- und Webproduktions-Dienstleistungen von TLSG. Wir machen deine kreativen Ideen zur Realität.",
 
   "hero": {
-    "title": "TLSG - hier werden deine musikalischen Träume Wirklichkeit.",
+    "title1": "TLSG - hier werden",
+    "title2": "deine musikalischen Träume Wirklichkeit.",
+    "text1": "Du bist Musiker und willst in der Musikindustrie Fuß zu fassen?",
+    "text2": "Mit unserer 20-jährigen Erfahrung im Musikbusiness und deinem Talent bringen wir dich auf das nächste Level.",
     "imageAlt": "Aufnahmestudio"
   },
 
@@ -30,7 +33,7 @@
   "undertitle1": "was wir tun",
   "undertitle2": "Leistungen",
   "undertitle3": "Kundenbewertungen",
-  "undertitle4": "Was unsere Kunden über uns sagen",
+  "undertitle4": "Kundenbewertungen",
   "read_more": "Mehr anzeigen",
   "read_less": "Weniger anzeigen"
 }

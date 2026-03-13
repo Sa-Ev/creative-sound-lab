@@ -1,9 +1,10 @@
 import React from "react";
 import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
-import {ExplodeInWrapper} from "src/components/explodeInWrapper/ExplodeInWrapper";
+/// import {ExplodeInWrapper} from "src/components/explodeInWrapper/ExplodeInWrapper";
 import {Feedback} from "src/components/feedback/Feedback";
 import {Hero} from "src/components/herohomepage/Hero";
+import {Highlights} from "src/components/highlights/HighLights";
 import {Partner} from "src/components/partner/Partner";
 import {RevealWrapper} from "src/components/revealWrapper/RevealWrapper";
 import {ServicesOnHome} from "src/components/servicesOnHome/ServicesOnHome";
@@ -16,12 +17,12 @@ export function HomePage() {
   const seoDescription = translate("seoDescription");
   const servicesIntroTitle = translate("servicesIntroTitle");
   const servicesIntroText = translate("servicesIntroText");
-  const feedbackIntroTitle = translate("feedbackIntroTitle");
+  /// const feedbackIntroTitle = translate("feedbackIntroTitle");
   const feedbackIntroText = translate("feedbackIntroText");
 
-  const underTitle1 = translate("undertitle1");
+  ///const underTitle1 = translate("undertitle1");
   const underTitle2 = translate("undertitle2");
-  const underTitle3 = translate("undertitle3");
+  ///const underTitle3 = translate("undertitle3");
   const underTitle4 = translate("undertitle4");
 
   return (
@@ -41,7 +42,7 @@ export function HomePage() {
         <main className={styles.heroSection}>
           <Hero />
         </main>
-
+        <Highlights />
         <section className={styles.visuallyHidden}>
 
           <h2 className={styles.UnderTitlep1}>
@@ -61,11 +62,40 @@ export function HomePage() {
           </a>
         </section>
 
+        <section className={styles.visuallyHidden}>
+
+          {/* <h2 className={styles.UnderTitlep1}>
+            {feedbackIntroTitle}
+          </h2> */}
+
+          <p className={styles.UnderTitlep2}>
+            {feedbackIntroText}
+          </p>
+        </section>
+
+        <section className={styles.UnderTitle}>
+          {/* <h2 className={styles.UnderTitlep1}>
+            {underTitle3}
+          </h2> */}
+          <p className={styles.UnderTitlep2}>
+            {underTitle4}
+          </p>
+        </section>
+        <div className={styles.dividerHome} />
+        <section className={styles.FeedbackContainer}>
+          {" "}
+
+          {/* <ExplodeInWrapper> */}
+
+          <Feedback />
+          {/* </ExplodeInWrapper> */}
+        </section>
+
         <section className={styles.UnderTitle}>
 
-          <h2 className={styles.UnderTitlep1}>
+          {/* <h2 className={styles.UnderTitlep1}>
             {underTitle1}
-          </h2>
+          </h2> */}
           <a
             href="/services"
             className={styles.UnderTitleLink}
@@ -75,42 +105,10 @@ export function HomePage() {
             </p>
           </a>
         </section>
-
+        {/* <div className={styles.divider} /> */}
         <section className={styles.ServicesContainer}>
-
           <ServicesOnHome />
-
         </section>
-
-        <section className={styles.visuallyHidden}>
-
-          <h2 className={styles.UnderTitlep1}>
-            {feedbackIntroTitle}
-          </h2>
-
-          <p className={styles.UnderTitlep2}>
-            {feedbackIntroText}
-          </p>
-        </section>
-
-        <section className={styles.UnderTitle}>
-          <h2 className={styles.UnderTitlep1}>
-            {underTitle3}
-          </h2>
-          <p className={styles.UnderTitlep2}>
-            {underTitle4}
-          </p>
-        </section>
-
-        <section className={styles.FeedbackContainer}>
-          {" "}
-
-          <ExplodeInWrapper>
-
-            <Feedback />
-          </ExplodeInWrapper>
-        </section>
-
         <section className={styles.PartnerContainer}>
           {" "}
           <RevealWrapper direction="right">
