@@ -8,7 +8,7 @@
     "loadingArtists": "Fehler beim Laden der Künstler"
   },
   "hero": {
-    "alt": "Hero"
+    "imageAlt": "Hero"
   },
   "artists": {
     "title": "Künstler",

@@ -8,7 +8,8 @@
 
 .hero {
   width: 100%;
-  height: $hero-height-desktop;
+
+  // height: $hero-height-desktop;
   position: relative;
   overflow: hidden;
   margin-bottom: $space-12;
@@ -16,6 +17,21 @@
   @media (width <= 768px) {
     height: $hero-height-tablet;
     margin-bottom: $space-11;
+  }
+
+  .titleImagePicture {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    height: 100%;
+    overflow: hidden;
+
+    .titleImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
+    }
   }
 
   @media (width <= 576px) {

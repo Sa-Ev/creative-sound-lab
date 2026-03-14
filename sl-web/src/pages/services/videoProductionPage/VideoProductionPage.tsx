@@ -2,7 +2,7 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import musikvideosImg from "src/assets/images/musikvideos.avif";
-import postproduktionImg from "src/assets/images/postproduktion.avif";
+/// import postproduktionImg from "src/assets/images/postproduktion.avif";
 import socialMediaImg from "src/assets/images/socialMedia.avif";
 import ArrowLeft from "src/assets/svg/arrowLeft.svg";
 import Separator from "src/assets/svg/Separator.svg";
@@ -57,21 +57,21 @@ export function VideoProductionPage() {
         </>
       ),
     },
-    {
-      key: "card3",
-      image: postproduktionImg,
-      imageLeft: true,
-      description: (
-        <>
-          <p>
-            {tService("card3.description1")}
-          </p>
-          <p>
-            {tService("card3.description2")}
-          </p>
-        </>
-      ),
-    },
+    // {
+    //   key: "card3",
+    //   image: postproduktionImg,
+    //   imageLeft: true,
+    //   description: (
+    //     <>
+    //       <p>
+    //         {tService("card3.description1")}
+    //       </p>
+    //       <p>
+    //         {tService("card3.description2")}
+    //       </p>
+    //     </>
+    //   ),
+    // },
   ];
 
   return (

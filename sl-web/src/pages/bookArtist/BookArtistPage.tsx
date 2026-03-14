@@ -2,7 +2,9 @@ import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import {axiosArtistsInstance} from "src/api/axiosInstance";
-import heroFoto from "src/assets/images/sl_artist.avif";
+import heroAvif from "src/assets/images/sl_artist.avif";
+import heroJpg from "src/assets/images/sl_artist.jpg";
+import heroWebp from "src/assets/images/sl_artist.webp";
 import {PATHS} from "src/routes/routes";
 import styles from "src/pages/bookArtist/BookArtistPage.module.scss";
 
@@ -55,11 +57,27 @@ export function BookArtistPage() {
   return (
     <section className={styles.section}>
       <div className={styles.hero}>
-        <img
+        <picture className={styles.titleImagePicture}>
+          <source
+            srcSet={heroAvif}
+            type="image/avif"
+          />
+          <source
+            srcSet={heroWebp}
+            type="image/webp"
+          />
+          <img
+            src={heroJpg}
+            alt={t("hero.imageAlt")}
+            loading="lazy"
+            className={styles.titleImage}
+          />
+        </picture>
+        {/* <img
           src={heroFoto}
           alt={t("hero.alt")}
           className={styles.heroImage}
-        />
+        /> */}
         <h1 className={styles.heroTitle}>
           {t("artists.title")}
         </h1>

@@ -35,13 +35,13 @@ export function SongWritingPage() {
               {translate("card1.list.2")}
             </li>
           </ul>
-          <p>
+          {/* <p>
             <strong>
               {translate("card1.priceBold")}
             </strong>
             {" "}
             {translate("card1.priceText")}
-          </p>
+          </p> */}
           <p>
             <strong>
               {translate("card1.closingBold")}

@@ -10,7 +10,9 @@
   display: grid;
   grid-template-columns: repeat(3, $home-services-cart-width-factor);
   grid-template-rows: repeat(2, $home-services-cart-height-factor);
-  gap: $home-services-gap-desktop-factor;
+  gap: 2.5vw;
+
+  // gap: $home-services-gap-desktop-factor;
   justify-content: center;
 }
 
@@ -93,7 +95,7 @@
   }
 
   .grid {
-    gap: 15px;
+    gap: 5vw;
     grid-template-columns: repeat(1, $home-services-cart-width-mobile-factor);
     grid-template-rows: repeat(6, $home-services-cart-height-mobile-factor);
   }
