@@ -4,7 +4,7 @@ import chartHitsImg from "src/assets/images/Chart-Hits.jpeg";
 import eurovisionImg from "src/assets/images/Eurovision.jpeg";
 import streamsImg from "src/assets/images/Milliarden Streams.jpeg";
 import netflixImg from "src/assets/images/Netflix.jpeg";
-import styles from "src/components/highlights/Highlights.module.scss";
+import styles from "src/components/highlights/HighLights.module.scss";
 
 // ── Data ─────────────────────────────────────────────────
 
