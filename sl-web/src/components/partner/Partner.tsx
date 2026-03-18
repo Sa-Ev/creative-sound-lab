@@ -36,6 +36,19 @@ export function Partner() {
               alt={translate("makarovLogoAlt")}
             />
           </a>
+
+          <a
+            href="/home"
+            aria-label={translate("ITSupportLinkDescription")}
+          >
+            <img
+              className={styles.PartnerImage2}
+              src={LabrityBigBlack}
+              alt={translate("Lbraity")}
+            />
+
+          </a>
+
           <a
             href="https://makarovstudios.com/"
             target="_blank"
@@ -48,18 +61,7 @@ export function Partner() {
               alt={translate("makarovTextAlt")}
             />
           </a>
-          <a
-            href="/home"
-            aria-label={translate("ITSupportLinkDescription")}
-          >
 
-            <img
-              className={styles.PartnerImage2}
-              src={LabrityBigBlack}
-              alt={translate("Lbraity")}
-            />
-
-          </a>
         </div>
 
       </div>

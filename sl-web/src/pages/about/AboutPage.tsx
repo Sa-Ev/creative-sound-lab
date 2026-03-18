@@ -14,7 +14,7 @@ export function AboutPage() {
   const {t: translate} = useTranslation("about");
 
   const pageTitle = translate("title");
-  const pageUnderTitle = translate("undertitle");
+  // Const pageUnderTitle = translate("undertitle");
   const metaDescription = translate("meta_description");
   const imageAlt = translate("title_image_alt");
 
@@ -56,9 +56,9 @@ export function AboutPage() {
           </div>
         </div>
         <div className={styles.UnderTitle}>
-          <p className={styles.UnderTitlep1}>
+          {/* <p className={styles.UnderTitlep1}>
             {pageUnderTitle}
-          </p>
+          </p> */}
           <p className={styles.UnderTitlep2}>
             {pageTitle}
           </p>

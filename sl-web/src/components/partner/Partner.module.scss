@@ -61,7 +61,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: $partner-logo-gap-desktop-factor;
+  gap: 3.1vw;
+
+  // gap: $partner-logo-gap-desktop-factor;
   margin-top: $partner-logo-margin-top-desktop-factor;
   z-index: 1;
 }

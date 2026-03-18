@@ -22,12 +22,29 @@
   line-height: $line-height-base;
 }
 
-.UnderTitleLink {
-  display: inline-block;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+.UnderTitleTitle {
+  margin: 0;
 }
+
+.UnderTitleLink {
+  font-family: Inter, sans-serif;
+  font-weight: $font-weight-bold;
+  font-size: $font-ml-factor;
+  color: $color-text-secondary;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+// .UnderTitleLink {
+//   display: inline-block;
+//   transition:
+//     transform 0.3s ease,
+//     box-shadow 0.3s ease;
+// }
 
 .UnderTitlep2 {
   font-family: Inter, sans-serif;

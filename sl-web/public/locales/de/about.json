@@ -10,22 +10,33 @@
     "underheadding_part2": "Komponist",
     "underheadding_part3": "Arrangeur",
     "underheadding_bold": "•",
-    "paragraph_part1": "Er arbeitete mit internationalen Stars, produzierte TV-Shows wie ",
+    "paragraph_part1": "Sergiy Grachov arbeitete mit internationalen Künstlern zusammen und produzierte Musik für TV-Shows wie ",
     "paragraph_part2": "„The Masked Singer Ukraine“ ",
-    "paragraph_part3": "und war ",
-    "paragraph_part4": "Mitglied der Eurovision-Jury. ",
-    "paragraph_part5": "Seine Werke wurden über ",
-    "paragraph_part6": "1 Milliarde Mal ",
-    "paragraph_part7": "gestreamt und angesehen. "
-  },
+    "paragraph_part3": ", ",
+    "paragraph_part4": "„The Masked Singer Deutschland“ ",
+    "paragraph_part5": "und ",
+    "paragraph_part6": "„All Together Now“",
+    "paragraph_part7": ". Zudem war er ",
+    "paragraph_part8": "Mitglied einer Eurovision-Jury",
+    "paragraph_part9": ". Seine Produktionen und Kompositionen wurden weltweit über ",
+    "paragraph_part10": "1 Milliarde Mal ",
+    "paragraph_part11": "gestreamt und angesehen."
+    },
+
+
+  
+
   "section2": {
     "headding": "Unsere Mission",
-    "paragraph_part1": "TLSG ist ein Team aus erfahrenen Kreativen, das Musik,",
-    "paragraph_part2": "Medien und digitale Lösungen miteinander verbindet. Wir",
-    "paragraph_part3": "entwickeln maßgeschneiderte Projekte - von der ersten",
-    "paragraph_part4": "Songidee bis hin zum fertigen Musikvideo, von der ",
-    "paragraph_part5": "Fotosession bis zum kompletten Event."
+    "paragraph_part1": "TLSG ist ein Team aus erfahrenen Kreativen, das Musik, Medien und digitale Lösungen ",
+    "paragraph_part2": "miteinander verbindet. Wir entwickeln maßgeschneiderte Projekte - ",
+    "paragraph_part3": "von der ersten Songidee bis zum fertigen Musikvideo, ",
+    "paragraph_part4": "von der Fotosession bis zum kompletten Event.",
+    "paragraph_part5": "Wir glauben, dass jede große Produktion mit einer Idee beginnt.",
+    "paragraph_part6": "Unser Team weiß, wie man diese Idee entwickelt, produziert und auf die nächste Ebene bringt - ",
+    "paragraph_part7": " von der ersten Note bis zum Stadionkonzert."
   },
+
   "section3": {
     "headding": "Galerie",
     "paragraph": "Wie wir arbeiten"

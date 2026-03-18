@@ -83,9 +83,9 @@ export function BookArtistPage() {
         </h1>
       </div>
 
-      <h6 className={styles.text}>
+      {/* <h6 className={styles.text}>
         {t("artists.examples")}
-      </h6>
+      </h6> */}
       <h1 className={styles.title}>
         {t("artists.title")}
       </h1>

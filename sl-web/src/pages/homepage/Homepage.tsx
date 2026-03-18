@@ -1,116 +1,81 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {Helmet} from "react-helmet-async";
 import {useTranslation} from "react-i18next";
-/// import {ExplodeInWrapper} from "src/components/explodeInWrapper/ExplodeInWrapper";
+import {Link} from "react-router-dom";
 import {Feedback} from "src/components/feedback/Feedback";
 import {Hero} from "src/components/herohomepage/Hero";
 import {Highlights} from "src/components/highlights/HighLights";
 import {Partner} from "src/components/partner/Partner";
+import {Preloader} from "src/components/preloader/Preloader";
 import {RevealWrapper} from "src/components/revealWrapper/RevealWrapper";
 import {ServicesOnHome} from "src/components/servicesOnHome/ServicesOnHome";
 import styles from "src/pages/homepage/HomePage.module.scss";
 
 export function HomePage() {
-  const {t: translate} = useTranslation("home");
+  const [isLoading, setIsLoading] = useState(true);
+  const {t} = useTranslation("home");
 
-  const seoTitle = translate("seoTitle");
-  const seoDescription = translate("seoDescription");
-  const servicesIntroTitle = translate("servicesIntroTitle");
-  const servicesIntroText = translate("servicesIntroText");
-  /// const feedbackIntroTitle = translate("feedbackIntroTitle");
-  const feedbackIntroText = translate("feedbackIntroText");
+  const PRELOADER_TIME = 800;
 
-  ///const underTitle1 = translate("undertitle1");
-  const underTitle2 = translate("undertitle2");
-  ///const underTitle3 = translate("undertitle3");
-  const underTitle4 = translate("undertitle4");
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, PRELOADER_TIME);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (isLoading) {
+    return <Preloader />;
+  }
 
   return (
     <>
       <Helmet>
         <title>
-          {seoTitle}
+          {t("seoTitle")}
         </title>
         <meta
           name="description"
-          content={seoDescription}
+          content={t("seoDescription")}
         />
       </Helmet>
 
       <div className={styles.homePageContainer}>
-
         <main className={styles.heroSection}>
           <Hero />
         </main>
+
         <Highlights />
-        <section className={styles.visuallyHidden}>
-
-          <h2 className={styles.UnderTitlep1}>
-            {servicesIntroTitle}
-          </h2>
-
-          <p className={styles.UnderTitlep2}>
-            {servicesIntroText}
-          </p>
-          <a
-            href="/services"
-            className={styles.UnderTitleLink}
-          >
-            <p className={styles.UnderTitlep2}>
-              {translate("servicesLinkText")}
-            </p>
-          </a>
-        </section>
-
-        <section className={styles.visuallyHidden}>
-
-          {/* <h2 className={styles.UnderTitlep1}>
-            {feedbackIntroTitle}
-          </h2> */}
-
-          <p className={styles.UnderTitlep2}>
-            {feedbackIntroText}
-          </p>
-        </section>
 
         <section className={styles.UnderTitle}>
-          {/* <h2 className={styles.UnderTitlep1}>
-            {underTitle3}
-          </h2> */}
           <p className={styles.UnderTitlep2}>
-            {underTitle4}
+            {t("undertitle4")}
           </p>
         </section>
+
         <div className={styles.dividerHome} />
+
         <section className={styles.FeedbackContainer}>
-          {" "}
-
-          {/* <ExplodeInWrapper> */}
-
           <Feedback />
-          {/* </ExplodeInWrapper> */}
         </section>
 
         <section className={styles.UnderTitle}>
-
-          {/* <h2 className={styles.UnderTitlep1}>
-            {underTitle1}
-          </h2> */}
-          <a
-            href="/services"
-            className={styles.UnderTitleLink}
-          >
-            <p className={styles.UnderTitlep2}>
-              {underTitle2}
-            </p>
-          </a>
+          <h2 className={styles.UnderTitleTitle}>
+            <Link
+              to="/services"
+              className={styles.UnderTitleLink}
+            >
+              {t("undertitle2")}
+            </Link>
+          </h2>
         </section>
-        {/* <div className={styles.divider} /> */}
+
         <section className={styles.ServicesContainer}>
           <ServicesOnHome />
         </section>
+
         <section className={styles.PartnerContainer}>
-          {" "}
           <RevealWrapper direction="right">
             <Partner />
           </RevealWrapper>

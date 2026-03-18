@@ -41,9 +41,9 @@ export function ServicesPage() {
 
       {/* Header Section */}
       <section className={styles.header}>
-        <p className={styles.subtitle}>
+        {/* <p className={styles.subtitle}>
           {translate("subtitle")}
-        </p>
+        </p> */}
         <h2 className={styles.title}>
           {translate("title")}
         </h2>

@@ -5,9 +5,8 @@
   height: $vh-factor-desktop;
   display: flex;
   align-items: flex-start;
-  margin-right: $about-offset-factor-left-right-desktop;
-  margin-left: $about-offset-factor-left-right-desktop;
-  margin-bottom: $about-margin-factor-cart-between-desktop;
+  margin: 50px $about-offset-factor-left-right-desktop
+    $about-margin-factor-cart-between-desktop;
   border-radius: $border-radius-l;
   box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
   overflow: hidden;
@@ -106,7 +105,7 @@
 
 /* ------------------ Media Queries (LLG) ------------------ */
 
-@include respond(llg) {
+@media (width > 680px) and (width <= 860px) {
   .Section1 {
     height: $vh-factor-tablet;
     margin-right: $about-offset-factor-left-right-tablet;
@@ -137,7 +136,7 @@
   }
 
   .Section1Paragraph {
-    font-size: $font-ss-factor-tablet;
+    font-size: clamp(12px, 1.5625vw, 16px);
   }
 
   .Section1ParagraphBold {
@@ -148,12 +147,12 @@
 
 /* ------------------ Media Queries (SMx) ------------------ */
 
-@include respond(sm) {
+@media (width <= 680px) {
   .Section1 {
     flex-direction: column;
-    height: fit-content;
+    height: 550px;
     min-height: 100%;
-    margin: 0 $about-offset-factor-left-right-mobile
+    margin: 50px $about-offset-factor-left-right-mobile
       $about-margin-cart-between-mobile-factor;
   }
 
@@ -171,29 +170,226 @@
 
     .Section1TitleText {
       .Section1TitleTexth1 {
-        font-size: 12px;
+        font-size: $font-ss-factor-mobile;
       }
 
       .Section1TitleTexth2 {
-        margin: 16px 0 8px;
-        font-size: 18px;
+        font-size: $font-sm-factor-mobile;
         height: auto;
       }
 
       .Section1TitleTexth3 {
-        font-size: 12px;
+        font-size: $font-ss-factor-mobile;
         line-height: 22px;
       }
     }
 
     .Section1Paragraph {
-      font-size: 14px;
+      font-size: $font-s-factor-mobile;
       font-weight: $font-weight-regular;
     }
 
     .Section1ParagraphBold {
-      font-size: 14px;
+      font-size: $font-s-factor-mobile;
       font-weight: $font-weight-regular;
     }
   }
 }
+
+// @use "src/styles/mixins" as mixin;
+// @use "src/styles/main" as *;
+
+// .Section1 {
+//   height: $vh-factor-desktop;
+//   display: flex;
+//   align-items: flex-start;
+//   margin-right: $about-offset-factor-left-right-desktop;
+//   margin-left: $about-offset-factor-left-right-desktop;
+//   margin-bottom: $about-margin-factor-cart-between-desktop;
+//   border-radius: $border-radius-l;
+//   box-shadow: 0 2px 16px 0 rgb(47 47 47 / 15%);
+//   overflow: hidden;
+// }
+
+// .Section1ImageContainer {
+//   height: 100%;
+//   width: 48%;
+// }
+
+// .Section1Image {
+//   border-radius: $border-radius-l 0 0 $border-radius-l;
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+// .Section1Content {
+//   height: 100%;
+//   font-family: Inter, sans-serif;
+//   @include inter-font-feature;
+//   color: $color-text-artistpage;
+//   flex: 1;
+//   overflow-wrap: break-word;
+//   margin: $about-cart-margin-factor-desktop;
+//   position: relative;
+//   display: flex;
+//   flex-direction: column;
+// }
+
+// .Section1BackgroundImage {
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   width: 100%;
+//   height: 100%;
+//   z-index: -1;
+//   opacity: 0.05;
+// }
+
+// .Section1TitleTexth1 {
+//   font-size: $font-s-factor;
+//   margin-bottom: $about-between-text-margin-factor-l-desktop;
+//   font-weight: $font-weight-medium;
+// }
+
+// .Section1TitleTexth2 {
+//   font-size: $font-m-factor;
+//   font-weight: $font-weight-medium;
+//   margin-bottom: $about-between-text-margin-factor-m;
+// }
+
+// .Section1TitleTexth3 {
+//   font-size: $font-ss-factor;
+//   font-weight: $font-weight-regular;
+//   line-height: 18px;
+//   margin-bottom: $about-between-text-margin-factor-l-desktop;
+// }
+
+// .divider {
+//   margin-left: 16px;
+//   margin-right: 6px;
+// }
+
+// .dividerFirst {
+//   margin-left: 6px;
+//   margin-right: 6px;
+// }
+
+// .Section1Text {
+//   display: flex;
+//   flex-direction: row;
+// }
+
+// .Section1Paragraph {
+//   font-family: Inter, sans-serif;
+
+//   @include inter-font-feature;
+
+//   font-size: $font-sm-factor;
+//   font-weight: $font-weight-regular;
+//   line-height: $line-height-base;
+// }
+
+// .Section1ParagraphBold {
+//   font-family: Inter, sans-serif;
+
+//   @include inter-font-feature;
+
+//   font-size: $font-sm-factor;
+//   font-weight: $font-weight-bold;
+//   line-height: $line-height-base;
+// }
+
+// /* ------------------ Media Queries (LLG) ------------------ */
+
+// @include respond(llg) {
+//   .Section1 {
+//     height: $vh-factor-tablet;
+//     margin-right: $about-offset-factor-left-right-tablet;
+//     margin-left: $about-offset-factor-left-right-tablet;
+//     margin-bottom: $about-margin-factor-cart-between-tablet;
+//   }
+
+//   .Section1ImageContainer {
+//     width: 49%;
+//   }
+
+//   .Section1Content {
+//     margin: $about-cart-margin-factor-tablet;
+//   }
+
+//   .Section1TitleText {
+//     .Section1TitleTexth1 {
+//       font-size: $font-ss-factor-tablet;
+//     }
+
+//     .Section1TitleTexth2 {
+//       font-size: $font-sm-factor-tablet;
+//     }
+
+//     .Section1TitleTexth3 {
+//       font-size: $font-ss-factor-tablet;
+//     }
+//   }
+
+//   .Section1Paragraph {
+//     font-size: $font-ss-factor-tablet;
+//   }
+
+//   .Section1ParagraphBold {
+//     font-size: $font-ss-factor-tablet;
+//     font-weight: $font-weight-regular;
+//   }
+// }
+
+// /* ------------------ Media Queries (SMx) ------------------ */
+
+// @include respond(sm) {
+//   .Section1 {
+//     flex-direction: column;
+//     height: fit-content;
+//     min-height: 100%;
+//     margin: 0 $about-offset-factor-left-right-mobile
+//       $about-margin-cart-between-mobile-factor;
+//   }
+
+//   .Section1ImageContainer {
+//     width: 100%;
+//     height: 56%;
+
+//     .Section1Image {
+//       border-radius: $border-radius-l $border-radius-l 0 0;
+//     }
+//   }
+
+//   .Section1Content {
+//     margin: $about-cart-margin-factor-mobile;
+
+//     .Section1TitleText {
+//       .Section1TitleTexth1 {
+//         font-size: 12px;
+//       }
+
+//       .Section1TitleTexth2 {
+//         margin: 16px 0 8px;
+//         font-size: 18px;
+//         height: auto;
+//       }
+
+//       .Section1TitleTexth3 {
+//         font-size: 12px;
+//         line-height: 22px;
+//       }
+//     }
+
+//     .Section1Paragraph {
+//       font-size: 14px;
+//       font-weight: $font-weight-regular;
+//     }
+
+//     .Section1ParagraphBold {
+//       font-size: 14px;
+//       font-weight: $font-weight-regular;
+//     }
+//   }
+// }
