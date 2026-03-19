@@ -73,11 +73,14 @@
 
 /* ------------------ Media Queries (LLG) ------------------ */
 
-@media (width > 680px) and (width <= 860px) {
+@media (width > 680px) and (width <= 890px) {
   .Section2 {
     height: $vh-factor-tablet;
-    margin-right: $about-offset-factor-left-right-tablet;
-    margin-left: $about-offset-factor-left-right-tablet;
+    margin-right: 5vw;
+    margin-left: 5vw;
+
+    // margin-right: $about-offset-factor-left-right-tablet;
+    // margin-left: $about-offset-factor-left-right-tablet;
     margin-bottom: $about-margin-factor-cart-between-tablet;
   }
 
@@ -96,7 +99,7 @@
     }
 
     .Section2Text {
-      font-size: clamp(12px, 1.25vw, 50px);
+      font-size: clamp(12px, 1.5625vw, 50px);
     }
   }
 }
@@ -106,7 +109,7 @@
 @media (width <= 680px) {
   .Section2 {
     flex-direction: column;
-    height: 600px;
+    height: auto;
     margin-right: $about-offset-factor-left-right-mobile;
     margin-left: $about-offset-factor-left-right-mobile;
     box-sizing: border-box;
@@ -140,6 +143,7 @@
 
     .Section2Text {
       font-size: $font-s-factor-mobile;
+      padding-bottom: 20px;
     }
   }
 }

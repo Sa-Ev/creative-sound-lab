@@ -105,11 +105,14 @@
 
 /* ------------------ Media Queries (LLG) ------------------ */
 
-@media (width > 680px) and (width <= 860px) {
+@media (width > 680px) and (width <= 890px) {
   .Section1 {
     height: $vh-factor-tablet;
-    margin-right: $about-offset-factor-left-right-tablet;
-    margin-left: $about-offset-factor-left-right-tablet;
+    margin-right: 5vw;
+    margin-left: 5vw;
+
+    // margin-right: $about-offset-factor-left-right-tablet;
+    // margin-left: $about-offset-factor-left-right-tablet;
     margin-bottom: $about-margin-factor-cart-between-tablet;
   }
 
@@ -150,7 +153,7 @@
 @media (width <= 680px) {
   .Section1 {
     flex-direction: column;
-    height: 550px;
+    height: auto;
     min-height: 100%;
     margin: 50px $about-offset-factor-left-right-mobile
       $about-margin-cart-between-mobile-factor;
