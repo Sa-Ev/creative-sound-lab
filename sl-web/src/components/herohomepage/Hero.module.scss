@@ -52,7 +52,7 @@
   padding: $hero-title-padding-top-desktop-factor
     $hero-title-padding-left-right-desktop-factor 0;
   text-align: center;
-  font-size: clamp(20px, 3.722vw, 56px);
+  font-size: clamp(20px, 4.75vw, 56px);
   font-weight: $font-weight-bold;
   color: $color-background-surface;
 
@@ -97,7 +97,7 @@
 
 .undertitle {
   font-family: Inter, sans-serif;
-  font-size: clamp(14px, 2.2vw, 28px);
+  font-size: clamp(20px, 4.2vw, 28px);
   font-weight: 800;
   color: #555;
   line-height: 1.85;

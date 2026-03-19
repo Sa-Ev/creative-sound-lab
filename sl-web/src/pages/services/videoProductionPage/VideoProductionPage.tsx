@@ -2,7 +2,6 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router-dom";
 import musikvideosImg from "src/assets/images/musikvideos.avif";
-/// import postproduktionImg from "src/assets/images/postproduktion.avif";
 import socialMediaImg from "src/assets/images/socialMedia.avif";
 import ArrowLeft from "src/assets/svg/arrowLeft.svg";
 import Separator from "src/assets/svg/Separator.svg";
@@ -18,7 +17,6 @@ export function VideoProductionPage() {
       key: "card1",
       image: musikvideosImg,
       imageLeft: true,
-      /// height: FIFTH_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
@@ -149,7 +147,6 @@ export function VideoProductionPage() {
               ? `${tService("card3.titleLine1")} ${tService("card3.titleLine2")}`
               : tService(`${key}.title`)
           }
-          /// height,height={height}
           description={description}
           image={image}
           imageLeft={imageLeft}

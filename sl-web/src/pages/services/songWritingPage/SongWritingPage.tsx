@@ -18,7 +18,6 @@ export function SongWritingPage() {
       key: "card1",
       image: personalSongsImg,
       imageLeft: true,
-      /// height: FOURTH_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
@@ -56,7 +55,6 @@ export function SongWritingPage() {
       key: "card2",
       image: professionalSongImg,
       imageLeft: false,
-      /// height: SEVENTH_SERVICE_CARD_HEIGHT,
       description: (
         <>
           <p>
@@ -172,7 +170,6 @@ export function SongWritingPage() {
           key={key}
           title={translate(`${key}.title`)}
           alt={translate(`${key}.title`)}
-          /// height={height} // Высота из констант
           description={description}
           image={image}
           imageLeft={imageLeft}

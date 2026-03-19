@@ -73,19 +73,12 @@ export function BookArtistPage() {
             className={styles.titleImage}
           />
         </picture>
-        {/* <img
-          src={heroFoto}
-          alt={t("hero.alt")}
-          className={styles.heroImage}
-        /> */}
+
         <h1 className={styles.heroTitle}>
           {t("artists.title")}
         </h1>
       </div>
 
-      {/* <h6 className={styles.text}>
-        {t("artists.examples")}
-      </h6> */}
       <h1 className={styles.title}>
         {t("artists.title")}
       </h1>

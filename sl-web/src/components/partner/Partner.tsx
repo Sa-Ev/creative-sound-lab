@@ -1,7 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import LabrityBigBlack from "src/assets/icons/big_logo_Black.svg";
-/// import LabrityMeadleTransparent from "src/assets/icons/M_logo_transparent.svg";
 import MakarovText from "src/assets/icons/MAKAROV_big.svg";
 import MakarovLogo from "src/assets/icons/MakarovLogo.svg";
 import styles from "src/components/partner/Partner.module.scss";
@@ -9,7 +8,6 @@ import styles from "src/components/partner/Partner.module.scss";
 export function Partner() {
   const {t: translate} = useTranslation("partner");
   const pageUnderTitle1 = translate("undertitle1");
-  /// const pageUnderTitle2 = translate("undertitle2");
 
   return (
     <section className={styles.PartnerContainer}>
@@ -17,9 +15,6 @@ export function Partner() {
         <p className={styles.UnderTitlep2}>
           {pageUnderTitle1}
         </p>
-        {/* <p className={styles.UnderTitlep2}>
-          {pageUnderTitle2}
-        </p> */}
       </div>
       <div className={styles.PartnerLogosContainer}>
 

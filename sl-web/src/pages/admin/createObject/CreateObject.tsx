@@ -727,7 +727,6 @@ export function CreateObject() {
                   type="button"
                   onClick={() => removeExistingPhoto(index)}
                   className={styles.removeLinkBtn}
-                  /// aria-label="Foto entfernen"
                   aria-label={t("createObject.photos.removePhoto")}
                 >
                   ✕
@@ -758,7 +757,6 @@ export function CreateObject() {
                   type="button"
                   onClick={() => removeAdditionalPhoto(index)}
                   className={styles.removeLinkBtn}
-                  /// aria-label="Foto entfernen"
                   aria-label={t("createObject.photos.removePhoto")}
                 >
                   ✕

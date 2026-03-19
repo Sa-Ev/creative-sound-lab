@@ -96,7 +96,6 @@ export function BookingEventsPage() {
           key={key}
           title={tService(`${key}.title`)}
           alt={tService(`${key}.title`)}
-          /// height={FIRST_SERVICE_CARD_HEIGHT}
           description={
             <>
               <p>
