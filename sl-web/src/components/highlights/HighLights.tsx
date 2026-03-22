@@ -1,9 +1,9 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import chartHitsImg from "src/assets/images/Chart-Hits.jpeg";
-import eurovisionImg from "src/assets/images/Eurovision.jpeg";
-import streamsImg from "src/assets/images/Milliarden Streams.jpeg";
-import netflixImg from "src/assets/images/Netflix.jpeg";
+import chartHitsImg from "src/assets/images/home/Chart-Hits.jpeg";
+import eurovisionImg from "src/assets/images/home/Eurovision.jpeg";
+import streamsImg from "src/assets/images/home/Milliarden Streams.jpeg";
+import netflixImg from "src/assets/images/home/Netflix.jpeg";
 import styles from "src/components/highlights/HighLights.module.scss";
 
 // ── Data ─────────────────────────────────────────────────

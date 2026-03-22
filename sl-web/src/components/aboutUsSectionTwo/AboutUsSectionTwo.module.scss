@@ -33,10 +33,24 @@
   color: $color-text-artistpage;
   flex: 1 1 60%;
   overflow-wrap: break-word;
-  margin: $about-cart-margin-factor-desktop;
+
+  // margin: $about-cart-margin-factor-desktop;
   position: relative;
   display: flex;
   flex-direction: column;
+
+  .backgroundleft {
+    position: absolute;
+    inset: 0;
+    background-image: url("src/assets/images/BackgroundLeft.avif");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+  }
+
+  .Content2 {
+    margin: $about-cart-margin-factor-desktop;
+  }
 
   .Section2TitleTexth1 {
     font-style: normal;
@@ -90,7 +104,7 @@
   }
 
   .Section2Content {
-    margin: $about-cart-margin-factor-tablet;
+    // margin: $about-cart-margin-factor-tablet;
 
     .Section2TitleTexth1 {
       font-size: $font-sm-factor-tablet;

@@ -25,14 +25,6 @@
   }
 }
 
-.reverse {
-  flex-direction: row-reverse;
-
-  .imageWrapper img {
-    border-radius: 0 16px 16px 0;
-  }
-}
-
 .content {
   position: relative;
   display: flex;
@@ -47,13 +39,26 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("src/assets/images/AboutUs_BackgroundText.avif");
+    background-image: url("src/assets/images/BackgroundRight.avif");
     background-size: cover;
     background-position: center;
     opacity: 0.03;
     border-top-right-radius: 16px;
     border-bottom-right-radius: 16px;
     z-index: -1;
+  }
+}
+
+.reverse {
+  flex-direction: row-reverse;
+
+  .content::before {
+    background-image: url("src/assets/images/BackgroundLeft.avif");
+    border-radius: 16px 0 0 16px;
+  }
+
+  .imageWrapper img {
+    border-radius: 0 16px 16px 0;
   }
 }
 

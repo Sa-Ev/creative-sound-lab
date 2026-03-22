@@ -19,18 +19,6 @@ export function Partner() {
       <div className={styles.PartnerLogosContainer}>
 
         <div className={styles.PartnerImageContainer}>
-          <a
-            href="https://www.instagram.com/mawzon_producer?igsh=MWgzem1yaDMzbjltNA%3D%3D&utm_source=qr"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={translate("partner.linkDescription")}
-          >
-            <img
-              className={styles.PartnerImage2}
-              src={MakarovLogo}
-              alt={translate("makarovLogoAlt")}
-            />
-          </a>
 
           <a
             href="/home"
@@ -54,6 +42,19 @@ export function Partner() {
               className={styles.PartnerImage2}
               src={MakarovText}
               alt={translate("makarovTextAlt")}
+            />
+          </a>
+
+          <a
+            href="https://www.instagram.com/mawzon_producer?igsh=MWgzem1yaDMzbjltNA%3D%3D&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={translate("partner.linkDescription")}
+          >
+            <img
+              className={styles.PartnerImage2}
+              src={MakarovLogo}
+              alt={translate("makarovLogoAlt")}
             />
           </a>
 

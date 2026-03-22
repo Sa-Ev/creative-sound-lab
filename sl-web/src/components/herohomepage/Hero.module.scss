@@ -4,7 +4,9 @@
 .hero {
   position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 1.28;
+
+  // height: auto;
   overflow: hidden;
 
   .titleImagePicture {
@@ -97,7 +99,7 @@
 
 .undertitle {
   font-family: Inter, sans-serif;
-  font-size: clamp(20px, 4.2vw, 28px);
+  font-size: clamp(22px, 4.2vw, 28px);
   font-weight: 800;
   color: #555;
   line-height: 1.85;

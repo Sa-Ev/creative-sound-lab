@@ -1,5 +1,6 @@
 import React from "react";
-import backgroundText from "src/assets/images/AboutUs_BackgroundText.avif";
+import backgroundLeft from "src/assets/images/AboutUs_BackgroundLeft.avif";
+import backgroundRight from "src/assets/images/AboutUs_BackgroundRight.avif";
 import styles from "src/components/aboutUsSectionOne/backgroundTextOverlay/BackgroundTextOverlay.module.scss";
 
 interface BackgroundTextOverlayProps {
@@ -8,10 +9,17 @@ interface BackgroundTextOverlayProps {
 
 export function BackgroundTextOverlay({className}: BackgroundTextOverlayProps) {
   return (
-    <img
-      className={`${styles.BackgroundImage} ${className || ""}`}
-      src={backgroundText}
-      alt="BackgroundText"
-    />
+    <>
+      <img
+        className={`${styles.backgroundLeft} ${className || ""}`}
+        src={backgroundLeft}
+        alt="BackgroundText"
+      />
+      <img
+        className={`${styles.backgroundRight} ${className || ""}`}
+        src={backgroundRight}
+        alt="BackgroundText"
+      />
+    </>
   );
 }

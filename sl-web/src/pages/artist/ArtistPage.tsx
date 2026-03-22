@@ -383,7 +383,7 @@ export function ArtistPage() {
           </div>
 
           <div className={styles.bookingSection}>
-            <div className={styles.background} />
+            <div className={styles.backgroundleft} />
             <div className={styles.booking}>
               <h2 className={styles.bookingTitle}>
                 {tArtist("artist.booking.title")}

@@ -1,8 +1,8 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import heroAvif from "src/assets/images/HeroGuitar.avif";
-import heroJpg from "src/assets/images/HeroGuitar.jpeg";
-import heroWebp from "src/assets/images/HeroGuitar.webp";
+import heroAvif from "src/assets/images/home/HeroGuitar.avif";
+import heroJpg from "src/assets/images/home/HeroGuitar.jpg";
+import heroWebp from "src/assets/images/home/HeroGuitar.webp";
 import styles from "src/components/herohomepage/Hero.module.scss";
 
 // Splits the last word off the title string so it can be italicised

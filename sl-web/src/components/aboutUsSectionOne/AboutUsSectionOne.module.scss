@@ -24,6 +24,22 @@
   object-fit: cover;
 }
 
+.backgroundright {
+  position: absolute;
+  inset: 0;
+  background-image: url("src/assets/images/BackgroundRight.avif");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.03;
+}
+
+.Content1 {
+  margin: $about-cart-margin-factor-desktop;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
 .Section1Content {
   height: 100%;
   font-family: Inter, sans-serif;
@@ -33,7 +49,8 @@
   color: $color-text-artistpage;
   flex: 1;
   overflow-wrap: break-word;
-  margin: $about-cart-margin-factor-desktop;
+
+  // margin: $about-cart-margin-factor-desktop;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -120,9 +137,9 @@
     width: 49%;
   }
 
-  .Section1Content {
-    margin: $about-cart-margin-factor-tablet;
-  }
+  // .Section1Content {
+  //   margin: $about-cart-margin-factor-tablet;
+  // }
 
   .Section1TitleText {
     .Section1TitleTexth1 {
@@ -169,7 +186,7 @@
   }
 
   .Section1Content {
-    margin: $about-cart-margin-factor-mobile;
+    // margin: $about-cart-margin-factor-mobile;
 
     .Section1TitleText {
       .Section1TitleTexth1 {
