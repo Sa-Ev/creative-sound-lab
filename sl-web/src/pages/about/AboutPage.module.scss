@@ -114,6 +114,12 @@
   }
 }
 
+@media (min-width: ($container-sm + 1px)) and (max-width: $container-md) {
+  .titleImagePicture {
+    height: 295px;
+  }
+}
+
 /* ------------------ Media Queries (SM) ------------------ */
 
 @include respond(sm) {
@@ -121,8 +127,8 @@
     height: $title-section-height-mobile-factor;
   }
 
-  .titleSectionimage {
-    height: 100%;
+  .titleImagePicture {
+    height: 280px;
   }
 
   .titleText {

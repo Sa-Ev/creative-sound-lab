@@ -120,6 +120,12 @@
   }
 }
 
+@media (min-width: ($container-sm + 1px)) and (max-width: $container-md) {
+  .hero {
+    height: 295px;
+  }
+}
+
 @media (width <= 700px) {
   .textSection {
     padding: 48px 24px 56px;
@@ -131,10 +137,14 @@
   }
 }
 
-@media (width <= 576px) {
+@media (width <= $container-sm) {
   .title {
     font-size: clamp(28px, 6vw, 44px);
     margin-bottom: 28px;
+  }
+
+  .hero {
+    height: 280px;
   }
 
   .rule {
