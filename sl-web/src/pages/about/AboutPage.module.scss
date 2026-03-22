@@ -15,7 +15,14 @@
   position: relative;
   width: 100%;
 
-  // height: $title-section-height-desktop-factor;
+  //   @media (min-width: ($container-sm + 1px)) and (max-width: $container-md) {
+  //   height: 295px;
+  // }
+
+  // @include respond(sm) {
+  //   margin-bottom: $space-11;
+  //   height: 280px;
+  // }
 }
 
 .titleImageContainer {
@@ -28,10 +35,12 @@
   display: block;
   width: 100%;
   object-fit: cover;
-  aspect-ratio: 3 / 1.3;
-
-  // height: 100%;
+  aspect-ratio: 3 / 1.25;
   overflow: hidden;
+
+  @media (min-width: ($container-sm + 1px)) and (max-width: $container-md) {
+    height: 295px;
+  }
 
   .titleImage {
     width: 100%;
@@ -85,14 +94,8 @@
 /* ------------------ Media Queries (LLG) ------------------ */
 
 @include respond(llg) {
-  // .titleSection {
-  //   height: $title-section-height-tablet-factor;
-  // }
-
   .titleTexth1 {
     font-size: 50px;
-
-    // font-size: $font-l-factor-tablet;
   }
 
   // .titleText {
@@ -114,19 +117,9 @@
   }
 }
 
-@media (min-width: ($container-sm + 1px)) and (max-width: $container-md) {
-  .titleImagePicture {
-    height: 295px;
-  }
-}
-
 /* ------------------ Media Queries (SM) ------------------ */
 
 @include respond(sm) {
-  .titleSection {
-    height: $title-section-height-mobile-factor;
-  }
-
   .titleImagePicture {
     height: 280px;
   }
